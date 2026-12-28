@@ -13,7 +13,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/actions/workflows/ci.yml"><img src="https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Noyaux-13_mcc_natifs-6366F1?style=flat-square" alt="13 noyaux mcc" />
   <img src="https://img.shields.io/badge/GPU-4%C3%97_MTT_S4000_(mp__22)-FF5A1F?style=flat-square" alt="4x MTT S4000" />
   <img src="https://img.shields.io/badge/MUSA-5.2.0-00A8CC?style=flat-square" alt="MUSA 5.2.0" />
   <img src="https://img.shields.io/badge/vLLM-0.32.1-3B82F6?style=flat-square" alt="vLLM 0.32.1" />

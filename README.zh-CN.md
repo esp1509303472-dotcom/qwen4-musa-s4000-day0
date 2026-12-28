@@ -15,7 +15,7 @@
 
 <!-- 状态徽章 -->
 <p>
-  <a href="https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/actions/workflows/ci.yml"><img src="https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/%E5%8E%9F%E7%94%9F%E7%AE%97%E5%AD%90-13_mcc_%E6%BA%90%E7%A0%81-6366F1?style=flat-square" alt="13 个原生 mcc 算子" />
   <img src="https://img.shields.io/badge/GPU-4%C3%97_MTT_S4000_(mp__22)-FF5A1F?style=flat-square" alt="4x MTT S4000" />
   <img src="https://img.shields.io/badge/MUSA-5.2.0-00A8CC?style=flat-square" alt="MUSA 5.2.0" />
   <img src="https://img.shields.io/badge/vLLM-0.32.1-3B82F6?style=flat-square" alt="vLLM 0.32.1" />
