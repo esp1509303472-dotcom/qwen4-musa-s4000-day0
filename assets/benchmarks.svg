@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Benchmark progression and latency breakdown">
+  <defs>
+    <linearGradient id="bBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="barBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#00D1FF"/>
+    </linearGradient>
+    <linearGradient id="barChamp" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+    <linearGradient id="barFp8" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="520" rx="16" fill="url(#bBg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="518.5" rx="15.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.10"/>
+
+  <!-- Title -->
+  <text x="40" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Measured 64-Concurrency Decode Progression (4× MTT S4000, usage.completion_tokens)</text>
+  <text x="40" y="64" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#7C8FA9">All runs: temperature=0, ignore_eos=True, 64/64 zero failures · source logs in benchmarks/logs/</text>
+
+  <!-- Left panel: Horizontal bar chart -->
+  <rect x="36" y="84" width="720" height="404" rx="12" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Reference line at 1200 tok/s (x = 266 + 420 = 686) -->
+  <!-- Scale: max = 1250 -> width 430 px; x0 = 258 -->
+  <line x1="258" y1="108" x2="258" y2="452" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <line x1="430" y1="108" x2="430" y2="452" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <line x1="602" y1="108" x2="602" y2="452" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <line x1="671" y1="108" x2="671" y2="452" stroke="#F87171" stroke-opacity="0.65" stroke-dasharray="5,4"/>
+  <text x="671" y="101" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#FCA5A5">Target 1,200</text>
+
+  <!-- Axis ticks -->
+  <text x="258" y="471" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0</text>
+  <text x="430" y="471" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">500</text>
+  <text x="602" y="471" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1,000 tok/s</text>
+
+  <!-- Bars (0.344 px per tok/s) -->
+  <!-- Row 1: 381.14 -> 131px -->
+  <text x="246" y="132" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">Stage 0 · BF16 Eager</text>
+  <rect x="258" y="117" width="131" height="20" rx="4" fill="#475569"/>
+  <text x="396" y="131" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">381.14</text>
+
+  <!-- Row 2: 686.74 -> 236px -->
+  <text x="246" y="166" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">Stage 1 · Graph + MTP k=2</text>
+  <rect x="258" y="151" width="236" height="20" rx="4" fill="url(#barBlue)" opacity="0.72"/>
+  <text x="501" y="165" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">686.74</text>
+
+  <!-- Row 3: 718.98 -> 247px -->
+  <text x="246" y="200" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">+ W4A16 BM=8 FastMoE</text>
+  <rect x="258" y="185" width="247" height="20" rx="4" fill="url(#barBlue)" opacity="0.78"/>
+  <text x="512" y="199" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">718.98</text>
+
+  <!-- Row 4: 827.19 -> 285px -->
+  <text x="246" y="234" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">+ QSA Shared-KV</text>
+  <rect x="258" y="219" width="285" height="20" rx="4" fill="url(#barBlue)" opacity="0.82"/>
+  <text x="550" y="233" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">827.19</text>
+
+  <!-- Row 5: 870.50 -> 299px -->
+  <text x="246" y="268" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">+ Fused GDN Decode</text>
+  <rect x="258" y="253" width="299" height="20" rx="4" fill="url(#barBlue)" opacity="0.86"/>
+  <text x="564" y="267" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">870.50</text>
+
+  <!-- Row 6: 936.77 -> 322px -->
+  <text x="246" y="302" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">+ HC + Draft + LocalArgmax</text>
+  <rect x="258" y="287" width="322" height="20" rx="4" fill="url(#barBlue)" opacity="0.91"/>
+  <text x="587" y="301" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">936.77</text>
+
+  <!-- Row 7: 994.87 -> 342px -->
+  <text x="246" y="336" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">+ target_only Graph Sync</text>
+  <rect x="258" y="321" width="342" height="20" rx="4" fill="url(#barBlue)" opacity="0.96"/>
+  <text x="607" y="335" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">994.87</text>
+
+  <!-- Row 8: 1023.76 -> 352px -->
+  <text x="246" y="370" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#94A3B8">+ BF16 GDN + NUMA Pin</text>
+  <rect x="258" y="355" width="352" height="20" rx="4" fill="url(#barBlue)"/>
+  <text x="617" y="369" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">1,023.76</text>
+
+  <!-- Row 9: 1067.38 -> 367px -->
+  <text x="246" y="404" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#FDBA74">Final · BF16 KV (1K/1K)</text>
+  <rect x="258" y="389" width="367" height="21" rx="4" fill="url(#barChamp)"/>
+  <text x="632" y="404" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#FED7AA">1,067.38</text>
+
+  <!-- Row 10: 1080.07 -> 372px -->
+  <text x="246" y="438" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5EEAD4">FP8 KV · WMMA (512 out)</text>
+  <rect x="258" y="423" width="372" height="21" rx="4" fill="url(#barFp8)"/>
+  <text x="637" y="438" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#99F6E4">1,080.07</text>
+
+  <!-- Right top panel: TTFT 32K & 1K -->
+  <rect x="776" y="84" width="388" height="190" rx="12" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="798" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">TTFT Latency (p50, exact token alignment)</text>
+
+  <text x="798" y="146" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#94A3B8">32K prompt · Early BF16</text>
+  <rect x="798" y="153" width="286" height="18" rx="4" fill="#475569"/>
+  <text x="1092" y="166" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#CBD5E1">27.04 s</text>
+
+  <text x="798" y="194" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FDBA74">32K prompt · Final W4A16</text>
+  <rect x="798" y="201" width="200" height="18" rx="4" fill="url(#barChamp)"/>
+  <text x="1006" y="214" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#FED7AA">18.94 s (1.43×)</text>
+
+  <line x1="798" y1="234" x2="1142" y2="234" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="798" y="256" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#94A3B8">1K prompt p50: <tspan fill="#5EEAD4" font-weight="700">572.82 ms</tspan>  (min 534.0 · max 574.3)</text>
+
+  <!-- Right bottom panel: Single-step breakdown -->
+  <rect x="776" y="294" width="388" height="194" rx="12" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="798" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Step Breakdown (M=192, MTP k=2, ~128 ms)</text>
+
+  <!-- Stacked bar (width = 344 px => ~2.69 px/ms) -->
+  <g transform="translate(798, 342)">
+    <rect x="0" y="0" width="108" height="28" rx="4" fill="#FF5A1F"/>     <!-- MoE 40ms -->
+    <rect x="110" y="0" width="48" height="28" rx="2" fill="#F59E0B"/>    <!-- MCCL 18ms -->
+    <rect x="160" y="0" width="32" height="28" rx="2" fill="#2DD4BF"/>    <!-- GDN 12ms -->
+    <rect x="194" y="0" width="29" height="28" rx="2" fill="#00D1FF"/>    <!-- HC 11ms -->
+    <rect x="225" y="0" width="23" height="28" rx="2" fill="#6366F1"/>    <!-- QSA 8.5ms -->
+    <rect x="250" y="0" width="21" height="28" rx="2" fill="#A78BFA"/>    <!-- Draft 8ms -->
+    <rect x="273" y="0" width="71" height="28" rx="4" fill="#475569"/>    <!-- Misc ~27-30ms -->
+    <text x="54" y="18" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">MoE 40</text>
+    <text x="134" y="18" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#0B101B">AR 18</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(798, 392)" font-family="ui-monospace, Menlo, monospace" font-size="10.8" fill="#CBD5E1">
+    <rect x="0" y="-9" width="10" height="10" rx="2" fill="#FF5A1F"/><text x="16" y="0">W4A16 MoE: ~40 ms</text>
+    <rect x="180" y="-9" width="10" height="10" rx="2" fill="#F59E0B"/><text x="196" y="0">MCCL PCIe: ~18 ms</text>
+
+    <rect x="0" y="15" width="10" height="10" rx="2" fill="#2DD4BF"/><text x="16" y="24">GDN (30L): ~12 ms</text>
+    <rect x="180" y="15" width="10" height="10" rx="2" fill="#00D1FF"/><text x="196" y="24">HC (81×): ~11 ms</text>
+
+    <rect x="0" y="39" width="10" height="10" rx="2" fill="#6366F1"/><text x="16" y="48">QSA (10L): ~8.5 ms</text>
+    <rect x="180" y="39" width="10" height="10" rx="2" fill="#A78BFA"/><text x="196" y="48">Draft/Meta: ~8 ms</text>
+
+    <rect x="0" y="63" width="10" height="10" rx="2" fill="#475569"/><text x="16" y="72">Norms / residual / runtime: ~22–30 ms (ms/step)</text>
+  </g>
+</svg>

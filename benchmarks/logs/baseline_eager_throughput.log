@@ -1,0 +1,40 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+[throughput] prepared 64 prompts: input_tokens min=268 max=511 unique_prefixes=64/64 max_alignment_diff=0
+
+[throughput] completed: success=64/64, failures=0
+
+[throughput] === 64-concurrency decode throughput summary ===
+  concurrency                 : 64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 512 / True
+  token counting source       : {'usage': 64} (usage.completion_tokens preferred; tokenizer fallback only if missing)
+  total completion_tokens     : 32768
+  total SSE chunks            : 32896 (NOT used as token count)
+  wall_time                   : 94.9160 s
+  [1] end-to-end total output throughput : 345.23 tok/s (sum(completion_tokens) / wall_time)  >= 1200: FAIL
+  [2a] pure-decode aggregate throughput  : 381.14 tok/s (sum per-stream (N_i-1)/(t_last_i-t_first_i), TTFT excluded)  >= 1200: FAIL
+  [2b] steady-window aggregate decode    : 381.14 tok/s (all 64 streams online, window=81.8001s, ~31177.1 tokens)  >= 1200: FAIL
+  [3] per-stream TPOT (ms/tok)           : p50=168.064 p95=172.790 mean=168.027 min=162.146 max=182.357
+  per-stream TTFT (ms)                   : p50=8728.39 p95=11228.18 mean=8728.09
+  acceptance gate (steady-window decode >= 1200 tok/s and zero failures): FAIL
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=95
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |  44219/49152MiB |      80.9% |      99.0% |      328.2W |      458.0W
+    1 |  45035/49152MiB |      86.9% |      99.0% |      321.7W |      458.4W
+    2 |  43437/49152MiB |      85.8% |      99.0% |      325.5W |      442.7W
+    3 |  45008/49152MiB |      86.4% |      99.0% |      323.0W |      464.1W
+
+==============================================================================
+THROUGHPUT RESULT: FAIL
+==============================================================================

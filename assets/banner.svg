@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="qwen4-musa-s4000-day0 banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0E1422"/>
+      <stop offset="100%" stop-color="#111927"/>
+    </linearGradient>
+    <radialGradient id="glowOrange" cx="85%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#FF5A1F" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="14%" cy="88%" r="46%">
+      <stop offset="0%" stop-color="#00D1FF" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#00D1FF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#00D1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="52%" stop-color="#FF8A3D"/>
+      <stop offset="100%" stop-color="#00D1FF"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#E6EDF7"/>
+      <stop offset="100%" stop-color="#9CDFFF"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base frame -->
+  <rect width="1200" height="340" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="340" rx="18" fill="url(#glowOrange)"/>
+  <rect width="1200" height="340" rx="18" fill="url(#glowCyan)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="17.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <!-- Top accent line -->
+  <rect x="44" y="0" width="320" height="3.5" rx="2" fill="url(#accentBar)"/>
+
+  <!-- Decorative 4-GPU die schematic on right -->
+  <g transform="translate(886, 46)" opacity="0.9">
+    <rect x="0" y="0" width="256" height="156" rx="12" fill="#0B111E" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#7D90AB" letter-spacing="1.2">4× MTT S4000 · NUMA 0</text>
+    <!-- 4 GPU tiles -->
+    <g transform="translate(16, 36)">
+      <rect x="0" y="0" width="50" height="68" rx="6" fill="#172034" stroke="#FF6B35" stroke-opacity="0.75" stroke-width="1.3"/>
+      <rect x="8" y="10" width="34" height="24" rx="3" fill="#FF5A1F" fill-opacity="0.22" stroke="#FF7A45" stroke-opacity="0.6"/>
+      <text x="25" y="54" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#E8EEF7">GPU0</text>
+
+      <rect x="58" y="0" width="50" height="68" rx="6" fill="#172034" stroke="#FF6B35" stroke-opacity="0.75" stroke-width="1.3"/>
+      <rect x="66" y="10" width="34" height="24" rx="3" fill="#FF5A1F" fill-opacity="0.22" stroke="#FF7A45" stroke-opacity="0.6"/>
+      <text x="83" y="54" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#E8EEF7">GPU1</text>
+
+      <rect x="116" y="0" width="50" height="68" rx="6" fill="#172034" stroke="#00D1FF" stroke-opacity="0.75" stroke-width="1.3"/>
+      <rect x="124" y="10" width="34" height="24" rx="3" fill="#00D1FF" fill-opacity="0.20" stroke="#45DCFF" stroke-opacity="0.6"/>
+      <text x="141" y="54" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#E8EEF7">GPU2</text>
+
+      <rect x="174" y="0" width="50" height="68" rx="6" fill="#172034" stroke="#00D1FF" stroke-opacity="0.75" stroke-width="1.3"/>
+      <rect x="182" y="10" width="34" height="24" rx="3" fill="#00D1FF" fill-opacity="0.20" stroke="#45DCFF" stroke-opacity="0.6"/>
+      <text x="199" y="54" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#E8EEF7">GPU3</text>
+
+      <!-- PCIe Gen5 x16 bus -->
+      <line x1="25" y1="68" x2="25" y2="86" stroke="#FF8A3D" stroke-width="1.5" stroke-opacity="0.7"/>
+      <line x1="83" y1="68" x2="83" y2="86" stroke="#FF8A3D" stroke-width="1.5" stroke-opacity="0.7"/>
+      <line x1="141" y1="68" x2="141" y2="86" stroke="#00D1FF" stroke-width="1.5" stroke-opacity="0.7"/>
+      <line x1="199" y1="68" x2="199" y2="86" stroke="#00D1FF" stroke-width="1.5" stroke-opacity="0.7"/>
+      <rect x="8" y="86" width="208" height="20" rx="4" fill="#141E30" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="112" y="100" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#9DB0CA">PCIe Gen5 x16 · MCCL TP=4 · 192 GiB</text>
+    </g>
+  </g>
+
+  <!-- Eyebrow pill -->
+  <rect x="52" y="46" width="352" height="26" rx="13" fill="#FF5A1F" fill-opacity="0.14" stroke="#FF6B35" stroke-opacity="0.48"/>
+  <circle cx="68" cy="59" r="4" fill="#FF6B35"/>
+  <text x="80" y="63" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#FFA07A" letter-spacing="0.8">DAY-0 BRING-UP · MUSA 5.2 · mp_22</text>
+
+  <!-- Main Title -->
+  <text x="52" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1">qwen4-musa-s4000-day0</text>
+
+  <!-- Subtitle -->
+  <text x="52" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#9FB0C8">Qwen4-35B-A3B on 4× Moore Threads MTT S4000</text>
+  <text x="52" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#7D90AB">Zero-Invasive vLLM Plugin &amp; Native WMMA Kernels</text>
+  <text x="52" y="203" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6F839E">W4A16 BM=8 MoE  ·  QSA Sparse WMMA + FP8 SMEM LUT  ·  128-bit GDN  ·  Barrier-Class Fix  ·  MTP k=2</text>
+
+  <!-- Metric cards -->
+  <g transform="translate(52, 224)">
+    <rect x="0" y="0" width="260" height="80" rx="12" fill="#101828" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <rect x="0" y="0" width="4" height="80" rx="2" fill="#FF5A1F"/>
+    <text x="20" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF">1,067 – 1,080 <tspan font-size="14" font-weight="600" fill="#FF9870">tok/s</tspan></text>
+    <text x="20" y="59" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#8B9EB8">64-conc steady decode (64/64 ok)</text>
+
+    <rect x="278" y="0" width="250" height="80" rx="12" fill="#101828" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <rect x="278" y="0" width="4" height="80" rx="2" fill="#00D1FF"/>
+    <text x="298" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF">2.80× – 2.83×</text>
+    <text x="298" y="59" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#8B9EB8">vs 381.14 tok/s BF16 eager base</text>
+
+    <rect x="546" y="0" width="256" height="80" rx="12" fill="#101828" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <rect x="546" y="0" width="4" height="80" rx="2" fill="#2DD4BF"/>
+    <text x="566" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF">18.94 s <tspan font-size="14" font-weight="600" fill="#5EEAD4">(-30%)</tspan></text>
+    <text x="566" y="59" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#8B9EB8">32K TTFT p50 · 1K p50: 572.8 ms</text>
+
+    <rect x="820" y="0" width="276" height="80" rx="12" fill="#101828" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <rect x="820" y="0" width="4" height="80" rx="2" fill="#A78BFA"/>
+    <text x="840" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF">90.9% <tspan font-size="14" font-weight="600" fill="#C4B5FD">mean util</tspan></text>
+    <text x="840" y="59" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#8B9EB8">99% peak · License: MITNC-1.0</text>
+  </g>
+</svg>

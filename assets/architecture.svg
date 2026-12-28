@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="qwen4-musa-s4000-day0 architecture diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="500" rx="16" fill="url(#archBg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="498.5" rx="15.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.10"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">System Architecture &amp; Native MUSA mp_22 Kernel Stack</text>
+  <text x="40" y="64" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#7C8FA9">Zero-invasive vllm.general_plugins runtime injection · No vLLM source edits · No checkpoint mutation</text>
+
+  <!-- Tier 1: API & Orchestration -->
+  <rect x="40" y="88" width="1120" height="72" rx="12" fill="#131C2E" stroke="#3B82F6" stroke-opacity="0.45"/>
+  <text x="64" y="114" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#60A5FA" letter-spacing="1">SERVING &amp; HOST PINNING</text>
+
+  <rect x="64" y="124" width="248" height="24" rx="6" fill="#1E293B"/>
+  <text x="188" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#E2E8F0">OpenAI API :8000 (stream-int 8)</text>
+
+  <rect x="330" y="124" width="265" height="24" rx="6" fill="#1E293B"/>
+  <text x="462" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#E2E8F0">NUMA node0: API 0–3 · Core 4–5</text>
+
+  <rect x="613" y="124" width="275" height="24" rx="6" fill="#1E293B"/>
+  <text x="750" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#E2E8F0">TP0–3: phys 6–29 (no HT 64–95)</text>
+
+  <rect x="906" y="124" width="230" height="24" rx="6" fill="#1E293B"/>
+  <text x="1021" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#E2E8F0">per-PID TMPDIR · OMP=1</text>
+
+  <!-- Connector arrows -->
+  <line x1="180" y1="160" x2="180" y2="186" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="160" x2="460" y2="186" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="740" y1="160" x2="740" y2="186" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1020" y1="160" x2="1020" y2="186" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Tier 2: 4 Kernel Pillar Cards -->
+  <!-- Card 1: MoE & Router -->
+  <rect x="40" y="190" width="265" height="174" rx="12" fill="#121A2B" stroke="#FF6B35" stroke-opacity="0.55"/>
+  <rect x="40" y="190" width="265" height="6" rx="3" fill="#FF5A1F"/>
+  <text x="58" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">MoE &amp; Router (40 Layers)</text>
+  <text x="58" y="242" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FFA07A">moe_w4a16_bm8.mu</text>
+  <text x="58" y="260" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• BM=8 cuts 5.3× padding waste</text>
+  <text x="58" y="278" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• FP32 scales · MAX_M=4096</text>
+  <text x="58" y="302" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FFA07A">router_fusion.mu</text>
+  <text x="58" y="320" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• Merged [528,2048] gate+shared</text>
+  <text x="58" y="338" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• Fused Top-8 softmax + SwiGLU</text>
+
+  <!-- Card 2: QSA Sparse Attention -->
+  <rect x="325" y="190" width="265" height="174" rx="12" fill="#121A2B" stroke="#00D1FF" stroke-opacity="0.55"/>
+  <rect x="325" y="190" width="265" height="6" rx="3" fill="#00D1FF"/>
+  <text x="343" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">QSA Attention (10 Layers)</text>
+  <text x="343" y="242" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#67E8F9">qsa_sparse_wmma.mu</text>
+  <text x="343" y="260" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• 4 warp-groups · dense/sparse</text>
+  <text x="343" y="278" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• 256-entry e4m3 SMEM LUT</text>
+  <text x="343" y="302" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#67E8F9">qsa_score_wmma.mu · epilogue</text>
+  <text x="343" y="320" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• Comp pages 72/136/144/288/576</text>
+  <text x="343" y="338" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• Zero eager fallback up to 68K</text>
+
+  <!-- Card 3: GDN & HyperConnection -->
+  <rect x="610" y="190" width="265" height="174" rx="12" fill="#121A2B" stroke="#2DD4BF" stroke-opacity="0.55"/>
+  <rect x="610" y="190" width="265" height="6" rx="3" fill="#2DD4BF"/>
+  <text x="628" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">GDN (30L) &amp; HC (81 Sites)</text>
+  <text x="628" y="242" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#5EEAD4">gdn_decode_bf16.cu</text>
+  <text x="628" y="260" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• 128-bit uint4 BF16 state</text>
+  <text x="628" y="278" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• Conv + delta + RMSNormGated</text>
+  <text x="628" y="302" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#5EEAD4">hc_wmma_lane.mu · large.mu</text>
+  <text x="628" y="320" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• Lane-packed direct reg store</text>
+  <text x="628" y="338" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• M=192: 193 → 133 us/site</text>
+
+  <!-- Card 4: MTP, Graph & Sampling -->
+  <rect x="895" y="190" width="265" height="174" rx="12" fill="#121A2B" stroke="#A78BFA" stroke-opacity="0.55"/>
+  <rect x="895" y="190" width="265" height="6" rx="3" fill="#A78BFA"/>
+  <text x="913" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">MTP k=2 · Graph · Sampling</text>
+  <text x="913" y="242" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#C4B5FD">draft_prenorm.mu · graph_sync</text>
+  <text x="913" y="260" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• FULL_DECODE_ONLY [3,64,192]</text>
+  <text x="913" y="278" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• target_only sync (+58 tok/s)</text>
+  <text x="913" y="302" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#C4B5FD">local_argmax_1d · barrier_align</text>
+  <text x="913" y="320" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• 1D greedy: &gt;99.9% less PCIe AR</text>
+  <text x="913" y="338" font-family="sans-serif" font-size="11.5" fill="#9FB0C8">• Eliminates ~19 us class stall</text>
+
+  <!-- Connector arrows down -->
+  <line x1="172" y1="364" x2="172" y2="390" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="457" y1="364" x2="457" y2="390" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="742" y1="364" x2="742" y2="390" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1027" y1="364" x2="1027" y2="390" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Tier 3: Hardware -->
+  <rect x="40" y="394" width="1120" height="74" rx="12" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <text x="64" y="421" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="1">HARDWARE &amp; COLLECTIVES</text>
+
+  <text x="64" y="447" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#E2E8F0">4× MTT S4000 (48 GiB GDDR6 each, mp_22 / QY2)  ·  128 threads/warp  ·  max 8 warps/CTA  ·  72 KiB SMEM</text>
+  <rect x="874" y="428" width="262" height="28" rx="6" fill="#1E293B" stroke="#FF6B35" stroke-opacity="0.35"/>
+  <text x="1005" y="446" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#FDBA74">PCIe Gen5 x16 · MCCL_GRAPH_REG=1</text>
+</svg>

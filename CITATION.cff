@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these MUSA mp_22 kernels, Day-0 bring-up notes, or benchmark baselines, please cite this repository."
+title: "qwen4-musa-s4000-day0: Qwen4-35B-A3B Day-0 Bring-Up & MUSA mp_22 Kernel Optimization on 4x MTT S4000"
+type: software
+authors:
+  - alias: esp1509303472-dotcom
+version: 0.1.0
+date-released: "2026-12-28"
+repository-code: "https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0"
+license-url: "https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/blob/main/LICENSE"
+keywords:
+  - moore-threads
+  - musa
+  - mtt-s4000
+  - mp_22
+  - qwen4
+  - vllm
+  - wmma
+  - moe
+  - speculative-decoding

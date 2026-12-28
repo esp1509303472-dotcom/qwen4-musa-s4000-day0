@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen4-musa-s4000-day0"
+version = "0.1.0"
+description = "Zero-invasive vLLM plugin and native MUSA mp_22 WMMA kernels for Qwen4-35B-A3B on 4x Moore Threads MTT S4000"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+keywords = ["moore-threads", "musa", "mtt-s4000", "mp_22", "qwen4", "vllm", "wmma", "moe", "inference"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0"
+Issues = "https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/issues"
+
+[project.entry-points."vllm.general_plugins"]
+qwen4_musa = "qwen4_musa:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["qwen4_musa*"]

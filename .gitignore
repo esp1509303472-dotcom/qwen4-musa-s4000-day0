@@ -1,0 +1,44 @@
+# Build outputs & compiled binaries
+build/
+*.so
+*.o
+*.bc
+*.ll
+*.llir
+*.ttir
+*.ttgir
+*.mubin
+*.cui
+*.cubin
+*.egg-info/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local runtime artifacts
+/tmp/
+/logs/
+*.pid
+*.log
+!benchmarks/logs/*.log
+.cache/
+
+# Model checkpoints (never commit weights or upstream tokenizer blobs)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+.idea/
+.vscode/

@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python3 -m compileall -q src scripts eval probes
+
+      - name: Check shell scripts
+        run: |
+          bash -n build.sh scripts/*.sh
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -S error build.sh scripts/*.sh
+          fi
+
+      - name: Validate JSON and SVG assets
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          for p in sorted(pathlib.Path("benchmarks/results").glob("*.json")):
+              json.loads(p.read_text(encoding="utf-8"))
+              print(f"OK JSON: {p}")
+          for p in sorted(pathlib.Path("assets").glob("*.svg")):
+              ET.parse(p)
+              print(f"OK SVG:  {p}")
+          PY
+
+      - name: Verify package layout and build targets
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path(".")
+          required = [
+              "LICENSE",
+              "README.md",
+              "README.zh-CN.md",
+              "README.fr.md",
+              "README.ja.md",
+              "README.ru.md",
+              "pyproject.toml",
+              "build.sh",
+              "src/qwen4_musa/__init__.py",
+              "src/qwen4_musa/paths.py",
+          ]
+          missing = [r for r in required if not (root / r).is_file()]
+          assert not missing, f"Missing required files: {missing}"
+
+          # Ensure every kernel source referenced by build.sh exists
+          build_sh = (root / "build.sh").read_text(encoding="utf-8")
+          targets = re.findall(r'build_lib\s+"([^"]+)"\s+"([^"]+)"', build_sh)
+          assert targets, "No build_lib targets parsed from build.sh"
+          for src, _out in targets:
+              assert (root / "src/qwen4_musa/kernels" / src).is_file(), f"Missing kernel: {src}"
+
+          # Ensure no stray hardcoded /workspace/qwen4_moe_plugin paths remain in runtime code
+          for p in sorted((root / "src").rglob("*.py")):
+              txt = p.read_text(encoding="utf-8")
+              assert "/workspace/qwen4_moe_plugin" not in txt, f"Hardcoded path left in {p}"
+
+          print("OK repository sanity checks passed")
+          PY
