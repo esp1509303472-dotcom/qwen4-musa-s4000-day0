@@ -1,0 +1,48 @@
+import sys, torch, torch_musa
+sys.path.insert(0,'/workspace/qwen4_moe_plugin/track_j2_qsa_sparse_attn')
+sys.path.insert(0,'/workspace/qwen4_moe_plugin/track_aa_sparse_wmma')
+from test_correct import make_inputs, metrics
+from qsa_sparse_wmma import qsa_sparse_wmma_attention
+torch.musa.set_device(0)
+def sync(): torch.musa.synchronize()
+def capt_time(fn,nr=40):
+    for _ in range(3): fn()
+    sync(); g=torch.musa.MUSAGraph()
+    with torch.musa.graph(g): fn()
+    sync()
+    for _ in range(5): g.replay()
+    sync(); s=torch.musa.Event(enable_timing=True); e=torch.musa.Event(enable_timing=True)
+    s.record()
+    for _ in range(nr): g.replay()
+    e.record(); sync(); ms=s.elapsed_time(e)/nr; del g; return ms
+def bf16(label,ql,reqs,L,page=544,mode="correlated",corr=0.95):
+    q,k,v,bt,t2r,gate,idx,meta=make_inputs([ql]*reqs,[L]*reqs,page,seed=123,mode=mode,corr=corr,return_cpu_meta=True)
+    seq=torch.tensor([L]*reqs,dtype=torch.int32,device='musa'); out=torch.empty_like(q)
+    def fn(): qsa_sparse_wmma_attention(q,k,v,idx,bt,t2r,gate,out,seq_lens=seq,q_len=ql,num_splits=1)
+    ms=capt_time(fn); print(f"{label}: {ms:.4f} ms/layer x10={ms*10:.3f}", flush=True)
+    del q,k,v,bt,t2r,gate,idx,meta,out,seq; torch.musa.empty_cache()
+def fp8(label,ql,reqs,L,page=544):
+    q,k0,v0,bt,t2r,gate,idx,meta=make_inputs([ql]*reqs,[L]*reqs,page,seed=123,mode="correlated" if L>2048 else "dense",corr=0.95,return_cpu_meta=True)
+    blocks=k0.shape[0]
+    torch.manual_seed(1)
+    kv_u8=torch.randint(0,126,(blocks,page,1,512),dtype=torch.uint8,device='musa')
+    ku8,vu8=kv_u8.split(256,dim=-1)
+    seq=torch.tensor([L]*reqs,dtype=torch.int32,device='musa'); out=torch.empty_like(q)
+    def fn(): qsa_sparse_wmma_attention(q,ku8,vu8,idx,bt,t2r,gate,out,seq_lens=seq,q_len=ql,num_splits=1,k_scale=1.0,v_scale=1.0)
+    ms=capt_time(fn); print(f"{label}: {ms:.4f} ms/layer x10={ms*10:.3f}", flush=True)
+    del q,k0,v0,bt,t2r,gate,idx,meta,kv_u8,ku8,vu8,out,seq; torch.musa.empty_cache()
+print("=== BF16 graph-replay timings (40 iters) ===",flush=True)
+bf16("q3 M192 p544 L1500 dense",3,64,1500,mode="dense")
+bf16("q3 M192 p544 L32768 corr0.95",3,64,32768,corr=0.95)
+bf16("q3 M192 p544 L32768 corr0.8",3,64,32768,corr=0.8)
+bf16("q3 M192 p288 L32768 corr0.95",3,64,32768,page=288,corr=0.95)
+bf16("q3 M192 p576 L66560 corr0.95",3,64,66560,page=576,corr=0.95)
+bf16("q1 M64 p544 L1500 dense",1,64,1500,mode="dense")
+bf16("q1 M64 p544 L32768 corr0.95",1,64,32768,corr=0.95)
+bf16("q1 M64 p544 L66560 corr0.95",1,64,66560,corr=0.95)
+bf16("q4 M256 p544 L1500 dense",4,64,1500,mode="dense")
+bf16("q4 M256 p544 L32768 corr0.95",4,64,32768,corr=0.95)
+print("=== FP8 graph-replay timings (random finite e4m3 cache) ===",flush=True)
+fp8("q3 M192 p544 L1500 fp8",3,64,1500)
+fp8("q3 M192 p544 L32768 fp8",3,64,32768)
+fp8("q3 M192 p576 L66560 fp8",3,64,66560,page=576)

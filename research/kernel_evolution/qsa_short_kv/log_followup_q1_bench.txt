@@ -1,0 +1,4 @@
+q1_p544_mix: baseline=1.1953 ms/layer x10=11.953 | fast=0.3106 ms/layer x10=3.106 | speedup=3.85x max_abs=4.8828e-04
+q1_p544_1024: baseline=1.5548 ms/layer x10=15.548 | fast=0.4100 ms/layer x10=4.100 | speedup=3.79x max_abs=4.8828e-04
+q1_p288_mix: baseline=1.1915 ms/layer x10=11.915 | fast=0.3089 ms/layer x10=3.089 | speedup=3.86x max_abs=4.8828e-04
+q1_p288_1024: baseline=1.5956 ms/layer x10=15.956 | fast=0.4111 ms/layer x10=4.111 | speedup=3.88x max_abs=2.4414e-04

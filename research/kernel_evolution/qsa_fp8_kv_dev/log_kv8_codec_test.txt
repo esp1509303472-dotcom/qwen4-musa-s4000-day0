@@ -1,0 +1,10 @@
+encode mismatches 5 of 4118
+tensor(11) 500.0 got 0x7e ref 0x7f
+tensor(12) 1000.0 got 0x7e ref 0x7f
+tensor(16) 0.0009765625 got 0x1 ref 0x0
+tensor(20) inf got 0x7e ref 0x7f
+tensor(21) -inf got 0xfe ref 0xff
+decode nan mismatch 0
+decode max diff finite 0.0
+scale 0.5 mismatch 7
+scale 2.0 mismatch 5

@@ -1,0 +1,6 @@
+[rank1] PG init ok ws=2 dev=0
+[rank0] PG init ok ws=2 dev=0
+[rank1] FAILED RuntimeError: MCCL error in: /data/gh/git/torch_musa/torch_musa/csrc/distributed/MCCLUtils.cpp:73, invalid usage, MCCL version 2.11.4
+invalid usage, MCCL version 2.11.4
+[rank0] FAILED RuntimeError: MCCL error in: /data/gh/git/torch_musa/torch_musa/csrc/distributed/MCCLUtils.cpp:73, invalid usage, MCCL version 2.11.4
+invalid usage, MCCL version 2.11.4

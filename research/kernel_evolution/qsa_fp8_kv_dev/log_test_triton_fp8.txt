@@ -1,0 +1,125 @@
+HAS_TRITON True triton 3.2.0
+===  fp8_to_bf16
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-5c959c.o
+>>> referenced by test_triton_fp8.py:12
+>>>               /tmp/mt_triton_kernel-5c959c.o:(cast_fp8_to_bf16)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_e4m3_to_bf16'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-5c959c.o
+>>> referenced by test_triton_fp8.py:13
+>>>               /tmp/mt_triton_kernel-5c959c.o:(cast_fp8_to_bf16)
+lld execute fail: 
+FAIL fp8_to_bf16 FileNotFoundError [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-5c959c.lld.o.mubin'
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 43, in run
+    fn()
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 63, in f1
+    cast_fp8_to_bf16[(triton.cdiv(n, 64),)](src_fp8, dst_bf16, n, BLOCK=64, num_warps=2)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 347, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 640, in run
+    kernel = self.compile(
+  File "/usr/local/lib/python3.10/dist-packages/triton/compiler/compiler.py", line 323, in compile
+    with open(mubin_path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-5c959c.lld.o.mubin'
+===  fp8_to_fp16
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f39068.o
+>>> referenced by test_triton_fp8.py:20
+>>>               /tmp/mt_triton_kernel-f39068.o:(cast_fp8_to_fp16)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_e4m3_to_f16'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f39068.o
+>>> referenced by test_triton_fp8.py:21
+>>>               /tmp/mt_triton_kernel-f39068.o:(cast_fp8_to_fp16)
+lld execute fail: 
+FAIL fp8_to_fp16 FileNotFoundError [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-f39068.lld.o.mubin'
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 43, in run
+    fn()
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 70, in f2
+    cast_fp8_to_fp16[(triton.cdiv(n,64),)](src_fp8, dst_fp16, n, BLOCK=64, num_warps=2)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 347, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 640, in run
+    kernel = self.compile(
+  File "/usr/local/lib/python3.10/dist-packages/triton/compiler/compiler.py", line 323, in compile
+    with open(mubin_path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-f39068.lld.o.mubin'
+===  bf16_to_fp8
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_bf16_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-4ed14f.o
+>>> referenced by test_triton_fp8.py:29
+>>>               /tmp/mt_triton_kernel-4ed14f.o:(cast_bf16_to_fp8)
+lld execute fail: 
+FAIL bf16_to_fp8 FileNotFoundError [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-4ed14f.lld.o.mubin'
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 43, in run
+    fn()
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 77, in f3
+    cast_bf16_to_fp8[(triton.cdiv(n,64),)](src_bf16, dst_fp8, n, BLOCK=64, num_warps=2)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 347, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 640, in run
+    kernel = self.compile(
+  File "/usr/local/lib/python3.10/dist-packages/triton/compiler/compiler.py", line 323, in compile
+    with open(mubin_path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-4ed14f.lld.o.mubin'
+===  uint8_to_bf16
+LLVM ERROR: Cannot select: 0x563e0c561828: bf16 = fp_round 0x563e0c561e40, Constant:i64<0>, test_triton_fp8.py:37:13
+  0x563e0c561e40: f32 = uint_to_fp 0x563e0c562388, test_triton_fp8.py:37:13
+    0x563e0c562388: i8,ch = load<(load (s8) from %ir.17, addrspace 1)> 0x563e0c4ffe68, 0x563e0c561a98, undef:i64, test_triton_fp8.py:36:16
+      0x563e0c561a98: i64 = add 0x563e0c561b00, 0x563e0c561d08, test_triton_fp8.py:36:26
+        0x563e0c561b00: i64,ch = CopyFromReg 0x563e0c4ffe68, Register:i64 %2, test_triton_fp8.py:36:26
+          0x563e0c5624c0: i64 = Register %2
+        0x563e0c561d08: i64 = sign_extend 0x563e0c561f10, test_triton_fp8.py:36:26
+          0x563e0c561f10: i32,ch = CopyFromReg 0x563e0c4ffe68, Register:i32 %1, test_triton_fp8.py:36:26
+            0x563e0c561f78: i32 = Register %1
+      0x563e0c562180: i64 = undef
+  0x563e0c561d70: i64 = Constant<0>
+In function: cast_uint8_to_bf16
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc /tmp/mt_triton_kernel-f40cc2.ll -march=mtgpu -mcpu=mp_22 --opaque-pointers -filetype=obj -o /tmp/mt_triton_kernel-f40cc2.o -O2 -mtgpu-enable-const-calc=1
+1.	Running pass 'CallGraph Pass Manager' on module '/tmp/mt_triton_kernel-f40cc2.ll'.
+2.	Running pass 'MTGPU DAG->DAG Pattern Instruction Selection' on function '@cast_uint8_to_bf16'
+ #0 0x0000563e0680da11 (/usr/local/musa-5.2.0/bin/llc+0x23eea11)
+ #1 0x0000563e0680b0fe (/usr/local/musa-5.2.0/bin/llc+0x23ec0fe)
+ #2 0x00007fa523b0e520 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x42520)
+ #3 0x00007fa523b629fc pthread_kill (/usr/lib/x86_64-linux-gnu/libc.so.6+0x969fc)
+ #4 0x00007fa523b0e476 gsignal (/usr/lib/x86_64-linux-gnu/libc.so.6+0x42476)
+ #5 0x00007fa523af47f3 abort (/usr/lib/x86_64-linux-gnu/libc.so.6+0x287f3)
+ #6 0x0000563e067648fd llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/local/musa-5.2.0/bin/llc+0x23458fd)
+ #7 0x0000563e0661c668 llvm::SelectionDAGISel::CannotYetSelect(llvm::SDNode*) (/usr/local/musa-5.2.0/bin/llc+0x21fd668)
+ #8 0x0000563e0661fc9a llvm::SelectionDAGISel::SelectCodeCommon(llvm::SDNode*, unsigned char const*, unsigned int) (/usr/local/musa-5.2.0/bin/llc+0x2200c9a)
+ #9 0x0000563e053c31f2 (/usr/local/musa-5.2.0/bin/llc+0xfa41f2)
+#10 0x0000563e0661b22f llvm::SelectionDAGISel::DoInstructionSelection() (/usr/local/musa-5.2.0/bin/llc+0x21fc22f)
+#11 0x0000563e066240a5 llvm::SelectionDAGISel::CodeGenAndEmitDAG() (/usr/local/musa-5.2.0/bin/llc+0x22050a5)
+#12 0x0000563e06626cf0 llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) (/usr/local/musa-5.2.0/bin/llc+0x2207cf0)
+#13 0x0000563e066294a2 (/usr/local/musa-5.2.0/bin/llc+0x220a4a2)
+#14 0x0000563e05b7ad17 llvm::MachineFunctionPass::runOnFunction(llvm::Function&) (/usr/local/musa-5.2.0/bin/llc+0x175bd17)
+#15 0x0000563e06016ca0 llvm::FPPassManager::runOnFunction(llvm::Function&) (/usr/local/musa-5.2.0/bin/llc+0x1bf7ca0)
+#16 0x0000563e056fff6a (/usr/local/musa-5.2.0/bin/llc+0x12e0f6a)
+#17 0x0000563e060186a4 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/local/musa-5.2.0/bin/llc+0x1bf96a4)
+#18 0x0000563e04ebd505 (/usr/local/musa-5.2.0/bin/llc+0xa9e505)
+#19 0x0000563e04e24f66 main (/usr/local/musa-5.2.0/bin/llc+0xa05f66)
+#20 0x00007fa523af5d90 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d90)
+#21 0x00007fa523af5e40 __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29e40)
+#22 0x0000563e04eb5fde _start (/usr/local/musa-5.2.0/bin/llc+0xa96fde)
+llc execute fail: Aborted (core dumped)
+ld.lld: error: cannot open /tmp/mt_triton_kernel-f40cc2.o: No such file or directory
+lld execute fail: 
+FAIL uint8_to_bf16 FileNotFoundError [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-f40cc2.lld.o.mubin'
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 43, in run
+    fn()
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_triton_fp8.py", line 85, in f4
+    cast_uint8_to_bf16[(triton.cdiv(n,64),)](u8.to('musa'), dst_bf16_from_u8, n, BLOCK=64, num_warps=2)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 347, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 640, in run
+    kernel = self.compile(
+  File "/usr/local/lib/python3.10/dist-packages/triton/compiler/compiler.py", line 323, in compile
+    with open(mubin_path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-f40cc2.lld.o.mubin'

@@ -1,0 +1,15 @@
+[smoke] PASS models_http_200: HTTP 200, 1 models
+[smoke] PASS models_contains_target: target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']
+[smoke] PASS determinism_run1_http_200: HTTP 200
+[smoke] PASS determinism_run1_validated: ok
+[smoke] determinism_run1: chars=128, completion_tokens=128, finish_reason=length, preview='!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!'
+[smoke] PASS determinism_run2_http_200: HTTP 200
+[smoke] PASS determinism_run2_validated: ok
+[smoke] determinism_run2: chars=294, completion_tokens=118, finish_reason=stop, preview='The answer is **4**.  (2 + 2 = 10 in base 10, but in base 10... well, actually, 2 + 2 = 2 in base 10? No—2 + 2 = 2 is wr'
+[smoke] FAIL temperature0_identical: run1='!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!' run2='The answer is **4**.\n\n(2 + 2 = 10 in base 10, but in base 10... well, actually, 2 + 2 = 2 in base 10? No—2 + 2 = 2 is wrong. Let me correct that.)\n\n**2 + 2 = 2** is *wrong*.\n\nThe correct answer is:\n\n**2 + 2 = 4**\n\nSo the final answer is:\n\n**4**\n\nWould you like me to clarify anything further? 😊'
+[smoke] PASS long_generation_http_200: HTTP 200
+[smoke] FAIL long_generation_validated: long_generation: repetition loop detected: frequent 16-char fragment x2033 (100.0% of text): '!!!!!!!!!!!!!!!!'
+
+==============================================================================
+SMOKE RESULT: FAIL
+==============================================================================

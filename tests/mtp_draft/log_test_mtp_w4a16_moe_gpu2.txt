@@ -1,0 +1,12 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4_moe_plugin: installed MTP draft W4A16 MoE patch (prewarm M=(3, 64, 192, 256), max_M=512)
+qwen4_moe_plugin: quantized MTP draft MoE experts to W4A16 group64 (E=16 w13=(16, 256, 2048)->(16, 256, 1024) w2=(16, 2048, 128)->(16, 2048, 64)) and routed to FastMoE fast_moe
+qwen4_moe_plugin: MTP draft MoE W4A16 fast_moe active (E=16 topk=8 tokens<=512)
+PASS GPU quantizer == CPU reference (torch.Size([4, 128]), torch.Size([4, 4]))
+PASS proxy installed, quantized shapes/dtypes verified
+PASS fast_moe proxy M=8 E=16: max_abs=0.00089 rel_l2=0.00296
+PASS graph capture/replay M=64 E=16: max_diff_vs_eager=0.000000
+PASS unsupported dtype falls back to original TritonExperts.apply
+PASS optimize_draft_model idempotent
+GPU memory allocated: 51.4 MB
+ALL TRACK_D2 MTP W4A16 GPU2 TESTS PASSED

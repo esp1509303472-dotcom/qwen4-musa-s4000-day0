@@ -1,0 +1,64 @@
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4_moe_plugin: failed to install PLE host-table view refresh
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/__init__.py", line 109, in _patch_ple_host_uva_sync
+    from vllm.models.qwen4_exp.nvidia.model import Qwen4ExpForConditionalGeneration
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 21, in <module>
+    from vllm.model_executor.layers.mamba.gdn.qwen_gdn_linear_attn import (
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py", line 41, in <module>
+    from vllm.model_executor.layers.mamba.mamba_mixer2 import mamba_v2_sharded_weight_loader
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/mamba_mixer2.py", line 45, in <module>
+    from vllm.model_executor.layers.mamba.ops.ssd_combined import (
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/ops/ssd_combined.py", line 15, in <module>
+    from .ssd_bmm import _bmm_chunk_fwd
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/ops/ssd_bmm.py", line 16, in <module>
+    triton.Config(
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/autotuner.py", line 281, in __init__
+    device = torch_musa.current_device()
+  File "/usr/local/lib/python3.10/dist-packages/torch_musa/core/device.py", line 128, in current_device
+    _lazy_init()
+  File "/usr/local/lib/python3.10/dist-packages/torch_musa/core/_lazy_init.py", line 118, in _lazy_init
+    torch_musa._MUSAC._musa_init()
+RuntimeError: MUSA driver error: invalid device ordinal
+[throughput] prepared 64 prompts: input_tokens min=265 max=511 unique_prefixes=64/64 max_alignment_diff=1
+
+[throughput] completed: success=16/64, failures=48
+[throughput] FAIL stream=0: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=1: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=3: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=4: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=5: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=7: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=8: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=9: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=11: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=12: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+
+[throughput] === 64-concurrency decode throughput summary ===
+  concurrency                 : 64
+  successes / failures        : 16 / 48
+  max_tokens / ignore_eos     : 512 / True
+  token counting source       : {'usage': 16} (usage.completion_tokens preferred; tokenizer fallback only if missing)
+  total completion_tokens     : 8192
+  total SSE chunks            : 3965 (NOT used as token count)
+  wall_time                   : 157.6224 s
+  [1] end-to-end total output throughput : 51.97 tok/s (sum(completion_tokens) / wall_time)  >= 1200: FAIL
+  [2a] pure-decode aggregate throughput  : 204.69 tok/s (sum per-stream (N_i-1)/(t_last_i-t_first_i), TTFT excluded)  >= 1200: FAIL
+  [2b] steady-window aggregate decode    : N/A (no positive all-64-online window; start=394970.5981, end=394876.0612)  >= 1200: FAIL
+  [3] per-stream TPOT (ms/tok)           : p50=83.634 p95=92.503 mean=81.186 min=39.775 max=94.383
+  per-stream TTFT (ms)                   : p50=49717.20 p95=108960.40 mean=55306.07
+  acceptance gate (steady-window decode >= 1200 tok/s and zero failures): FAIL
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=158
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |  46680/49152MiB |       0.6% |      89.0% |      289.3W |      298.6W
+    1 |  46828/49152MiB |       0.5% |      77.0% |      270.9W |      282.1W
+    2 |  46589/49152MiB |       0.6% |      87.0% |      288.1W |      376.0W
+    3 |  46312/49152MiB |      88.4% |      99.0% |      329.1W |      407.6W
+
+==============================================================================
+THROUGHPUT RESULT: FAIL
+==============================================================================

@@ -1,0 +1,8 @@
+[q3_mix_fast] vs_baseline max_abs=4.8828e-04 mean_abs=1.6016e-07 rel_l2=1.3547e-04 n_diff=627/196608 max_ref_abs=2.7539e-01 at_max(ref=8.5938e-02,out=8.5449e-02) | vs_fp32 rel_l2=2.6442e-03 max_abs=1.2715e-03
+[q3_mix_baseline] vs_baseline max_abs=0.0000e+00 mean_abs=0.0000e+00 rel_l2=0.0000e+00 n_diff=0/196608 max_ref_abs=2.7539e-01 at_max(ref=5.3101e-03,out=5.3101e-03) | vs_fp32 rel_l2=2.6444e-03 max_abs=1.2715e-03
+[q4_mix_fast] vs_baseline max_abs=9.7656e-04 mean_abs=1.7724e-07 rel_l2=1.6981e-04 n_diff=831/262144 max_ref_abs=3.4961e-01 at_max(ref=1.1133e-01,out=1.1230e-01) | vs_fp32 rel_l2=2.6569e-03 max_abs=1.5557e-03
+[q4_mix_baseline] vs_baseline max_abs=0.0000e+00 mean_abs=0.0000e+00 rel_l2=0.0000e+00 n_diff=0/262144 max_ref_abs=3.4961e-01 at_max(ref=7.1106e-03,out=7.1106e-03) | vs_fp32 rel_l2=2.6566e-03 max_abs=1.5557e-03
+[q3_1024_fast] vs_baseline max_abs=9.7656e-04 mean_abs=1.5218e-07 rel_l2=1.9461e-04 n_diff=756/196608 max_ref_abs=2.2754e-01 at_max(ref=9.0820e-02,out=8.9844e-02) | vs_fp32 rel_l2=2.6780e-03 max_abs=8.2895e-04
+[q3_1024_baseline] vs_baseline max_abs=0.0000e+00 mean_abs=0.0000e+00 rel_l2=0.0000e+00 n_diff=0/196608 max_ref_abs=2.2754e-01 at_max(ref=7.7515e-03,out=7.7515e-03) | vs_fp32 rel_l2=2.6787e-03 max_abs=8.2895e-04
+[q4_1024_fast] vs_baseline max_abs=4.8828e-04 mean_abs=2.2558e-07 rel_l2=2.1553e-04 n_diff=1474/262144 max_ref_abs=2.1777e-01 at_max(ref=5.8594e-02,out=5.9082e-02) | vs_fp32 rel_l2=2.6846e-03 max_abs=9.2095e-04
+[q4_1024_baseline] vs_baseline max_abs=0.0000e+00 mean_abs=0.0000e+00 rel_l2=0.0000e+00 n_diff=0/262144 max_ref_abs=2.1777e-01 at_max(ref=7.6904e-03,out=7.6904e-03) | vs_fp32 rel_l2=2.6847e-03 max_abs=9.2095e-04

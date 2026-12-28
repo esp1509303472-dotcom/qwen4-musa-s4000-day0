@@ -1,0 +1,41 @@
+--- a/patch_lmhead_greedy.py	2026-12-28 05:00:20.578715731 +0800
++++ b/patch_lmhead_greedy.py	2026-12-28 08:19:00.521276287 +0800
+@@ -129,8 +129,13 @@
+         logits = logits * scale
+     num_pad = int(getattr(lm.shard_indices, "num_org_vocab_padding", 0) or 0)
+     if num_pad > 0:
+-        logits = logits.clone()
+-        logits[..., -num_pad:] = -float("inf")
++        # Avoid the per-step clone when the logits buffer is writable; clone
++        # only as a fallback for read-only/aliased tensors or graph edge cases.
++        try:
++            logits[..., -num_pad:] = -float("inf")
++        except Exception:
++            logits = logits.clone()
++            logits[..., -num_pad:] = -float("inf")
+     local_vals, local_idx = logits.max(dim=-1)
+     start = int(getattr(lm.shard_indices, "org_vocab_start_index", 0))
+     global_idx = local_idx.to(torch.int64) + start
+@@ -145,10 +150,18 @@
+         from vllm.distributed import get_tp_group
+ 
+         group = get_tp_group()
+-        vals_g = group.all_gather(local_vals.float().unsqueeze(-1), dim=-1)
+-        idx_g = group.all_gather(global_idx.to(torch.int32).unsqueeze(-1), dim=-1)
+-        max_rank = vals_g.argmax(dim=-1, keepdim=True)
+-        top = idx_g.gather(-1, max_rank).squeeze(-1).to(torch.int64)
++        # One [N, 2] TP all_gather: float32 max value + exact float32 token id
++        # (vocab 248320 < 2**24; larger vocab safely falls back to the
++        # original full-logits path because None is returned here).
++        if start + int(logits.shape[-1]) >= (1 << 24):
++            return None
++        pair = torch.stack(
++            [local_vals.float(), global_idx.to(torch.float32)], dim=-1
++        )
++        gathered = group.all_gather(pair, dim=-1)
++        gathered = gathered.view(gathered.shape[0], tp_size, 2)
++        max_rank = gathered[:, :, 0].argmax(dim=-1, keepdim=True)
++        top = gathered[:, :, 1].gather(-1, max_rank).squeeze(-1).to(torch.int64)
+     except Exception:
+         _warn_once("manual local-argmax TP reduction failed", exc_info=True)
+         return None

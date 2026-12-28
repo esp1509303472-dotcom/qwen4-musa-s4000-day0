@@ -1,0 +1,5 @@
+ready q1 m64 p288: True
+ready q1 m64 p544: False
+ready q3 m192 p288: True
+active_page_size: 288
+mem: 8.553472

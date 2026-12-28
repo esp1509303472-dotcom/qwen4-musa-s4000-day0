@@ -1,0 +1,17 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+Priority not set for op rms_norm, using native implementation.
+== packet page size tests ==
+[page=288 ptw=29 cols=8352] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=18 long_mismatch_rows=0 tie_swap_rows=0 short_rows=6 short_bad=0
+  ok True
+[page=544 ptw=16 cols=8704] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=18 long_mismatch_rows=0 tie_swap_rows=0 short_rows=6 short_bad=0
+  ok True
+[page=576 ptw=15 cols=8640] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=18 long_mismatch_rows=0 tie_swap_rows=0 short_rows=6 short_bad=0
+  ok True
+== prefill >2048 fallback test ==
+  prefill fallback succeeded; count cols [2050, 2051, 2048]
+== env logits budget M=256 68K ==
+  M=256 ok; workspace MB [20.71] budget MB 134.217728
+== skip_topk cache-only test ==
+  caches exact & out untouched: True
+EXTRA OK: True True True True

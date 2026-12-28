@@ -1,0 +1,7 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+mem_alloc=46.2MB
+[full max_seq_meta=40960 src_seq=mix] per-layer 1.6725 ms x10 16.725 ms
+mode: {'select': 10}
+section ms/layer: setup/split=0.1827 q_norm=0.3572 q_rope=0.1457 compress=0.4434 k_norm_rope=0.1369 stores=1.1674 selection=0.0229 sum= 2.4562
+components ms/layer: q_norm=0.1082 q_rope=0.2294 compress=0.1144 k_norm=0.0870 k_rope=0.2315 stores=0.1134 fill=0.0521 decode_select=1.0484 expand=0.0591
+mem_alloc_end=46.2MB

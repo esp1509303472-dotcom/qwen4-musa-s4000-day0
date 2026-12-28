@@ -1,0 +1,4 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+[perf64_2k] seq=2048 rows=64 selected=2048 nb=4 rel_l2=3.8677e-02 cos=0.9992523 bf16=2.5272ms/layer 8bit=3.6103ms/layer ratio=1.429 mem_now=7.0MB peak=9.1MB
+[perf64_68k] seq=69632 rows=64 selected=2048 nb=121 rel_l2=3.8519e-02 cos=0.9992581 bf16=2.5933ms/layer 8bit=3.6218ms/layer ratio=1.397 mem_now=180.3MB peak=182.4MB
+PERF_PEAK 182.362112

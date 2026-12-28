@@ -1,0 +1,1285 @@
+[cfg_outer] arm=k2 port=8000 spec_tokens=2 capture_sizes=[3,64,192] max_capture=192
+[cfg_outer] util=0.88 kv_dtype=auto max_model_len=40960 sparse_logits_mb=128
+[cfg_outer] draft_prewarm_M=3,64,192 fast_moe_prewarm_M=3,4,5,64,192,256,320,4096
+[cfg_outer] date=2026-12-28T16:13:44+08:00 host=<container-host>
+[cfg_outer] no listener on port 8000; skipping stop
+GPUs 0-3 verified 0MiB via mthreads-gmi
+numa_pin_vllm: plan API=0-3 Engine=4-5 Workers=6-11;12-17;18-23;24-29 Pinner=30-31 (HT siblings 64-95 excluded)
+numa_pin_vllm: launching: bash /workspace/qwen4_moe_plugin/track_cfg_k3/run_cfg_inner.sh
+numa_pin_vllm: pid=40116 ppid=40021 comm=vllm class=api -> cpus=0-3 (re-pinned 1 tids)
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled QSA raw rope-position cache for LM-only text
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: installed shared QSA topk buffer reuse
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: enabled Track A fast BM8 W4A16 MoE (max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track C fast GDN spec-decode patch
+WARNING:qwen4_moe_plugin.track_d.qsa_draft_metadata:qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed QWEN4_FAST_TOKENIZER fast tokenizer hook (mode=hybrid)
+WARNING:qwen4_moe_plugin.track_i_fused_small:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path (env QWEN4_TRACK_I_FUSED_SMALL=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path
+WARNING:qwen4_moe_plugin.local_argmax_1d:qwen4_moe_plugin: enabled Track I 1D contiguous packed local-argmax (single flat dim=0 all_gather, layout [tp,2,N])
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I 1D contiguous packed local-argmax
+WARNING:qwen4_moe_plugin.track_w_router_fusion:qwen4_moe_plugin: installed Track W router fusion overlay (env QWEN4_TRACK_W_ROUTER_FUSION=1; E=256 softmax/top-k fused into Track I post-GEMM)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track W router fusion overlay
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track Y lane-packed HC wrapper from /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track HH lane2 HC wrapper from /workspace/qwen4_moe_plugin/track_hh_hc_retile/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track FE HC/QSA FP8 epilogue fusion
+WARNING:qwen4_moe_plugin.qsa_sparse_kv:qwen4_moe_plugin: Track J2 long-context sparse QSA patch installed (packed splitD q2-4 + per-row fallback, 1..68K, graph-safe)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J2 sparse QSA attention
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J3 fast dynamic QSA indexer
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:qwen4_moe_plugin: installed Track AA native WMMA+LUT sparse QSA attention
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: installed MTP draft W4A16 MoE patch (prewarm M=(3, 64, 192), max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft W4A16 MoE
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: installed MTP draft fc_embedding/fc_hidden local-linear patch
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft fc-local patch
+WARNING:qwen4_moe_plugin.track_d2.graph_sync_selective:qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 selective graph sync (target_only)
+WARNING:qwen4_moe_plugin.wave6_dummy_smem:wave6_dummy_smem: enabled drop-in patched libs: router_fusion_small,qsa_epilogue_fp8,qwen4_fast_moe,qsa_sparse_wmma,hc_fused:large2
+WARNING:qwen4_moe_plugin.wave6_moe_epilogue:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion (mode=nobar)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion
+WARNING:qwen4_moe_plugin.wave6.draft_fused_prenorm:qwen4_moe_plugin: installed Wave6 fused draft prenorm
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 draft fused prenorm
+(APIServer pid=40116) INFO 12-28 16:13:58 [api_utils.py:347] 
+(APIServer pid=40116) INFO 12-28 16:13:58 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=40116) INFO 12-28 16:13:58 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.32.1.dev77+g56e3396cea
+(APIServer pid=40116) INFO 12-28 16:13:58 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /workspace/models/Qwen4-35B-A3B-W4A16
+(APIServer pid=40116) INFO 12-28 16:13:58 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=40116) INFO 12-28 16:13:58 [api_utils.py:347] 
+(APIServer pid=40116) INFO 12-28 16:13:58 [api_utils.py:286] non-default args: {'model_tag': '/workspace/models/Qwen4-35B-A3B-W4A16', 'chat_template': '/workspace/models/Qwen4-35B-A3B/tokenizer-compat/chat_template.jinja', 'default_chat_template_kwargs': {'reasoning_effort': 'off'}, 'host': '0.0.0.0', 'model': '/workspace/models/Qwen4-35B-A3B-W4A16', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 40960, 'served_model_name': ['Qwen4-35B-A3B'], 'hf_overrides': {'text_config': {'mamba_ssm_dtype': 'bfloat16'}}, 'generation_config': 'vllm', 'override_generation_config': {'temperature': 0}, 'tensor_parallel_size': 4, 'disable_custom_all_reduce': True, 'block_size': 32, 'gpu_memory_utilization': 0.88, 'language_model_only': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 64, 'stream_interval': 8, 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 2}, 'compilation_config': {'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [3, 64, 192], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': 192, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'attention_config': AttentionConfig(backend=<AttentionBackendEnum.FLASH_ATTN: 'vllm.v1.attention.backends.flash_attn.FlashAttentionBackend'>, minimax_m3_msa_decode_backend='triton', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, indexer_kv_dtype='auto', indexer_sparse_logits=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None), 'kernel_config': KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=[], fused_add_rms_norm=[], gelu_and_mul_sparse=[]), enable_flashinfer_autotune=None, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)}
+(APIServer pid=40116) INFO 12-28 16:13:58 [model.py:733] Resolved architecture: Qwen4MoeForConditionalGeneration
+(APIServer pid=40116) INFO 12-28 16:13:58 [model.py:2152] Using max model len 40960
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using Rust fast tokenizer from /workspace/models/Qwen4-35B-A3B-W4A16/tokenizer-compat (slow_tokenizer=False, mode=hybrid, root=/workspace/models/Qwen4-35B-A3B-W4A16)
+(APIServer pid=40116) INFO 12-28 16:14:01 [model.py:951] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=40116) INFO 12-28 16:14:01 [model.py:1008] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=40116) INFO 12-28 16:14:01 [model.py:733] Resolved architecture: Qwen4ExpMTP
+(APIServer pid=40116) INFO 12-28 16:14:01 [model.py:2152] Using max model len 1048576
+(APIServer pid=40116) WARNING 12-28 16:14:01 [speculative.py:1382] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(APIServer pid=40116) INFO 12-28 16:14:01 [speculative.py:1670] Overriding draft model max model len from 1048576 to 40960
+(APIServer pid=40116) INFO 12-28 16:14:01 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=40116) INFO 12-28 16:14:01 [config.py:688] Mamba cache mode is set to 'align' for Qwen4MoeForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=40116) INFO 12-28 16:14:01 [vllm.py:1412] Resolved Engram configuration: EngramConfig(cpu_offload=True, embedding_across_dp=False, dp_shared_memory=False, use_thp=False)
+(APIServer pid=40116) INFO 12-28 16:14:01 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=40116) WARNING 12-28 16:14:01 [vllm.py:2276] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=40116) INFO 12-28 16:14:01 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+numa_pin_vllm: pid=40147 ppid=40116 comm=python class=api -> cpus=0-3
+numa_pin_vllm: pid=40146 ppid=40116 comm=python class=api -> cpus=0-3
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+numa_pin_vllm: pid=40147 ppid=40116 comm=VLLM::EngineCor class=engine -> cpus=4-5 (re-pinned 5 tids)
+(EngineCore pid=40147) INFO 12-28 16:14:15 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(EngineCore pid=40147) INFO 12-28 16:14:15 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(EngineCore pid=40147) INFO 12-28 16:14:15 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled QSA raw rope-position cache for LM-only text
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: installed shared QSA topk buffer reuse
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: enabled Track A fast BM8 W4A16 MoE (max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track C fast GDN spec-decode patch
+WARNING:qwen4_moe_plugin.track_d.qsa_draft_metadata:qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed QWEN4_FAST_TOKENIZER fast tokenizer hook (mode=hybrid)
+WARNING:qwen4_moe_plugin.track_i_fused_small:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path (env QWEN4_TRACK_I_FUSED_SMALL=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path
+WARNING:qwen4_moe_plugin.local_argmax_1d:qwen4_moe_plugin: enabled Track I 1D contiguous packed local-argmax (single flat dim=0 all_gather, layout [tp,2,N])
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I 1D contiguous packed local-argmax
+WARNING:qwen4_moe_plugin.track_w_router_fusion:qwen4_moe_plugin: installed Track W router fusion overlay (env QWEN4_TRACK_W_ROUTER_FUSION=1; E=256 softmax/top-k fused into Track I post-GEMM)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track W router fusion overlay
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track Y lane-packed HC wrapper from /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track HH lane2 HC wrapper from /workspace/qwen4_moe_plugin/track_hh_hc_retile/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track FE HC/QSA FP8 epilogue fusion
+WARNING:qwen4_moe_plugin.qsa_sparse_kv:qwen4_moe_plugin: Track J2 long-context sparse QSA patch installed (packed splitD q2-4 + per-row fallback, 1..68K, graph-safe)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J2 sparse QSA attention
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J3 fast dynamic QSA indexer
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:qwen4_moe_plugin: installed Track AA native WMMA+LUT sparse QSA attention
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: installed MTP draft W4A16 MoE patch (prewarm M=(3, 64, 192), max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft W4A16 MoE
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: installed MTP draft fc_embedding/fc_hidden local-linear patch
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft fc-local patch
+WARNING:qwen4_moe_plugin.track_d2.graph_sync_selective:qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 selective graph sync (target_only)
+WARNING:qwen4_moe_plugin.wave6_dummy_smem:wave6_dummy_smem: enabled drop-in patched libs: router_fusion_small,qsa_epilogue_fp8,qwen4_fast_moe,qsa_sparse_wmma,hc_fused:large2
+WARNING:qwen4_moe_plugin.wave6_moe_epilogue:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion (mode=nobar)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion
+WARNING:qwen4_moe_plugin.wave6.draft_fused_prenorm:qwen4_moe_plugin: installed Wave6 fused draft prenorm
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 draft fused prenorm
+(EngineCore pid=40147) INFO 12-28 16:14:17 [core.py:133] Initializing a V1 LLM engine (v0.32.1.dev77+g56e3396cea) with config: model='/workspace/models/Qwen4-35B-A3B-W4A16', speculative_config=SpeculativeConfig(method='mtp', model='/workspace/models/Qwen4-35B-A3B-W4A16', num_spec_tokens=2), tokenizer='/workspace/models/Qwen4-35B-A3B-W4A16', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=40960, download_dir=None, load_format=auto, tensor_parallel_size=4, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=musa, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen4-35B-A3B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [3, 64, 192], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 192, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=40147) INFO 12-28 16:14:17 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=<container-ip> (local), world_size=4, local_world_size=4
+numa_pin_vllm: pid=40165 ppid=40147 comm=python class=api -> cpus=0-3 (re-pinned 1 tids)
+numa_pin_vllm: pid=40167 ppid=40147 comm=python class=api -> cpus=0-3 (re-pinned 1 tids)
+numa_pin_vllm: pid=40182 ppid=40147 comm=python class=api -> cpus=0-3 (re-pinned 1 tids)
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(VllmWorker-0 pid=40165) INFO 12-28 16:14:28 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-0 pid=40165) INFO 12-28 16:14:28 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-0 pid=40165) INFO 12-28 16:14:28 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled QSA raw rope-position cache for LM-only text
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: installed shared QSA topk buffer reuse
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: enabled Track A fast BM8 W4A16 MoE (max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track C fast GDN spec-decode patch
+WARNING:qwen4_moe_plugin.track_d.qsa_draft_metadata:qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed QWEN4_FAST_TOKENIZER fast tokenizer hook (mode=hybrid)
+WARNING:qwen4_moe_plugin.track_i_fused_small:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path (env QWEN4_TRACK_I_FUSED_SMALL=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path
+WARNING:qwen4_moe_plugin.local_argmax_1d:qwen4_moe_plugin: enabled Track I 1D contiguous packed local-argmax (single flat dim=0 all_gather, layout [tp,2,N])
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I 1D contiguous packed local-argmax
+WARNING:qwen4_moe_plugin.track_w_router_fusion:qwen4_moe_plugin: installed Track W router fusion overlay (env QWEN4_TRACK_W_ROUTER_FUSION=1; E=256 softmax/top-k fused into Track I post-GEMM)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track W router fusion overlay
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track Y lane-packed HC wrapper from /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track HH lane2 HC wrapper from /workspace/qwen4_moe_plugin/track_hh_hc_retile/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track FE HC/QSA FP8 epilogue fusion
+WARNING:qwen4_moe_plugin.qsa_sparse_kv:qwen4_moe_plugin: Track J2 long-context sparse QSA patch installed (packed splitD q2-4 + per-row fallback, 1..68K, graph-safe)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J2 sparse QSA attention
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J3 fast dynamic QSA indexer
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:qwen4_moe_plugin: installed Track AA native WMMA+LUT sparse QSA attention
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: installed MTP draft W4A16 MoE patch (prewarm M=(3, 64, 192), max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft W4A16 MoE
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: installed MTP draft fc_embedding/fc_hidden local-linear patch
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft fc-local patch
+WARNING:qwen4_moe_plugin.track_d2.graph_sync_selective:qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 selective graph sync (target_only)
+WARNING:qwen4_moe_plugin.wave6_dummy_smem:wave6_dummy_smem: enabled drop-in patched libs: router_fusion_small,qsa_epilogue_fp8,qwen4_fast_moe,qsa_sparse_wmma,hc_fused:large2
+WARNING:qwen4_moe_plugin.wave6_moe_epilogue:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion (mode=nobar)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion
+WARNING:qwen4_moe_plugin.wave6.draft_fused_prenorm:qwen4_moe_plugin: installed Wave6 fused draft prenorm
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 draft fused prenorm
+(Worker pid=40165) INFO 12-28 16:14:30 [parallel_state.py:1906] world_size=4 rank=0 local_rank=0 distributed_init_method=file:///workspace/tmp/pid_40147/vllm_dist_614399e600ca45c6a4b7900f220e1f8e backend=mccl
+numa_pin_vllm: pid=40197 ppid=40147 comm=python class=api -> cpus=0-3 (re-pinned 1 tids)
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(VllmWorker-1 pid=40167) INFO 12-28 16:14:32 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-1 pid=40167) INFO 12-28 16:14:32 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-1 pid=40167) INFO 12-28 16:14:32 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled QSA raw rope-position cache for LM-only text
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: installed shared QSA topk buffer reuse
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: enabled Track A fast BM8 W4A16 MoE (max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track C fast GDN spec-decode patch
+WARNING:qwen4_moe_plugin.track_d.qsa_draft_metadata:qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed QWEN4_FAST_TOKENIZER fast tokenizer hook (mode=hybrid)
+WARNING:qwen4_moe_plugin.track_i_fused_small:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path (env QWEN4_TRACK_I_FUSED_SMALL=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path
+WARNING:qwen4_moe_plugin.local_argmax_1d:qwen4_moe_plugin: enabled Track I 1D contiguous packed local-argmax (single flat dim=0 all_gather, layout [tp,2,N])
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I 1D contiguous packed local-argmax
+WARNING:qwen4_moe_plugin.track_w_router_fusion:qwen4_moe_plugin: installed Track W router fusion overlay (env QWEN4_TRACK_W_ROUTER_FUSION=1; E=256 softmax/top-k fused into Track I post-GEMM)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track W router fusion overlay
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track Y lane-packed HC wrapper from /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track HH lane2 HC wrapper from /workspace/qwen4_moe_plugin/track_hh_hc_retile/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track FE HC/QSA FP8 epilogue fusion
+WARNING:qwen4_moe_plugin.qsa_sparse_kv:qwen4_moe_plugin: Track J2 long-context sparse QSA patch installed (packed splitD q2-4 + per-row fallback, 1..68K, graph-safe)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J2 sparse QSA attention
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J3 fast dynamic QSA indexer
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:qwen4_moe_plugin: installed Track AA native WMMA+LUT sparse QSA attention
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: installed MTP draft W4A16 MoE patch (prewarm M=(3, 64, 192), max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft W4A16 MoE
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: installed MTP draft fc_embedding/fc_hidden local-linear patch
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft fc-local patch
+WARNING:qwen4_moe_plugin.track_d2.graph_sync_selective:qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 selective graph sync (target_only)
+WARNING:qwen4_moe_plugin.wave6_dummy_smem:wave6_dummy_smem: enabled drop-in patched libs: router_fusion_small,qsa_epilogue_fp8,qwen4_fast_moe,qsa_sparse_wmma,hc_fused:large2
+WARNING:qwen4_moe_plugin.wave6_moe_epilogue:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion (mode=nobar)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion
+WARNING:qwen4_moe_plugin.wave6.draft_fused_prenorm:qwen4_moe_plugin: installed Wave6 fused draft prenorm
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 draft fused prenorm
+(Worker pid=40167) INFO 12-28 16:14:34 [parallel_state.py:1906] world_size=4 rank=1 local_rank=1 distributed_init_method=file:///workspace/tmp/pid_40147/vllm_dist_614399e600ca45c6a4b7900f220e1f8e backend=mccl
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(VllmWorker-2 pid=40182) INFO 12-28 16:14:37 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-2 pid=40182) INFO 12-28 16:14:37 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-2 pid=40182) INFO 12-28 16:14:37 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled QSA raw rope-position cache for LM-only text
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: installed shared QSA topk buffer reuse
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: enabled Track A fast BM8 W4A16 MoE (max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track C fast GDN spec-decode patch
+WARNING:qwen4_moe_plugin.track_d.qsa_draft_metadata:qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed QWEN4_FAST_TOKENIZER fast tokenizer hook (mode=hybrid)
+WARNING:qwen4_moe_plugin.track_i_fused_small:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path (env QWEN4_TRACK_I_FUSED_SMALL=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path
+WARNING:qwen4_moe_plugin.local_argmax_1d:qwen4_moe_plugin: enabled Track I 1D contiguous packed local-argmax (single flat dim=0 all_gather, layout [tp,2,N])
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I 1D contiguous packed local-argmax
+WARNING:qwen4_moe_plugin.track_w_router_fusion:qwen4_moe_plugin: installed Track W router fusion overlay (env QWEN4_TRACK_W_ROUTER_FUSION=1; E=256 softmax/top-k fused into Track I post-GEMM)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track W router fusion overlay
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track Y lane-packed HC wrapper from /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track HH lane2 HC wrapper from /workspace/qwen4_moe_plugin/track_hh_hc_retile/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track FE HC/QSA FP8 epilogue fusion
+WARNING:qwen4_moe_plugin.qsa_sparse_kv:qwen4_moe_plugin: Track J2 long-context sparse QSA patch installed (packed splitD q2-4 + per-row fallback, 1..68K, graph-safe)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J2 sparse QSA attention
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J3 fast dynamic QSA indexer
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:qwen4_moe_plugin: installed Track AA native WMMA+LUT sparse QSA attention
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: installed MTP draft W4A16 MoE patch (prewarm M=(3, 64, 192), max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft W4A16 MoE
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: installed MTP draft fc_embedding/fc_hidden local-linear patch
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft fc-local patch
+WARNING:qwen4_moe_plugin.track_d2.graph_sync_selective:qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 selective graph sync (target_only)
+WARNING:qwen4_moe_plugin.wave6_dummy_smem:wave6_dummy_smem: enabled drop-in patched libs: router_fusion_small,qsa_epilogue_fp8,qwen4_fast_moe,qsa_sparse_wmma,hc_fused:large2
+WARNING:qwen4_moe_plugin.wave6_moe_epilogue:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion (mode=nobar)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion
+WARNING:qwen4_moe_plugin.wave6.draft_fused_prenorm:qwen4_moe_plugin: installed Wave6 fused draft prenorm
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 draft fused prenorm
+(Worker pid=40182) INFO 12-28 16:14:39 [parallel_state.py:1906] world_size=4 rank=2 local_rank=2 distributed_init_method=file:///workspace/tmp/pid_40147/vllm_dist_614399e600ca45c6a4b7900f220e1f8e backend=mccl
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(VllmWorker-3 pid=40197) INFO 12-28 16:14:42 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-3 pid=40197) INFO 12-28 16:14:42 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-3 pid=40197) INFO 12-28 16:14:42 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled QSA raw rope-position cache for LM-only text
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: installed shared QSA topk buffer reuse
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: enabled Track A fast BM8 W4A16 MoE (max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track C fast GDN spec-decode patch
+WARNING:qwen4_moe_plugin.track_d.qsa_draft_metadata:qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed QWEN4_FAST_TOKENIZER fast tokenizer hook (mode=hybrid)
+WARNING:qwen4_moe_plugin.track_i_fused_small:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path (env QWEN4_TRACK_I_FUSED_SMALL=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I fused gate+shared-expert BF16 path
+WARNING:qwen4_moe_plugin.local_argmax_1d:qwen4_moe_plugin: enabled Track I 1D contiguous packed local-argmax (single flat dim=0 all_gather, layout [tp,2,N])
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track I 1D contiguous packed local-argmax
+WARNING:qwen4_moe_plugin.track_w_router_fusion:qwen4_moe_plugin: installed Track W router fusion overlay (env QWEN4_TRACK_W_ROUTER_FUSION=1; E=256 softmax/top-k fused into Track I post-GEMM)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track W router fusion overlay
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track Y lane-packed HC wrapper from /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: preloaded Track HH lane2 HC wrapper from /workspace/qwen4_moe_plugin/track_hh_hc_retile/hc_fused.py
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track FE HC/QSA FP8 epilogue fusion
+WARNING:qwen4_moe_plugin.qsa_sparse_kv:qwen4_moe_plugin: Track J2 long-context sparse QSA patch installed (packed splitD q2-4 + per-row fallback, 1..68K, graph-safe)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J2 sparse QSA attention
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track J3 fast dynamic QSA indexer
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:qwen4_moe_plugin: installed Track AA native WMMA+LUT sparse QSA attention
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: installed MTP draft W4A16 MoE patch (prewarm M=(3, 64, 192), max_M=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft W4A16 MoE
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: installed MTP draft fc_embedding/fc_hidden local-linear patch
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 MTP draft fc-local patch
+WARNING:qwen4_moe_plugin.track_d2.graph_sync_selective:qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Track D2 selective graph sync (target_only)
+WARNING:qwen4_moe_plugin.wave6_dummy_smem:wave6_dummy_smem: enabled drop-in patched libs: router_fusion_small,qsa_epilogue_fp8,qwen4_fast_moe,qsa_sparse_wmma,hc_fused:large2
+WARNING:qwen4_moe_plugin.wave6_moe_epilogue:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion (mode=nobar)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion
+WARNING:qwen4_moe_plugin.wave6.draft_fused_prenorm:qwen4_moe_plugin: installed Wave6 fused draft prenorm
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 draft fused prenorm
+(Worker pid=40197) INFO 12-28 16:14:44 [parallel_state.py:1906] world_size=4 rank=3 local_rank=3 distributed_init_method=file:///workspace/tmp/pid_40147/vllm_dist_614399e600ca45c6a4b7900f220e1f8e backend=mccl
+(Worker pid=40165) INFO 12-28 16:14:44 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=40165) INFO 12-28 16:14:44 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=40165) INFO 12-28 16:14:44 [cuda_communicator.py:412] Using [] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=40197) INFO 12-28 16:14:44 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=40197) INFO 12-28 16:14:44 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=40167) INFO 12-28 16:14:44 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=40167) INFO 12-28 16:14:44 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=40182) INFO 12-28 16:14:44 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=40182) INFO 12-28 16:14:44 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=40165) INFO 12-28 16:14:45 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=40165) INFO 12-28 16:14:45 [cuda_communicator.py:412] Using [] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=40165) INFO 12-28 16:14:45 [parallel_state.py:2350] rank 0 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=40165) INFO 12-28 16:14:45 [gpu_worker.py:519] Using V2 Model Runner
+(Worker pid=40167) INFO 12-28 16:14:45 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=40182) INFO 12-28 16:14:45 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=40197) INFO 12-28 16:14:45 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker_TP0 pid=40165) INFO 12-28 16:14:47 [model_runner.py:392] Loading model from scratch...
+(Worker_TP0 pid=40165) INFO 12-28 16:14:47 [qwen_gdn_linear_attn.py:228] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(Worker_TP0 pid=40165) INFO 12-28 16:14:47 [qwen_gdn_linear_attn.py:614] Falling back to the Triton GDN spec decode path: torch.ops._C.fused_gdn_decode_post_conv_mtp is not built
+(Worker_TP0 pid=40165) INFO 12-28 16:14:47 [qwen_gdn_linear_attn.py:628] GDN spec decode kernel: triton
+(Worker_TP0 pid=40165) INFO 12-28 16:14:47 [compressed_tensors_moe.py:139] Using CompressedTensorsWNA16MoEMethod
+(Worker_TP0 pid=40165) INFO 12-28 16:14:47 [int_wna16.py:356] Using 'TRITON' WNA16 MoE backend.
+(Worker_TP0 pid=40165) WARNING 12-28 16:14:47 [ngram_embedding.py:469] Allocating Engram/PLE host tables without pin_memory on MUSA to avoid illegal memory access during load.
+numa_pin_vllm: pid=40197 ppid=40147 comm=VLLM::Worker_TP class=worker3 -> cpus=24-29 (re-pinned 250 tids)
+numa_pin_vllm: pid=40182 ppid=40147 comm=VLLM::Worker_TP class=worker2 -> cpus=18-23 (re-pinned 250 tids)
+numa_pin_vllm: pid=40167 ppid=40147 comm=VLLM::Worker_TP class=worker1 -> cpus=12-17 (re-pinned 250 tids)
+numa_pin_vllm: pid=40165 ppid=40147 comm=VLLM::Worker_TP class=worker0 -> cpus=6-11 (re-pinned 251 tids)
+numa_pin_vllm: pid=41213 ppid=40165 comm=python class=api -> cpus=0-3
+numa_pin_vllm: pid=41217 ppid=0 comm=? class=api -> cpus=0-3
+(Worker_TP1 pid=40167) INFO 12-28 16:14:52 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_TP3 pid=40197) INFO 12-28 16:14:52 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_TP0 pid=40165) INFO 12-28 16:14:53 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_TP2 pid=40182) INFO 12-28 16:14:53 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_TP0 pid=40165) INFO 12-28 16:14:53 [flash_attn.py:1121] Using FlashAttention version 3
+(Worker_TP1 pid=40167) WARNING 12-28 16:14:53 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP3 pid=40197) WARNING 12-28 16:14:53 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=40165) WARNING 12-28 16:14:53 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=40165) INFO 12-28 16:14:53 [base_loader.py:82] Initializing model took 6.168289 seconds
+(Worker_TP0 pid=40165) INFO 12-28 16:14:53 [weight_utils.py:1108] Filesystem type for checkpoints: EXT4. Checkpoint size: 61.78 GiB. Available RAM: 231.02 GiB.
+(Worker_TP0 pid=40165) INFO 12-28 16:14:53 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/33 [00:00<?, ?it/s]
+(Worker_TP2 pid=40182) WARNING 12-28 16:14:54 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+
+Loading safetensors checkpoint shards:   3% Completed | 1/33 [00:02<01:09,  2.17s/it]
+
+Loading safetensors checkpoint shards:   6% Completed | 2/33 [00:04<01:08,  2.19s/it]
+
+Loading safetensors checkpoint shards:   9% Completed | 3/33 [00:05<00:56,  1.89s/it]
+
+Loading safetensors checkpoint shards:  33% Completed | 11/33 [00:06<00:07,  3.12it/s]
+
+Loading safetensors checkpoint shards:  42% Completed | 14/33 [00:06<00:05,  3.28it/s]
+
+Loading safetensors checkpoint shards:  48% Completed | 16/33 [00:07<00:05,  3.36it/s]
+
+Loading safetensors checkpoint shards:  55% Completed | 18/33 [00:08<00:04,  3.37it/s]
+
+Loading safetensors checkpoint shards:  58% Completed | 19/33 [00:08<00:04,  3.37it/s]
+
+Loading safetensors checkpoint shards:  61% Completed | 20/33 [00:08<00:03,  3.39it/s]
+
+Loading safetensors checkpoint shards:  64% Completed | 21/33 [00:08<00:03,  3.53it/s]
+
+Loading safetensors checkpoint shards:  67% Completed | 22/33 [00:09<00:03,  3.54it/s]
+
+Loading safetensors checkpoint shards:  70% Completed | 23/33 [00:09<00:02,  3.59it/s]
+
+Loading safetensors checkpoint shards:  73% Completed | 24/33 [00:09<00:02,  3.58it/s]
+
+Loading safetensors checkpoint shards:  76% Completed | 25/33 [00:09<00:02,  3.59it/s]
+
+Loading safetensors checkpoint shards:  79% Completed | 26/33 [00:10<00:01,  3.66it/s]
+
+Loading safetensors checkpoint shards:  82% Completed | 27/33 [00:10<00:01,  3.47it/s]
+
+Loading safetensors checkpoint shards:  85% Completed | 28/33 [00:10<00:01,  3.63it/s]
+
+Loading safetensors checkpoint shards:  88% Completed | 29/33 [00:11<00:01,  3.53it/s]
+
+Loading safetensors checkpoint shards:  91% Completed | 30/33 [00:11<00:00,  3.69it/s]
+
+Loading safetensors checkpoint shards:  94% Completed | 31/33 [00:11<00:00,  3.41it/s]
+
+Loading safetensors checkpoint shards:  97% Completed | 32/33 [00:12<00:00,  2.02it/s]
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 9 duplicate layer(s)
+
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:13<00:00,  1.64it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:13<00:00,  2.44it/s]
+
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 9 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 9 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 9 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 10 duplicate layer(s)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 10 duplicate layer(s)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 10 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 10 duplicate layer(s)
+(Worker_TP0 pid=40165) INFO 12-28 16:15:09 [default_loader.py:501] Loading weights took 15.41 seconds
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+(Worker_TP3 pid=40197) WARNING 12-28 16:15:09 [config.py:871] Qwen3.5 model specifies mamba_ssm_dtype='float32' in its config, but --mamba-ssm-cache-dtype='bfloat16' was passed. Using the user-specified value.
+(Worker_TP3 pid=40197) INFO 12-28 16:15:09 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP3 pid=40197) WARNING 12-28 16:15:09 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+(Worker_TP0 pid=40165) INFO 12-28 16:15:09 [int_wna16.py:471] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP0 pid=40165) INFO 12-28 16:15:09 [int_wna16.py:472] Using TritonWNA16Experts
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+(Worker_TP1 pid=40167) WARNING 12-28 16:15:10 [config.py:871] Qwen3.5 model specifies mamba_ssm_dtype='float32' in its config, but --mamba-ssm-cache-dtype='bfloat16' was passed. Using the user-specified value.
+(Worker_TP1 pid=40167) INFO 12-28 16:15:10 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP1 pid=40167) WARNING 12-28 16:15:10 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=40165) WARNING 12-28 16:15:10 [config.py:871] Qwen3.5 model specifies mamba_ssm_dtype='float32' in its config, but --mamba-ssm-cache-dtype='bfloat16' was passed. Using the user-specified value.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:10 [vllm.py:1412] Resolved Engram configuration: EngramConfig(cpu_offload=True, embedding_across_dp=False, dp_shared_memory=False, use_thp=False)
+(Worker_TP0 pid=40165) INFO 12-28 16:15:10 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=40165) WARNING 12-28 16:15:10 [vllm.py:2276] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:10 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(Worker_TP2 pid=40182) WARNING 12-28 16:15:10 [config.py:871] Qwen3.5 model specifies mamba_ssm_dtype='float32' in its config, but --mamba-ssm-cache-dtype='bfloat16' was passed. Using the user-specified value.
+(Worker_TP2 pid=40182) INFO 12-28 16:15:10 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=40165) INFO 12-28 16:15:10 [unquantized.py:359] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON'].
+(Worker_TP0 pid=40165) WARNING 12-28 16:15:10 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:10 [base_loader.py:82] Initializing model took 0.078579 seconds
+(Worker_TP2 pid=40182) WARNING 12-28 16:15:10 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:10 [weight_utils.py:1108] Filesystem type for checkpoints: EXT4. Checkpoint size: 61.78 GiB. Available RAM: 192.61 GiB.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/33 [00:00<?, ?it/s]
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+
+Loading safetensors checkpoint shards:  94% Completed | 31/33 [00:00<00:00, 60.26it/s]
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:01<00:00, 25.16it/s]
+
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+WARNING:qwen4_moe_plugin.shared_qsa_buffer:qwen4_moe_plugin: shared QSA topk_indices_buffer across 1 duplicate layer(s)
+(Worker_TP0 pid=40165) INFO 12-28 16:15:12 [default_loader.py:501] Loading weights took 2.04 seconds
+(Worker_TP0 pid=40165) INFO 12-28 16:15:12 [unquantized.py:523] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP0 pid=40165) INFO 12-28 16:15:12 [unquantized.py:524] Using TritonExperts MoE backend
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: quantized MTP draft MoE experts to W4A16 group64 (E=256 w13=(256, 256, 2048)->(256, 256, 1024) w2=(256, 2048, 128)->(256, 2048, 64)) and routed to Track A fast_moe
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: quantized MTP draft MoE experts to W4A16 group64 (E=256 w13=(256, 256, 2048)->(256, 256, 1024) w2=(256, 2048, 128)->(256, 2048, 64)) and routed to Track A fast_moe
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: quantized MTP draft MoE experts to W4A16 group64 (E=256 w13=(256, 256, 2048)->(256, 256, 1024) w2=(256, 2048, 128)->(256, 2048, 64)) and routed to Track A fast_moe
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: quantized MTP draft MoE experts to W4A16 group64 (E=256 w13=(256, 256, 2048)->(256, 256, 1024) w2=(256, 2048, 128)->(256, 2048, 64)) and routed to Track A fast_moe
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_embedding gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_embedding gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_embedding gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_embedding gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_hidden gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_hidden gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_hidden gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_fc_local:qwen4_moe_plugin: MTP draft fc_hidden gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+(Worker_TP3 pid=40197) INFO 12-28 16:15:16 [model_runner.py:424] Model loading took 7.02 GiB memory and 28.964464 seconds
+(Worker_TP0 pid=40165) INFO 12-28 16:15:16 [model_runner.py:424] Model loading took 7.02 GiB memory and 28.944225 seconds
+(Worker_TP1 pid=40167) INFO 12-28 16:15:16 [model_runner.py:424] Model loading took 7.02 GiB memory and 28.967618 seconds
+(Worker_TP2 pid=40182) INFO 12-28 16:15:16 [model_runner.py:424] Model loading took 7.02 GiB memory and 28.538214 seconds
+(Worker_TP3 pid=40197) INFO 12-28 16:15:16 [interface.py:1101] Setting attention block size to 288 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP3 pid=40197) INFO 12-28 16:15:16 [interface.py:1125] Padding mamba page size by 4.35% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:16 [interface.py:1101] Setting attention block size to 288 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:16 [interface.py:1125] Padding mamba page size by 4.35% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP1 pid=40167) INFO 12-28 16:15:16 [interface.py:1101] Setting attention block size to 288 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=40167) INFO 12-28 16:15:16 [interface.py:1125] Padding mamba page size by 4.35% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP2 pid=40182) INFO 12-28 16:15:16 [interface.py:1101] Setting attention block size to 288 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP2 pid=40182) INFO 12-28 16:15:16 [interface.py:1125] Padding mamba page size by 4.35% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=40147) INFO 12-28 16:15:16 [utils.py:347] Using BLNHC KV cache layout.
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: Track A fast W4A16 BM8 MoE active: tokens=4096 topk=8 E=256 H=2048 I=128
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: Track A fast W4A16 BM8 MoE active: tokens=4096 topk=8 E=256 H=2048 I=128
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: Track A fast W4A16 BM8 MoE active: tokens=4096 topk=8 E=256 H=2048 I=128
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: Track A fast W4A16 BM8 MoE active: tokens=4096 topk=8 E=256 H=2048 I=128
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: MTP draft MoE W4A16 fast_moe active (E=256 topk=8 tokens<=4096)
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: MTP draft MoE W4A16 fast_moe active (E=256 topk=8 tokens<=4096)
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: MTP draft MoE W4A16 fast_moe active (E=256 topk=8 tokens<=4096)
+WARNING:qwen4_moe_plugin.track_d2.mtp_draft_w4a16:qwen4_moe_plugin: MTP draft MoE W4A16 fast_moe active (E=256 topk=8 tokens<=4096)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+numa_pin_vllm: pid=42655 ppid=0 comm=llc class=api -> cpus=0-3 (re-pinned 1 tids)
+numa_pin_vllm: pid=42654 ppid=0 comm=? class=api -> cpus=0-3
+numa_pin_vllm: pid=42708 ppid=40197 comm=llc class=api -> cpus=0-3 (re-pinned 1 tids)
+numa_pin_vllm: pid=42709 ppid=40165 comm=llc class=api -> cpus=0-3 (re-pinned 1 tids)
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 fast dynamic indexer ACTIVE: M=192 reqs=64 q_len=3 cols=10368
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:Track AA QSA path ACTIVE (M=192 q_len=3 num_reqs=64 page=288 fp8=torch.bfloat16)
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 fast dynamic indexer ACTIVE: M=192 reqs=64 q_len=3 cols=10368
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:Track AA QSA path ACTIVE (M=192 q_len=3 num_reqs=64 page=288 fp8=torch.bfloat16)
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 fast dynamic indexer ACTIVE: M=192 reqs=64 q_len=3 cols=10368
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:Track AA QSA path ACTIVE (M=192 q_len=3 num_reqs=64 page=288 fp8=torch.bfloat16)
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 fast dynamic indexer ACTIVE: M=192 reqs=64 q_len=3 cols=10368
+WARNING:qwen4_moe_plugin.qsa_sparse_wmma:Track AA QSA path ACTIVE (M=192 q_len=3 num_reqs=64 page=288 fp8=torch.bfloat16)
+
+Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:03<00:03,  3.55s/it]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+(Worker_TP0 pid=40165) INFO 12-28 16:15:42 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+
+Capturing prefill CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s](Worker_TP3 pid=40197) INFO 12-28 16:15:42 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+(Worker_TP1 pid=40167) INFO 12-28 16:15:42 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+(Worker_TP2 pid=40182) INFO 12-28 16:15:42 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+
+Capturing prefill CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 38.13it/s]
+
+Capturing decode CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing decode CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 39.11it/s]
+(Worker_TP3 pid=40197) INFO 12-28 16:15:43 [model_runner.py:1127] Graph capturing finished in 5 secs, took 0.25 GiB
+(Worker_TP1 pid=40167) INFO 12-28 16:15:43 [model_runner.py:1127] Graph capturing finished in 5 secs, took 0.25 GiB
+(Worker_TP0 pid=40165) INFO 12-28 16:15:43 [model_runner.py:1127] Graph capturing finished in 5 secs, took 0.25 GiB
+(Worker_TP2 pid=40182) INFO 12-28 16:15:43 [model_runner.py:1127] Graph capturing finished in 5 secs, took 0.25 GiB
+(Worker_TP3 pid=40197) WARNING 12-28 16:15:43 [gpu_worker.py:793] CUDA graph memory profiling is disabled (VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0). Without it, CUDA graph memory is not accounted for during KV cache allocation, which may require lowering --gpu-memory-utilization to avoid OOM. Consider re-enabling it (the default as of v0.21.0) and increasing --gpu-memory-utilization from 0.8800 to 0.8853.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:43 [gpu_worker.py:761] Available KV cache memory: 25.74 GiB
+(Worker_TP0 pid=40165) WARNING 12-28 16:15:43 [gpu_worker.py:793] CUDA graph memory profiling is disabled (VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0). Without it, CUDA graph memory is not accounted for during KV cache allocation, which may require lowering --gpu-memory-utilization to avoid OOM. Consider re-enabling it (the default as of v0.21.0) and increasing --gpu-memory-utilization from 0.8800 to 0.8853.
+(Worker_TP1 pid=40167) WARNING 12-28 16:15:43 [gpu_worker.py:793] CUDA graph memory profiling is disabled (VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0). Without it, CUDA graph memory is not accounted for during KV cache allocation, which may require lowering --gpu-memory-utilization to avoid OOM. Consider re-enabling it (the default as of v0.21.0) and increasing --gpu-memory-utilization from 0.8800 to 0.8853.
+(Worker_TP2 pid=40182) WARNING 12-28 16:15:43 [gpu_worker.py:793] CUDA graph memory profiling is disabled (VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0). Without it, CUDA graph memory is not accounted for during KV cache allocation, which may require lowering --gpu-memory-utilization to avoid OOM. Consider re-enabling it (the default as of v0.21.0) and increasing --gpu-memory-utilization from 0.8800 to 0.8853.
+(EngineCore pid=40147) INFO 12-28 16:15:43 [kv_cache_utils.py:2327] MUSA KV cache size: 1,911,296 tokens, Maximum concurrency for 40,960 tokens per request: 46.66x
+(EngineCore pid=40147) INFO 12-28 16:15:43 [kv_cache_utils.py:853] kv cache group sizes (288, 288, 288, 288, 8, 288)
+(EngineCore pid=40147) INFO 12-28 16:15:43 [kv_cache_utils.py:854] kv lcm block sizes 288
+(Worker_TP3 pid=40197) INFO 12-28 16:15:44 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen4_exp_text.
+(Worker_TP1 pid=40167) INFO 12-28 16:15:44 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen4_exp_text.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:44 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen4_exp_text.
+(Worker_TP2 pid=40182) INFO 12-28 16:15:44 [qwen_triton_warmup.py:296] Warming up Qwen GDN Triton kernels for model_type=qwen4_exp_text.
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate MTP graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+
+Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  4.55it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  4.92it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  4.86it/s]
+(Worker_TP0 pid=40165) INFO 12-28 16:15:45 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+
+Capturing prefill CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s](Worker_TP1 pid=40167) INFO 12-28 16:15:45 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+(Worker_TP3 pid=40197) INFO 12-28 16:15:45 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+(Worker_TP2 pid=40182) INFO 12-28 16:15:45 [speculator.py:110] Capturing model for speculator...
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: pruned 1 intermediate draft-prefill graph(s) (num_reqs not in {1,64}); remapped dispatch candidates
+
+Capturing prefill CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 39.59it/s]
+
+Capturing decode CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing decode CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 52.55it/s]
+(Worker_TP3 pid=40197) INFO 12-28 16:15:45 [model_runner.py:1127] Graph capturing finished in 1 secs, took 0.07 GiB
+(Worker_TP3 pid=40197) INFO 12-28 16:15:45 [gpu_worker.py:973] CUDA graph pool memory: 0.07 GiB (actual), 0.26 GiB (estimated), difference: 0.19 GiB (280.2%).
+(Worker_TP3 pid=40197) INFO 12-28 16:15:45 [gpu_worker.py:1036] Free memory on device (45.81/47.9 GiB) on startup. Desired GPU memory utilization is (0.88, 42.15 GiB). Actual usage is 17.78 GiB for consumed memory (weights + non-torch), 0.41 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25505388155` (23.75 GiB) to fit into requested memory, or `--kv-cache-memory=29431378432` (27.41 GiB) to fully utilize gpu memory. Current kv cache memory in use is 23.97 GiB.
+(Worker_TP0 pid=40165) INFO 12-28 16:15:45 [model_runner.py:1127] Graph capturing finished in 1 secs, took 0.07 GiB
+(Worker_TP1 pid=40167) INFO 12-28 16:15:45 [model_runner.py:1127] Graph capturing finished in 1 secs, took 0.07 GiB
+(Worker_TP0 pid=40165) INFO 12-28 16:15:45 [gpu_worker.py:973] CUDA graph pool memory: 0.07 GiB (actual), 0.26 GiB (estimated), difference: 0.19 GiB (280.2%).
+(Worker_TP1 pid=40167) INFO 12-28 16:15:45 [gpu_worker.py:973] CUDA graph pool memory: 0.07 GiB (actual), 0.26 GiB (estimated), difference: 0.19 GiB (280.2%).
+(Worker_TP0 pid=40165) INFO 12-28 16:15:45 [gpu_worker.py:1036] Free memory on device (45.54/47.9 GiB) on startup. Desired GPU memory utilization is (0.88, 42.15 GiB). Actual usage is 16.0 GiB for consumed memory (weights + non-torch), 0.41 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=27410843259` (25.53 GiB) to fit into requested memory, or `--kv-cache-memory=31046070784` (28.91 GiB) to fully utilize gpu memory. Current kv cache memory in use is 25.74 GiB.
+(Worker_TP1 pid=40167) INFO 12-28 16:15:45 [gpu_worker.py:1036] Free memory on device (45.8/47.9 GiB) on startup. Desired GPU memory utilization is (0.88, 42.15 GiB). Actual usage is 16.2 GiB for consumed memory (weights + non-torch), 0.41 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=27203315323` (25.34 GiB) to fit into requested memory, or `--kv-cache-memory=31122985472` (28.99 GiB) to fully utilize gpu memory. Current kv cache memory in use is 25.55 GiB.
+(Worker_TP2 pid=40182) INFO 12-28 16:15:45 [model_runner.py:1127] Graph capturing finished in 1 secs, took 0.07 GiB
+(Worker_TP2 pid=40182) INFO 12-28 16:15:45 [gpu_worker.py:973] CUDA graph pool memory: 0.07 GiB (actual), 0.26 GiB (estimated), difference: 0.19 GiB (280.0%).
+(Worker_TP2 pid=40182) INFO 12-28 16:15:45 [gpu_worker.py:1036] Free memory on device (45.75/47.9 GiB) on startup. Desired GPU memory utilization is (0.88, 42.15 GiB). Actual usage is 17.72 GiB for consumed memory (weights + non-torch), 0.41 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25569568379` (23.81 GiB) to fit into requested memory, or `--kv-cache-memory=29432644096` (27.41 GiB) to fully utilize gpu memory. Current kv cache memory in use is 24.03 GiB.
+(EngineCore pid=40147) INFO 12-28 16:15:46 [core.py:402] init engine (profile, create kv cache, warmup model) took 29.63 s
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using Rust fast tokenizer from /workspace/models/Qwen4-35B-A3B-W4A16/tokenizer-compat (slow_tokenizer=False, mode=hybrid, root=/workspace/models/Qwen4-35B-A3B-W4A16)
+(EngineCore pid=40147) INFO 12-28 16:15:49 [vllm.py:1412] Resolved Engram configuration: EngramConfig(cpu_offload=True, embedding_across_dp=False, dp_shared_memory=False, use_thp=False)
+(EngineCore pid=40147) INFO 12-28 16:15:49 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=40147) WARNING 12-28 16:15:49 [vllm.py:2276] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(EngineCore pid=40147) INFO 12-28 16:15:49 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=40116) INFO 12-28 16:15:49 [entry.py:136] Supported tasks: ['generate']
+(APIServer pid=40116) INFO 12-28 16:15:49 [factories.py:89] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=40116) INFO 12-28 16:15:50 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=40116) WARNING 12-28 16:15:50 [serving.py:263] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of the conversation misses the prefix cache. Pass a --chat-template that accepts non-leading system messages to avoid this.
+(APIServer pid=40116) INFO 12-28 16:15:50 [entry.py:140] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:186] Available routes are:
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /docs, Methods: HEAD, GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /load, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /version, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /kv_event_sources, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /health, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /metrics, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /tokenize, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /detokenize, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/models, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/systemone, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /ping, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /ping, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /invocations, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/responses, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/completions, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/messages, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /generative_scoring, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/messages/render, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/completions/render, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/responses/render, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=40116) INFO 12-28 16:15:50 [launcher.py:195] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [40116]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:44648 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37864 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37912 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37946 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37986 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38002 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38054 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38080 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38090 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38108 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38120 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38140 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38162 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38292 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38330 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38348 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38354 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 guard first failure line=915 ctx=return _dbg_guard_none()
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 guard first failure line=915 ctx=return _dbg_guard_none()
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 guard first failure line=915 ctx=return _dbg_guard_none()
+INFO:     127.0.0.1:38368 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+WARNING:qwen4_moe_plugin.qsa_dynamic_indexer:J3 guard first failure line=915 ctx=return _dbg_guard_none()
+INFO:     127.0.0.1:38370 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38414 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38442 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38458 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:16:20 [loggers.py:335] Engine 000: Avg prompt throughput: 2600.0 tokens/s, Avg generation throughput: 24.2 tokens/s, Running: 35 reqs, Waiting: 29 reqs, MUSA KV cache usage: 8.4%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:16:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.73, Accepted throughput: 4.41 tokens/s, Drafted throughput: 5.09 tokens/s, Accepted: 137 tokens, Drafted: 158 tokens, Per-position acceptance rate: 0.911, 0.823, Avg Draft acceptance rate: 86.7%
+(APIServer pid=40116) INFO 12-28 16:16:30 [loggers.py:335] Engine 000: Avg prompt throughput: 2799.8 tokens/s, Avg generation throughput: 73.5 tokens/s, Running: 62 reqs, Waiting: 2 reqs, MUSA KV cache usage: 14.5%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:16:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.62, Accepted throughput: 43.70 tokens/s, Drafted throughput: 54.00 tokens/s, Accepted: 437 tokens, Drafted: 540 tokens, Per-position acceptance rate: 0.893, 0.726, Avg Draft acceptance rate: 80.9%
+(APIServer pid=40116) INFO 12-28 16:16:40 [loggers.py:335] Engine 000: Avg prompt throughput: 999.8 tokens/s, Avg generation throughput: 972.6 tokens/s, Running: 64 reqs, Waiting: 0 reqs, MUSA KV cache usage: 15.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:16:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.03, Accepted throughput: 493.58 tokens/s, Drafted throughput: 956.15 tokens/s, Accepted: 4936 tokens, Drafted: 9562 tokens, Per-position acceptance rate: 0.654, 0.378, Avg Draft acceptance rate: 51.6%
+(APIServer pid=40116) INFO 12-28 16:16:50 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1213.2 tokens/s, Running: 64 reqs, Waiting: 0 reqs, MUSA KV cache usage: 15.4%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:16:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.06, Accepted throughput: 624.53 tokens/s, Drafted throughput: 1177.47 tokens/s, Accepted: 6246 tokens, Drafted: 11776 tokens, Per-position acceptance rate: 0.669, 0.392, Avg Draft acceptance rate: 53.0%
+(APIServer pid=40116) INFO 12-28 16:17:00 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1235.7 tokens/s, Running: 64 reqs, Waiting: 0 reqs, MUSA KV cache usage: 16.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:17:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.12, Accepted throughput: 653.35 tokens/s, Drafted throughput: 1164.72 tokens/s, Accepted: 6534 tokens, Drafted: 11648 tokens, Per-position acceptance rate: 0.700, 0.422, Avg Draft acceptance rate: 56.1%
+(APIServer pid=40116) INFO 12-28 16:17:10 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1269.7 tokens/s, Running: 64 reqs, Waiting: 0 reqs, MUSA KV cache usage: 17.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:17:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.23, Accepted throughput: 700.15 tokens/s, Drafted throughput: 1139.13 tokens/s, Accepted: 7002 tokens, Drafted: 11392 tokens, Per-position acceptance rate: 0.735, 0.494, Avg Draft acceptance rate: 61.5%
+(APIServer pid=40116) INFO 12-28 16:17:20 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1215.1 tokens/s, Running: 52 reqs, Waiting: 0 reqs, MUSA KV cache usage: 13.9%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:17:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.22, Accepted throughput: 668.06 tokens/s, Drafted throughput: 1096.14 tokens/s, Accepted: 6681 tokens, Drafted: 10962 tokens, Per-position acceptance rate: 0.729, 0.490, Avg Draft acceptance rate: 60.9%
+(APIServer pid=40116) INFO 12-28 16:17:30 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 395.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:17:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.12, Accepted throughput: 211.49 tokens/s, Drafted throughput: 377.39 tokens/s, Accepted: 2115 tokens, Drafted: 3774 tokens, Per-position acceptance rate: 0.703, 0.418, Avg Draft acceptance rate: 56.0%
+(APIServer pid=40116) INFO 12-28 16:17:40 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:60152 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:17:50 [loggers.py:335] Engine 000: Avg prompt throughput: 13.7 tokens/s, Avg generation throughput: 27.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:17:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.17, Accepted throughput: 7.45 tokens/s, Drafted throughput: 12.70 tokens/s, Accepted: 149 tokens, Drafted: 254 tokens, Per-position acceptance rate: 0.740, 0.433, Avg Draft acceptance rate: 58.7%
+(APIServer pid=40116) INFO 12-28 16:18:00 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 43.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:18:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.13, Accepted throughput: 23.00 tokens/s, Drafted throughput: 40.80 tokens/s, Accepted: 230 tokens, Drafted: 408 tokens, Per-position acceptance rate: 0.676, 0.451, Avg Draft acceptance rate: 56.4%
+(APIServer pid=40116) INFO 12-28 16:18:10 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 42.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:18:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.09, Accepted throughput: 22.30 tokens/s, Drafted throughput: 40.80 tokens/s, Accepted: 223 tokens, Drafted: 408 tokens, Per-position acceptance rate: 0.696, 0.397, Avg Draft acceptance rate: 54.7%
+(APIServer pid=40116) INFO 12-28 16:18:20 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 44.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:18:20 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.20, Accepted throughput: 24.30 tokens/s, Drafted throughput: 40.40 tokens/s, Accepted: 243 tokens, Drafted: 404 tokens, Per-position acceptance rate: 0.723, 0.480, Avg Draft acceptance rate: 60.1%
+(APIServer pid=40116) INFO 12-28 16:18:30 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 42.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:18:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.08, Accepted throughput: 21.90 tokens/s, Drafted throughput: 40.60 tokens/s, Accepted: 219 tokens, Drafted: 406 tokens, Per-position acceptance rate: 0.670, 0.409, Avg Draft acceptance rate: 53.9%
+INFO:     127.0.0.1:60152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:18:40 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 4.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:18:40 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.38, Accepted throughput: 2.90 tokens/s, Drafted throughput: 4.20 tokens/s, Accepted: 29 tokens, Drafted: 42 tokens, Per-position acceptance rate: 0.857, 0.524, Avg Draft acceptance rate: 69.0%
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:18:50 [loggers.py:335] Engine 000: Avg prompt throughput: 512.0 tokens/s, Avg generation throughput: 8.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:18:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.69, Accepted throughput: 4.90 tokens/s, Drafted throughput: 5.80 tokens/s, Accepted: 49 tokens, Drafted: 58 tokens, Per-position acceptance rate: 0.862, 0.828, Avg Draft acceptance rate: 84.5%
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+numa_pin_vllm: pid=45157 ppid=0 comm=llc class=api -> cpus=0-3 (re-pinned 1 tids)
+numa_pin_vllm: pid=45159 ppid=0 comm=? class=api -> cpus=0-3
+numa_pin_vllm: pid=45158 ppid=0 comm=? class=api -> cpus=0-3
+numa_pin_vllm: pid=45156 ppid=0 comm=? class=api -> cpus=0-3
+(APIServer pid=40116) INFO 12-28 16:19:00 [loggers.py:335] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 1.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 1.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:19:00 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.00, Accepted throughput: 1.00 tokens/s, Drafted throughput: 1.00 tokens/s, Accepted: 10 tokens, Drafted: 10 tokens, Per-position acceptance rate: 1.000, 1.000, Avg Draft acceptance rate: 100.0%
+(APIServer pid=40116) INFO 12-28 16:19:10 [loggers.py:335] Engine 000: Avg prompt throughput: 3276.6 tokens/s, Avg generation throughput: 1.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:19:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.43, Accepted throughput: 1.00 tokens/s, Drafted throughput: 1.40 tokens/s, Accepted: 10 tokens, Drafted: 14 tokens, Per-position acceptance rate: 0.714, 0.714, Avg Draft acceptance rate: 71.4%
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:19:20 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 1.2%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:19:30 [loggers.py:335] Engine 000: Avg prompt throughput: 3276.9 tokens/s, Avg generation throughput: 1.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:19:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.43, Accepted throughput: 0.50 tokens/s, Drafted throughput: 0.70 tokens/s, Accepted: 10 tokens, Drafted: 14 tokens, Per-position acceptance rate: 0.857, 0.571, Avg Draft acceptance rate: 71.4%
+(APIServer pid=40116) INFO 12-28 16:19:40 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 1.4%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:52572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:19:50 [loggers.py:335] Engine 000: Avg prompt throughput: 3276.8 tokens/s, Avg generation throughput: 1.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:19:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.00, Accepted throughput: 0.50 tokens/s, Drafted throughput: 0.50 tokens/s, Accepted: 10 tokens, Drafted: 10 tokens, Per-position acceptance rate: 1.000, 1.000, Avg Draft acceptance rate: 100.0%
+(APIServer pid=40116) INFO 12-28 16:20:00 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, MUSA KV cache usage: 1.4%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:20:10 [loggers.py:335] Engine 000: Avg prompt throughput: 3276.5 tokens/s, Avg generation throughput: 1.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:20:10 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.67, Accepted throughput: 0.50 tokens/s, Drafted throughput: 0.60 tokens/s, Accepted: 10 tokens, Drafted: 12 tokens, Per-position acceptance rate: 0.833, 0.833, Avg Draft acceptance rate: 83.3%
+(APIServer pid=40116) INFO 12-28 16:20:20 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, MUSA KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:35002 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35050 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35060 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35080 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35088 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35132 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35198 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35246 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35260 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35272 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35286 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35326 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35342 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35356 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35360 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35368 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35452 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35458 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35516 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=40116) INFO 12-28 16:20:40 [loggers.py:335] Engine 000: Avg prompt throughput: 100.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 8 reqs, Waiting: 56 reqs, MUSA KV cache usage: 1.8%, Prefix cache hit rate: 0.0%
+ERROR:qwen4_moe_plugin.wave6.draft_fused_prenorm:wave6: fused draft prenorm forward failed; fallback
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/wave6_draft_fuse/patch_draft_fused_prenorm.py", line 162, in forward
+    return orig_forward(self, input_ids, positions, hidden_states,
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/mtp.py", line 354, in forward
+    hidden_states, block_output, injection = layer(
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 356, in forward
+    hidden_states, block_input, injection = mlp_hc.combine_and_mix(
+  File "/workspace/qwen4_moe_plugin/track_fe_qsa_epilogue_fp8/patch_hc_qsa_fused_fp8.py", line 149, in _hc_combine_and_mix
+    return _ORIG_HC_COMBINE_AND_MIX(self, hidden_states, prev_block_output, prev_injection)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/hyperconnection.py", line 199, in combine_and_mix
+    gate = self.input_mix_weight_up(lora)  # [M, D]
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 417, in forward
+    output = self.quant_method.apply(self, x, bias)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 239, in apply
+    return self._gemm_impl(layer, x, layer.weight, bias)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/utils.py", line 89, in default_unquantized_gemm
+    return torch.nn.functional.linear(x, weight, bias)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/parameter.py", line 124, in __torch_function__
+    return super().__torch_function__(func, types, args, kwargs)
+torch.OutOfMemoryError: MUSA out of memory. Tried to allocate 64.00 MiB. GPU 2 has a total capacity of 47.90 GiB of which 252.62 MiB is free. Of the allocated memory 35.10 GiB is allocated by PyTorch, with 78.00 MiB allocated in private pools (e.g., MUSA Graphs), and 362.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_MUSA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+ERROR:qwen4_moe_plugin.wave6.draft_fused_prenorm:wave6: fused draft prenorm forward failed; fallback
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/wave6_draft_fuse/patch_draft_fused_prenorm.py", line 162, in forward
+    return orig_forward(self, input_ids, positions, hidden_states,
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/mtp.py", line 354, in forward
+    hidden_states, block_output, injection = layer(
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 356, in forward
+    hidden_states, block_input, injection = mlp_hc.combine_and_mix(
+  File "/workspace/qwen4_moe_plugin/track_fe_qsa_epilogue_fp8/patch_hc_qsa_fused_fp8.py", line 149, in _hc_combine_and_mix
+    return _ORIG_HC_COMBINE_AND_MIX(self, hidden_states, prev_block_output, prev_injection)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/hyperconnection.py", line 199, in combine_and_mix
+    gate = self.input_mix_weight_up(lora)  # [M, D]
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 417, in forward
+    output = self.quant_method.apply(self, x, bias)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 239, in apply
+    return self._gemm_impl(layer, x, layer.weight, bias)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/utils.py", line 89, in default_unquantized_gemm
+    return torch.nn.functional.linear(x, weight, bias)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/parameter.py", line 124, in __torch_function__
+    return super().__torch_function__(func, types, args, kwargs)
+torch.OutOfMemoryError: MUSA out of memory. Tried to allocate 64.00 MiB. GPU 3 has a total capacity of 47.90 GiB of which 251.38 MiB is free. Of the allocated memory 35.10 GiB is allocated by PyTorch, with 78.00 MiB allocated in private pools (e.g., MUSA Graphs), and 362.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_MUSA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] WorkerProc hit an exception.
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] Traceback (most recent call last):
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1055, in _execute_worker_rpc
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu_worker.py", line 1300, in sample_tokens
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self.model_runner.sample_tokens(grammar_output)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/eplb_utils.py", line 52, in wrapper
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     result = fn(self, *args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2239, in sample_tokens
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     draft_tokens = self.speculator.propose(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/patch_lmhead_greedy.py", line 512, in propose
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return original_propose(self, *args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py", line 285, in propose
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     self._prefill(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py", line 452, in _prefill
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     last_hidden_states, hidden_states = self._run_model(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py", line 422, in _run_model
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     ret_hidden_states = self.model(**model_inputs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/mtp.py", line 467, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self.model(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/wave6_draft_fuse/patch_draft_fused_prenorm.py", line 181, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return orig_forward(self, input_ids, positions, hidden_states,
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/mtp.py", line 354, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states, block_output, injection = layer(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 356, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states, block_input, injection = mlp_hc.combine_and_mix(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/track_fe_qsa_epilogue_fp8/patch_hc_qsa_fused_fp8.py", line 149, in _hc_combine_and_mix
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return _ORIG_HC_COMBINE_AND_MIX(self, hidden_states, prev_block_output, prev_injection)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/hyperconnection.py", line 199, in combine_and_mix
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     gate = self.input_mix_weight_up(lora)  # [M, D]
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 417, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = self.quant_method.apply(self, x, bias)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 239, in apply
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._gemm_impl(layer, x, layer.weight, bias)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/utils.py", line 89, in default_unquantized_gemm
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return torch.nn.functional.linear(x, weight, bias)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/parameter.py", line 124, in __torch_function__
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return super().__torch_function__(func, types, args, kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] torch.OutOfMemoryError: MUSA out of memory. Tried to allocate 64.00 MiB. GPU 3 has a total capacity of 47.90 GiB of which 251.38 MiB is free. Of the allocated memory 35.10 GiB is allocated by PyTorch, with 78.00 MiB allocated in private pools (e.g., MUSA Graphs), and 361.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_MUSA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] WorkerProc hit an exception.
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] Traceback (most recent call last):
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1055, in _execute_worker_rpc
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu_worker.py", line 1300, in sample_tokens
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self.model_runner.sample_tokens(grammar_output)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/eplb_utils.py", line 52, in wrapper
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     result = fn(self, *args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2239, in sample_tokens
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     draft_tokens = self.speculator.propose(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/patch_lmhead_greedy.py", line 512, in propose
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return original_propose(self, *args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py", line 285, in propose
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     self._prefill(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py", line 452, in _prefill
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     last_hidden_states, hidden_states = self._run_model(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py", line 422, in _run_model
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     ret_hidden_states = self.model(**model_inputs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/mtp.py", line 467, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self.model(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/wave6_draft_fuse/patch_draft_fused_prenorm.py", line 181, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return orig_forward(self, input_ids, positions, hidden_states,
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/mtp.py", line 354, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states, block_output, injection = layer(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 356, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states, block_input, injection = mlp_hc.combine_and_mix(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/track_fe_qsa_epilogue_fp8/patch_hc_qsa_fused_fp8.py", line 149, in _hc_combine_and_mix
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return _ORIG_HC_COMBINE_AND_MIX(self, hidden_states, prev_block_output, prev_injection)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/hyperconnection.py", line 199, in combine_and_mix
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     gate = self.input_mix_weight_up(lora)  # [M, D]
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 417, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = self.quant_method.apply(self, x, bias)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/linear.py", line 239, in apply
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._gemm_impl(layer, x, layer.weight, bias)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/utils.py", line 89, in default_unquantized_gemm
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return torch.nn.functional.linear(x, weight, bias)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/parameter.py", line 124, in __torch_function__
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return super().__torch_function__(func, types, args, kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] torch.OutOfMemoryError: MUSA out of memory. Tried to allocate 64.00 MiB. GPU 2 has a total capacity of 47.90 GiB of which 252.62 MiB is free. Of the allocated memory 35.10 GiB is allocated by PyTorch, with 78.00 MiB allocated in private pools (e.g., MUSA Graphs), and 361.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_MUSA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] WorkerProc hit an exception.
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] Traceback (most recent call last):
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1055, in _execute_worker_rpc
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/worker_base.py", line 370, in execute_model
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self.worker.execute_model(scheduler_output)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu_worker.py", line 1330, in execute_model
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = self.model_runner.execute_model(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2044, in execute_model
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     model_output = self.model(**model_inputs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 1125, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states = self.language_model.model(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 584, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states, block_output, injection = layer(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 325, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states = self.ple(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/ple_layer.py", line 423, in forward
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     gated_output, conv_input = ple_gate(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/common/ops/ple.py", line 315, in ple_gate
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return torch.ops.vllm.qwen4_exp_ple_gate(
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/_ops.py", line 1269, in __call__
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._op(*args, **kwargs)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/common/ops/ple.py", line 263, in _ple_gate
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     gated = torch.empty_like(hidden)
+(Worker_TP2 pid=40182) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] torch.OutOfMemoryError: MUSA out of memory. Tried to allocate 62.00 MiB. GPU 2 has a total capacity of 47.90 GiB of which 252.62 MiB is free. Of the allocated memory 35.13 GiB is allocated by PyTorch, with 78.00 MiB allocated in private pools (e.g., MUSA Graphs), and 335.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_MUSA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] WorkerProc hit an exception.
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] Traceback (most recent call last):
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1055, in _execute_worker_rpc
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/worker_base.py", line 370, in execute_model
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self.worker.execute_model(scheduler_output)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu_worker.py", line 1330, in execute_model
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     output = self.model_runner.execute_model(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2044, in execute_model
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     model_output = self.model(**model_inputs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 1125, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states = self.language_model.model(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 584, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states, block_output, injection = layer(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 325, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     hidden_states = self.ple(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/ple_layer.py", line 423, in forward
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     gated_output, conv_input = ple_gate(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/common/ops/ple.py", line 315, in ple_gate
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return torch.ops.vllm.qwen4_exp_ple_gate(
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/_ops.py", line 1269, in __call__
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     return self._op(*args, **kwargs)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/common/ops/ple.py", line 263, in _ple_gate
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063]     gated = torch.empty_like(hidden)
+(Worker_TP3 pid=40197) ERROR 12-28 16:20:45 [multiproc_executor.py:1063] torch.OutOfMemoryError: MUSA out of memory. Tried to allocate 62.00 MiB. GPU 3 has a total capacity of 47.90 GiB of which 251.38 MiB is free. Of the allocated memory 35.13 GiB is allocated by PyTorch, with 78.00 MiB allocated in private pools (e.g., MUSA Graphs), and 335.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_MUSA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+(APIServer pid=40116) INFO 12-28 16:20:50 [loggers.py:335] Engine 000: Avg prompt throughput: 1400.0 tokens/s, Avg generation throughput: 6.3 tokens/s, Running: 23 reqs, Waiting: 41 reqs, MUSA KV cache usage: 5.7%, Prefix cache hit rate: 0.0%
+(APIServer pid=40116) INFO 12-28 16:20:50 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.58, Accepted throughput: 0.75 tokens/s, Drafted throughput: 0.95 tokens/s, Accepted: 30 tokens, Drafted: 38 tokens, Per-position acceptance rate: 0.842, 0.737, Avg Draft acceptance rate: 78.9%
+(APIServer pid=40116) INFO 12-28 16:21:00 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 23 reqs, Waiting: 41 reqs, MUSA KV cache usage: 5.7%, Prefix cache hit rate: 0.0%
+(EngineCore pid=40147) INFO 12-28 16:21:46 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(EngineCore pid=40147) INFO 12-28 16:22:46 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(EngineCore pid=40147) INFO 12-28 16:23:46 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+INFO:     127.0.0.1:40312 - "GET /health HTTP/1.1" 200 OK
+(EngineCore pid=40147) INFO 12-28 16:24:46 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(APIServer pid=40116) INFO 12-28 16:24:57 [launcher.py:254] [shutdown] API server: shutdown triggered
+(APIServer pid=40116) INFO 12-28 16:24:57 [launcher.py:270] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=40116) INFO 12-28 16:24:57 [core_client.py:770] [shutdown] MPClient: start timeout=0s
+(APIServer pid=40116) INFO 12-28 16:24:57 [core_client.py:772] [shutdown] MPClient: stopping engine manager
+(APIServer pid=40116) INFO 12-28 16:24:57 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=40116) WARNING 12-28 16:24:57 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=40116) WARNING 12-28 16:24:57 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 40147
+(EngineCore pid=40147) INFO 12-28 16:24:57 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=40116) WARNING 12-28 16:24:57 [system_utils.py:225] [shutdown] force killing sub process VLLM::Worker_TP0 pid 40165
+(APIServer pid=40116) WARNING 12-28 16:24:57 [system_utils.py:225] [shutdown] force killing sub process VLLM::Worker_TP1 pid 40167
+(APIServer pid=40116) WARNING 12-28 16:24:57 [system_utils.py:225] [shutdown] force killing sub process VLLM::Worker_TP2 pid 40182
+(APIServer pid=40116) WARNING 12-28 16:24:57 [system_utils.py:225] [shutdown] force killing sub process VLLM::Worker_TP3 pid 40197
+(APIServer pid=40116) INFO 12-28 16:24:57 [core_client.py:774] [shutdown] MPClient: engine manager stopped
+(APIServer pid=40116) INFO 12-28 16:24:57 [core_client.py:775] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=40116) INFO 12-28 16:24:57 [core_client.py:777] [shutdown] MPClient: complete
+(APIServer pid=40116) INFO 12-28 16:24:57 [launcher.py:279] [shutdown] API server: engine client stopped
+(APIServer pid=40116) INFO 12-28 16:24:57 [launcher.py:282] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=40116) INFO 12-28 16:24:57 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 6 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

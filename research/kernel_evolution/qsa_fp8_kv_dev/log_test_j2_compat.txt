@@ -1,0 +1,120 @@
+=== J2 BF16 page=576 warmup/smoke ===
+J2 BF16 page576 warmup OK
+=== J2 FP8 page=576 warmup (expected MUSA fp8 compile failure) ===
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-f5381e.o
+>>> referenced by qsa_sparse_kv.py:146
+>>>               /tmp/mt_triton_kernel-f5381e.o:(_qsa_sparse_attn_kernel)
+
+ld.lld: error: too many errors emitted, stopping now (use -error-limit=0 to see all errors)
+lld execute fail: 
+J2 FP8 page576 warmup FAIL FileNotFoundError [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-f5381e.lld.o.mubin'
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_j2_compat.py", line 15, in <module>
+    j2.warmup_qsa_sparse(1, 4, 1, 256, device='musa:0', num_splits=4, block_n=64,
+  File "/workspace/qwen4_moe_plugin/track_j2_qsa_sparse_attn/qsa_sparse_kv.py", line 582, in warmup_qsa_sparse
+    qsa_sparse_attention(
+  File "/workspace/qwen4_moe_plugin/track_j2_qsa_sparse_attn/qsa_sparse_kv.py", line 459, in qsa_sparse_attention
+    _qsa_sparse_attn_kernel[grid](
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 347, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 640, in run
+    kernel = self.compile(
+  File "/usr/local/lib/python3.10/dist-packages/triton/compiler/compiler.py", line 323, in compile
+    with open(mubin_path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-f5381e.lld.o.mubin'

@@ -1,0 +1,15 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+[M192_short1500] M=192 q_len=3 reqs=64 seq0=1500 per_layer=0.1645 ms  10L_captured=1.447 ms ws=15.5MB
+[M192_short1500 components ms/layer] cache=0.0409 qprep=0.0294 score=0.0865 select=0.0394 expand=0.0378 sum=0.2341
+[M192_8k] M=192 q_len=3 reqs=64 seq0=8192 per_layer=2.2372 ms  10L_captured=22.180 ms ws=15.5MB
+[M192_32k] M=192 q_len=3 reqs=64 seq0=32768 per_layer=2.3142 ms  10L_captured=22.947 ms ws=15.5MB
+[M192_32k components ms/layer] cache=0.0414 qprep=0.0310 score=1.1278 select=1.0712 expand=0.0470 sum=2.3184
+[M192_64k] M=192 q_len=3 reqs=64 seq0=66560 per_layer=2.4383 ms  10L_captured=24.182 ms ws=15.5MB
+[M192_64k components ms/layer] cache=0.0417 qprep=0.0310 score=1.2026 select=1.1226 expand=0.0473 sum=2.4451
+[M192_mixed] M=192 q_len=3 reqs=64 seq0=1500 per_layer=1.9615 ms  10L_captured=19.411 ms ws=15.5MB
+[M64_short1500] M=64 q_len=1 reqs=64 seq0=1500 per_layer=0.1531 ms  10L_captured=1.338 ms ws=15.5MB
+[M64_32k] M=64 q_len=1 reqs=64 seq0=32768 per_layer=1.1608 ms  10L_captured=11.398 ms ws=15.5MB
+[M64_64k] M=64 q_len=1 reqs=64 seq0=66560 per_layer=1.2964 ms  10L_captured=12.755 ms ws=15.5MB
+[M64_64k components ms/layer] cache=0.0441 qprep=0.0309 score=0.6183 select=0.5751 expand=0.0334 sum=1.3017
+[M64_mixed] M=64 q_len=1 reqs=64 seq0=1500 per_layer=1.0255 ms  10L_captured=10.046 ms ws=15.5MB

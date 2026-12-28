@@ -1,0 +1,31 @@
+{
+  "label": "ch1",
+  "env": {
+    "MUSA_VISIBLE_DEVICES": "0",
+    "MCCL_GRAPH_REGISTER": "1",
+    "OMP_NUM_THREADS": "1",
+    "MCCL_MIN_NCHANNELS": "1",
+    "MCCL_MAX_NCHANNELS": "1",
+    "MCCL_MIN_P2P_NCHANNELS": "1",
+    "MCCL_MAX_P2P_NCHANNELS": "1"
+  },
+  "t_start": 1,
+  "t_after_torch": 2,
+  "t_after_set_device": 6,
+  "t_after_alloc": 6,
+  "pg_init_ok": true,
+  "t_after_init": 8,
+  "t_after_first_allreduce": 202,
+  "allreduce_ok": true,
+  "allreduce_us": {
+    "64x64": 38.47971995128319,
+    "256x256": 37.449215014930815
+  },
+  "t_end": 202,
+  "thread_names_sample": [
+    "pt_mccl_heartbt",
+    "pt_mccl_watchdg",
+    "python3"
+  ],
+  "t_after_destroy": 199
+}

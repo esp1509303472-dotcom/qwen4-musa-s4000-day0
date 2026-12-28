@@ -1,0 +1,64 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+[OK] env_gate_off_install_false 
+[OK] env_gate_off_forward_untouched 
+qsa_tpshard_hook skipped: QWEN4_QSA_FAST_TP_SHARD explicitly disabled
+[OK] shard_explicit_off_install_false 
+qsa_tpshard_hook installed (TP auto-config=1, shard=1, warmup=1)
+[OK] install_true 
+[OK] shard_env_auto_set 
+[OK] sentinel_pins_world1 
+[OK] get_tp_context_none_under_sentinel 
+[OK] forward_wrapped 
+[OK] forward_keeps_dynamic_attr 
+qsa_tpshard_hook: TP sharding configured rank=0 world=4 group=fake_tp ranks=[0, 1, 2, 3]
+  rank0 ctx rank=0 world=4 group_same=True
+[OK] configure_detect_rank0 
+qsa_tpshard_hook: TP sharding configured rank=1 world=4 group=fake_tp ranks=[0, 1, 2, 3]
+  rank1 ctx rank=1 world=4 group_same=True
+[OK] configure_detect_rank1 
+qsa_tpshard_hook: TP sharding configured rank=2 world=4 group=fake_tp ranks=[0, 1, 2, 3]
+  rank2 ctx rank=2 world=4 group_same=True
+[OK] configure_detect_rank2 
+qsa_tpshard_hook: TP sharding configured rank=3 world=4 group=fake_tp ranks=[0, 1, 2, 3]
+  rank3 ctx rank=3 world=4 group_same=True
+[OK] configure_detect_rank3 
+qsa_tpshard_hook: TP world=1; row sharding disabled
+[OK] world1_sharding_disabled 
+qsa_tpshard_hook: TP sharding configured rank=2 world=4 group=fake_tp ranks=[0, 1, 2, 3]
+J3 fast dynamic indexer ACTIVE: M=192 reqs=64 q_len=3 cols=1088
+[OK] first_forward_autoconfigures_rank2 ctx=(2, 4)
+[OK] capture_hook_installed 
+[OK] capture_wrapper_calls_precapture 
+qsa_tpshard_hook: warmup done page=136 table_width=8 cols=1088 world=4 sharded=10 non_sharded=10 skipped=2 errors=0
+  warmup result: {'device': 'musa:0', 'page_size': 136, 'table_width': 8, 'columns': 1088, 'world': 4, 'sharded': 10, 'non_sharded': 10, 'skipped': 2, 'errors': 0}
+[OK] warmup_no_errors []
+[OK] warmup_sharded_10_shapes [(64, 1, 64), (64, 2, 32), (64, 4, 16), (192, 1, 192), (192, 2, 96), (192, 3, 64), (192, 4, 48), (256, 1, 256), (256, 2, 128), (256, 4, 64)]
+[OK] warmup_nonsharded_10_shapes [(64, 1, 64), (64, 2, 32), (64, 4, 16), (192, 1, 192), (192, 2, 96), (192, 3, 64), (192, 4, 48), (256, 1, 256), (256, 2, 128), (256, 4, 64)]
+[OK] warmup_skipped_m64q3_m256q3 [(64, 3, 'M%q!=0'), (256, 3, 'M%q!=0')]
+[OK] warmup_collective_calls_10 10
+[OK] warmup_gather_shapes [((64, 512), (16, 512)), ((64, 512), (16, 512)), ((64, 512), (16, 512))]
+[OK] shard_workspaces_m64_m192_m256 [('shard', 'musa:0', 64, 16, 1088), ('shard', 'musa:0', 192, 48, 1088), ('shard', 'musa:0', 256, 64, 1088)]
+[OK] gather_buf_static_M64 shape=(64, 512)
+[OK] gather_buf_static_M192 shape=(192, 512)
+[OK] gather_buf_static_M256 shape=(256, 512)
+[OK] ready_sharded_keys_10 10
+[OK] ready_nonsharded_keys_10 10
+[OK] shard_ws_has_gather_bi 
+[OK] gather_buf_shape_dtype 
+[OK] gather_buf_not_aliased 
+[OK] custom_hook_called_once 
+[OK] custom_hook_got_static_gather_bi 
+[OK] custom_hook_out_bit_exact 
+[OK] custom_hook_raw_comp_exact 
+[OK] dist_branch_called_once 
+[OK] dist_branch_static_out_and_input 
+[OK] dist_branch_out_bit_exact 
+[OK] dist_branch_caches_exact 
+[OK] gather_buf_ptr_stable 
+Priority not set for op rms_norm, using native implementation.
+[uneven_2_vs_orig] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=6 long_mismatch_rows=0 tie_swap_rows=0 short_rows=0 short_bad=0
+[OK] uneven_num_reqs2_world4_fallback_exact args_shard=None ag=0
+[uneven_6_vs_orig] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=18 long_mismatch_rows=0 tie_swap_rows=1 short_rows=0 short_bad=0
+[OK] uneven_num_reqs6_world4_fallback_exact args_shard=None ag=0
+AUTOCONFIG_TESTS: 43/43 OK=True

@@ -1,0 +1,135 @@
+{
+  "shape": "192,2048",
+  "dtype": "bfloat16",
+  "iters": 80,
+  "warmup": 10,
+  "trials": 3,
+  "synced_iters": 20,
+  "devices": "0,1,2,3",
+  "results": [
+    {
+      "config": {
+        "devices": "0,1,2,3",
+        "proto": "default",
+        "algo": "default",
+        "nthreads": null,
+        "debug": false,
+        "extra_env": {}
+      },
+      "returncode": 0,
+      "elapsed_s": 16.046,
+      "rank_results": [
+        {
+          "burst_ms_80": 16.823069017846137,
+          "burst_ms_per_allreduce": 0.21028836272307672,
+          "burst_trials_ms": [
+            0.21028836272307672,
+            0.20740092513733543,
+            0.21209606202319264
+          ],
+          "busbw_gbs": 5.609668479626939,
+          "bytes": 786432,
+          "check_ok": true,
+          "dtype": "bfloat16",
+          "max_err": 0.0,
+          "rank": 0,
+          "shape": [
+            192,
+            2048
+          ],
+          "synced_ms_per_allreduce": 0.3778289974434301,
+          "synced_trials_ms": [
+            0.425221401383169,
+            0.37574720045085996,
+            0.3778289974434301
+          ],
+          "world_size": 4
+        },
+        {
+          "burst_ms_80": 16.847821010742337,
+          "burst_ms_per_allreduce": 0.2105977626342792,
+          "burst_trials_ms": [
+            0.2105977626342792,
+            0.2072645875159651,
+            0.21211822459008545
+          ],
+          "busbw_gbs": 5.60142702963354,
+          "bytes": 786432,
+          "check_ok": true,
+          "dtype": "bfloat16",
+          "max_err": 0.0,
+          "rank": 3,
+          "shape": [
+            192,
+            2048
+          ],
+          "synced_ms_per_allreduce": 0.37859200092498213,
+          "synced_trials_ms": [
+            0.4262097994796932,
+            0.37726374866906554,
+            0.37859200092498213
+          ],
+          "world_size": 4
+        },
+        {
+          "burst_ms_80": 16.75580901792273,
+          "burst_ms_per_allreduce": 0.20944761272403412,
+          "burst_trials_ms": [
+            0.20944761272403412,
+            0.20749102550325915,
+            0.21225377495284192
+          ],
+          "busbw_gbs": 5.632186419590713,
+          "bytes": 786432,
+          "check_ok": true,
+          "dtype": "bfloat16",
+          "max_err": 0.0,
+          "rank": 2,
+          "shape": [
+            192,
+            2048
+          ],
+          "synced_ms_per_allreduce": 0.3762982494663447,
+          "synced_trials_ms": [
+            0.423588851117529,
+            0.3747662005480379,
+            0.3762982494663447
+          ],
+          "world_size": 4
+        },
+        {
+          "burst_ms_80": 16.752352996263653,
+          "burst_ms_per_allreduce": 0.20940441245329566,
+          "burst_trials_ms": [
+            0.20940441245329566,
+            0.20770034971064888,
+            0.21253533705021255
+          ],
+          "busbw_gbs": 5.63334834342663,
+          "bytes": 786432,
+          "check_ok": true,
+          "dtype": "bfloat16",
+          "max_err": 0.0,
+          "rank": 1,
+          "shape": [
+            192,
+            2048
+          ],
+          "synced_ms_per_allreduce": 0.3775026503717527,
+          "synced_trials_ms": [
+            0.42538639972917736,
+            0.3755846992135048,
+            0.3775026503717527
+          ],
+          "world_size": 4
+        }
+      ],
+      "warnings": [],
+      "status": "ok",
+      "burst_ms_per_allreduce_max_rank": 0.2105977626342792,
+      "burst_ms_per_allreduce_mean_rank": 0.20993453763367143,
+      "burst_ms_80_max_rank": 16.847821010742337,
+      "synced_ms_per_allreduce_max_rank": 0.37859200092498213
+    }
+  ]
+}

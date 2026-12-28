@@ -1,0 +1,100 @@
+==============================================================================
+Qwen4-35B-A3B benchmark suite -- offline self-test
+==============================================================================
+[self-test] mock OpenAI SSE server started on 127.0.0.1:19997
+
+==============================================================================
+SELF-TEST STEP 1/3: smoke
+==============================================================================
+[smoke] PASS models_http_200: HTTP 200, 1 models
+[smoke] PASS models_contains_target: target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']
+[smoke] PASS determinism_run1_http_200: HTTP 200
+[smoke] PASS determinism_run1_validated: ok
+[smoke] determinism_run1: chars=15, completion_tokens=5, finish_reason=stop, preview='2 + 2 equals 4.'
+[smoke] PASS determinism_run2_http_200: HTTP 200
+[smoke] PASS determinism_run2_validated: ok
+[smoke] determinism_run2: chars=15, completion_tokens=5, finish_reason=stop, preview='2 + 2 equals 4.'
+[smoke] PASS temperature0_identical: run1='2 + 2 equals 4.' run2='2 + 2 equals 4.'
+[smoke] PASS long_generation_http_200: HTTP 200
+[smoke] PASS long_generation_validated: ok
+[smoke] long_generation: chars=3305, completion_tokens=455, finish_reason=stop, preview='Step 1: The fetch engine coordinates micro-operations to minimize wasted energy. Consider stage 2: The memory management'
+[self-test] PASS smoke_all_checks: [{'name': 'models_http_200', 'ok': True, 'detail': 'HTTP 200, 1 models'}, {'name': 'models_contains_target', 'ok': True, 'detail': "target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']"}, {'name': 'determinism_run1_http_200', 'ok': True, 'detail': 'HTTP 200'}, {'name': 'determinism_run1_validated', 'ok': True, 'detail': 'ok'}, {'name': 'determinism_run2_http_200', 'ok': True, 'detail': 'HTTP 200'}, {'name': 'determinism_run2_validated', 'ok': True, 'detail': 'ok'}, {'name': 'temperature0_identical', 'ok': True, 'detail': "run1='2 + 2 equals 4.' run2='2 + 2 equals 4.'"}, {'name': 'long_generation_http_200', 'ok': True, 'detail': 'HTTP 200'}, {'name': 'long_generation_validated', 'ok': True, 'detail': 'ok'}]
+[self-test] PASS smoke_determinism_identical: content='2 + 2 equals 4.'
+[self-test] PASS smoke_long_generation_present: chars=3305
+
+==============================================================================
+SELF-TEST STEP 2/3: ttft (exact 1024 / 32768 token prompts)
+==============================================================================
+[ttft] loading official tokenizer (read-only) ...
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+[ttft] template empty length=23; reservoir=39512 tokens
+
+[ttft] target=1024 tokens: warmup=1, rounds=2
+[ttft] size=1024 warmup 1/1: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=70.97
+[ttft] size=1024 round 1/2: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: d9b14a8d01a74119bf7ad36e3f411d3b.', ttft_ms=71.04
+[ttft] size=1024 round 2/2: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 1c5860a1f3814cda94e4480b8a67350d.', ttft_ms=70.99
+[ttft] size=1024 alignment: observed=[1024, 1024, 1024] max_abs_diff=0 aligned=PASS unique_markers=3/3
+[ttft] size=1024 stats(ms): min=70.99 mean=71.02 p50=71.02 p95=71.04 max=71.04
+
+[ttft] target=32768 tokens: warmup=1, rounds=1
+[ttft] size=32768 warmup 1/1: prompt_tokens=32768 (target 32768, diff +0), ttft_ms=130.99
+[ttft] size=32768 round 1/1: prompt_tokens=32768 (target 32768, diff +0), unique_prefix='Unique request ID: 6dfbb403b2ca4c7089562ff785747628.', ttft_ms=122.84
+[ttft] size=32768 alignment: observed=[32768, 32768] max_abs_diff=0 aligned=PASS unique_markers=2/2
+[ttft] size=32768 stats(ms): min=122.84 mean=122.84 p50=122.84 p95=122.84 max=122.84
+[self-test] PASS ttft_overall_passed: passed=True
+[self-test] PASS ttft_1024_token_alignment: observed=[1024, 1024, 1024] max_abs_diff=0
+[self-test] PASS ttft_1024_measured: stats={'count': 2, 'min': 70.98972401581705, 'mean': 71.01729902205989, 'p50': 71.01729902205989, 'p95': 71.04211652767844, 'max': 71.04487402830273}
+[self-test] PASS ttft_1024_unique_random_prefixes: unique=3 total=3
+[self-test] PASS ttft_32768_token_alignment: observed=[32768, 32768] max_abs_diff=0
+[self-test] PASS ttft_32768_measured: stats={'count': 1, 'min': 122.83785198815167, 'mean': 122.83785198815167, 'p50': 122.83785198815167, 'p95': 122.83785198815167, 'max': 122.83785198815167}
+[self-test] PASS ttft_32768_unique_random_prefixes: unique=2 total=2
+
+==============================================================================
+SELF-TEST STEP 3/3: throughput (64 concurrent, usage token counting)
+==============================================================================
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+[throughput] prepared 64 prompts: input_tokens min=265 max=511 unique_prefixes=64/64 max_alignment_diff=0
+
+[throughput] completed: success=64/64, failures=0
+
+[throughput] === 64-concurrency decode throughput summary ===
+  concurrency                 : 64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 512 / True
+  token counting source       : {'usage': 64} (usage.completion_tokens preferred; tokenizer fallback only if missing)
+  total completion_tokens     : 32768
+  total SSE chunks            : 4288 (NOT used as token count)
+  wall_time                   : 0.4600 s
+  [1] end-to-end total output throughput : 71235.20 tok/s (sum(completion_tokens) / wall_time)  >= 1200: PASS
+  [2a] pure-decode aggregate throughput  : 115073.17 tok/s (sum per-stream (N_i-1)/(t_last_i-t_first_i), TTFT excluded)  >= 1200: PASS
+  [2b] steady-window aggregate decode    : 115073.17 tok/s (all 64 streams online, window=0.2379s, ~27373.6 tokens)  >= 1200: PASS
+  [3] per-stream TPOT (ms/tok)           : p50=0.553 p95=0.631 mean=0.559 min=0.491 max=0.640
+  per-stream TTFT (ms)                   : p50=122.98 p95=129.64 mean=113.10
+  acceptance gate (steady-window decode >= 1200 tok/s and zero failures): PASS
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=1
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |     34/49152MiB |       0.0% |       0.0% |      295.1W |      295.1W
+    1 |      0/49152MiB |       0.0% |       0.0% |      297.6W |      297.6W
+    2 |      0/49152MiB |       0.0% |       0.0% |      299.9W |      299.9W
+    3 |      0/49152MiB |       0.0% |       0.0% |      297.9W |      297.9W
+[self-test] PASS throughput_64_successes: successes=64 failures=0
+[self-test] PASS throughput_usage_based_total_tokens: total_completion_tokens=32768 expected=32768 sources={'usage': 64}
+[self-test] PASS throughput_multi_token_delta_not_chunk_counted: chunks=4288 tokens=32768
+[self-test] PASS throughput_metrics_complete: e2e=71235.20258518327 pure=115073.16778902616 steady=115073.16778902618 tpot={'count': 64, 'min': 0.4910882426846823, 'mean': 0.5594537397898978, 'p50': 0.553425718174059, 'p95': 0.6312283363278478, 'max': 0.6402290038675171}
+[self-test] PASS throughput_threshold_passed: steady_window_tps=115073.16778902618 threshold=1200.0
+
+[self-test] validating server-side mock request records ...
+[self-test] PASS mock_all_requests_reasoning_effort_off: bad=0/72
+[self-test] PASS mock_throughput_64_unique_random_prefixes: records=64 unique_prefixes=64 all_start_with_marker=True
+[self-test] PASS mock_throughput_usage_matches_requested: all_claimed=512 expected=512
+[self-test] PASS mock_sse_multi_token_deltas_exercised: chunks_min=64 chunks_max=64 tokens=512
+[self-test] PASS mock_gpu_sampling_summary: gpu_available=True reason=None
+
+[self-test] mock server stopped cleanly.
+
+==============================================================================
+SELF-TEST RESULT: PASS (all smoke / ttft / throughput checks passed)
+==============================================================================

@@ -88,7 +88,7 @@ python3 scripts/convert_w4a16.py
 MODEL_PATH=/path/to/Qwen4-35B-A3B-W4A16 bash scripts/launch.sh
 ```
 
-> 長時間運用時はメモリ余裕を確保するため `GPU_MEM_UTIL=0.86` を推奨します。詳細ドキュメント：[`docs/hardware_findings.md`](docs/hardware_findings.md)、[`docs/negative_results.md`](docs/negative_results.md)、[`docs/day0_playbook.md`](docs/day0_playbook.md)。
+> 長時間運用時はメモリ余裕を確保するため `GPU_MEM_UTIL=0.86` を推奨します。詳細資料：[`docs/subsystems/`](docs/subsystems/README.md)、[`tests/`](tests/README.md)、[`research/`](research/README.md)、[`benchmarks/logs/INDEX.md`](benchmarks/logs/INDEX.md)、ビルド済み `mp_22` `.so` は [Release `v0.1.0-day0`](https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/releases/tag/v0.1.0-day0) を参照してください。
 
 ---
 

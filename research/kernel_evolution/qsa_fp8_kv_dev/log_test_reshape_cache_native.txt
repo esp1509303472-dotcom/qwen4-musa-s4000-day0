@@ -1,0 +1,18 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+loaded custom ops
+=== bf16_contig
+dtype torch.bfloat16 kv shape (4, 1, 32, 512) kc stride (16384, 512, 512, 1)
+OK bf16_contig
+  maxdiff k 0.0
+=== bf16_strided
+dtype torch.bfloat16 kv shape (4, 1, 32, 512) kc stride (10000, 512, 512, 1)
+OK bf16_strided
+  maxdiff k 0.0
+=== fp8_contig
+dtype torch.uint8 kv shape (4, 1, 32, 512) kc stride (16384, 512, 512, 1)
+OK fp8_contig
+  bytes head [183, 174, 195, 33, 160, 177, 178, 170] nonzero 1024
+=== fp8_strided
+dtype torch.uint8 kv shape (4, 1, 32, 512) kc stride (10000, 512, 512, 1)
+OK fp8_strided
+  bytes head [183, 174, 195, 33, 160, 177, 178, 170] nonzero 1024

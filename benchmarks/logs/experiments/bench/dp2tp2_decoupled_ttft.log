@@ -1,0 +1,32 @@
+[ttft] loading official tokenizer (read-only) ...
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+[ttft] template empty length=23; reservoir=39512 tokens
+
+[ttft] target=1024 tokens: warmup=1, rounds=5
+[ttft] size=1024 warmup 1/1: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=1363.45
+[ttft] size=1024 round 1/5: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 39c07d9aab0d4888a3c6341c2fac4c4c.', ttft_ms=1359.80
+[ttft] size=1024 round 2/5: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 9070892c62bb4b32a3eab8f515793ad2.', ttft_ms=1350.81
+[ttft] size=1024 round 3/5: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 845374b250a94f279782fd46af4acd86.', ttft_ms=1357.01
+[ttft] size=1024 round 4/5: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 71889abca7094ccaaedbddeef60bcc12.', ttft_ms=1351.24
+[ttft] size=1024 round 5/5: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 465ec8bb343244909038d840c3731904.', ttft_ms=1355.53
+[ttft] size=1024 alignment: observed=[1024, 1024, 1024, 1024, 1024, 1024] max_abs_diff=0 aligned=PASS unique_markers=6/6
+[ttft] size=1024 stats(ms): min=1350.81 mean=1354.88 p50=1355.53 p95=1359.24 max=1359.80
+
+[ttft] target=32768 tokens: warmup=1, rounds=3
+[ttft] size=32768 warmup 1/1: prompt_tokens=32768 (target 32768, diff +0), ttft_ms=55948.12
+[ttft] size=32768 round 1/3: prompt_tokens=32768 (target 32768, diff +0), unique_prefix='Unique request ID: 971077cbac71404bae7542bc82f2017d.', ttft_ms=54524.19
+[ttft] size=32768 round 2/3: prompt_tokens=32768 (target 32768, diff +0), unique_prefix='Unique request ID: 94a3e125b2cc4fa79445c456f7dc8897.', ttft_ms=53852.31
+[ttft] size=32768 round 3/3: prompt_tokens=32768 (target 32768, diff +0), unique_prefix='Unique request ID: 2882e3c9e2d64407b872b1c3404f3096.', ttft_ms=54514.44
+[ttft] size=32768 alignment: observed=[32768, 32768, 32768, 32768] max_abs_diff=0 aligned=PASS unique_markers=4/4
+[ttft] size=32768 stats(ms): min=53852.31 mean=54296.98 p50=54514.44 p95=54523.22 max=54524.19
+
+==============================================================================
+TTFT RESULT: PASS
+==============================================================================

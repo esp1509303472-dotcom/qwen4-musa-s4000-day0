@@ -1,0 +1,15 @@
+warmup helper ready(3,3): True
+[q3_64x1024] warmed ready=True
+[q3_64x1024] eager vs baseline max_abs=4.882812e-04
+[q3_64x1024] capture+1 replay max_diff_vs_eager=0.000000e+00
+[q3_64x1024] 50 replays ok replay_ms=0.4824 x10=4.8243
+[q3_64x1024] 50 replays max_diff_vs_eager=0.000000e+00
+[q3_64x1024] data-change eager vs baseline max_abs=4.882812e-04
+[q3_64x1024] data-change graph vs eager max_diff=0.000000e+00
+[q4_64x1024] warmed ready=True
+[q4_64x1024] eager vs baseline max_abs=9.765625e-04
+[q4_64x1024] capture+1 replay max_diff_vs_eager=0.000000e+00
+[q4_64x1024] 50 replays ok replay_ms=0.4729 x10=4.7291
+[q4_64x1024] 50 replays max_diff_vs_eager=0.000000e+00
+[q4_64x1024] data-change eager vs baseline max_abs=4.882812e-04
+[q4_64x1024] data-change graph vs eager max_diff=0.000000e+00

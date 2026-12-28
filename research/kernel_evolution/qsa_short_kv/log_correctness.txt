@@ -1,0 +1,11 @@
+[q3_compact] q=3 reqs=64 M=192 max_abs=4.882812e-04 max_rel=9.722222e-02 ref_mean_abs=2.6990e-02 has_nan=False
+[q4_compact] q=4 reqs=64 M=256 max_abs=9.765625e-04 max_rel=3.450704e-01 ref_mean_abs=2.7256e-02 has_nan=False
+[q2_compact] q=2 reqs=32 M=64 max_abs=9.765625e-04 max_rel=1.162101e+00 ref_mean_abs=3.1779e-02 has_nan=False
+[q5_compact] q=5 reqs=32 M=160 max_abs=4.882812e-04 max_rel=5.119205e+00 ref_mean_abs=3.1526e-02 has_nan=False
+[q3_edges] q=3 reqs=16 M=48 max_abs=9.765625e-04 max_rel=3.846154e-02 ref_mean_abs=9.3376e-02 has_nan=False
+[q4_edges] q=4 reqs=16 M=64 max_abs=4.882812e-04 max_rel=7.894737e-02 ref_mean_abs=8.6712e-02 has_nan=False
+[q3_2048] q=3 reqs=8 M=24 max_abs=9.765625e-04 max_rel=2.720207e+01 ref_mean_abs=1.8484e-02 has_nan=False
+[q3_split1] q=3 reqs=16 M=48 max_abs=1.953125e-03 max_rel=4.461780e+01 ref_mean_abs=3.5287e-02 has_nan=False
+[q3_bn32] q=3 reqs=16 M=48 max_abs=4.882812e-04 max_rel=1.974404e+00 ref_mean_abs=3.5122e-02 has_nan=False
+[q3_bigstride] q=3 reqs=4 M=12 max_abs=9.765625e-04 max_rel=6.490573e+01 ref_mean_abs=2.6961e-02 has_nan=False
+ALL MAX_ABS=1.953125e-03

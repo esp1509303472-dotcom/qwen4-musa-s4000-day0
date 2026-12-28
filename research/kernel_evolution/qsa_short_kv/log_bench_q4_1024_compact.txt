@@ -1,0 +1,7 @@
+config q=4 reqs=64 M=256 layout=compact blocks=48 stride=278528 mem_alloc=30.4MB res=50.3MB
+[baseline] per-layer 4.9949 ms  x10 49.9494 ms
+[fast] max_abs=9.765625e-04 mean_abs=2.170993e-07 rel_l2=2.396964e-04
+[fast s8 bn32 w2 st2] per-layer 0.4693 ms x10 4.6925 ms
+[graph] 50 replays ok max_diff_vs_eager=0.000000e+00
+[graph] replay avg 0.4923 ms per-layer x10 4.9225 ms
+mem_alloc_end=42.5MB res=58.7MB

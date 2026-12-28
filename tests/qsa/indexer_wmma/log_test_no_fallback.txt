@@ -1,0 +1,9 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+[M192_q3_p544_64k] eligible=True fallback_calls=0 OK=True
+[M64_q1_p544_64k] eligible=True fallback_calls=0 OK=True
+[M256_q4_p544_64k] eligible=True fallback_calls=0 OK=True
+[M128_q2_p544_32k] eligible=True fallback_calls=0 OK=True
+[M192_q3_p576_64k] eligible=True fallback_calls=0 OK=True
+[M192_q3_p288_32k] eligible=True fallback_calls=0 OK=True
+NO_FALLBACK_OK: True

@@ -1,0 +1,13 @@
+[smoke] PASS models_http_200: HTTP 200, 1 models
+[smoke] PASS models_contains_target: target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']
+[smoke] FAIL determinism_run1_http_200: HTTP 400
+[smoke] FAIL determinism_run1_validated: HTTP 400: {"error":{"message":"As of transformers v4.44, default chat template is no longer allowed, so you must provide a chat template if the tokenizer does not define one.","type":"BadRequestError","param":null,"code":400}}
+[smoke] FAIL determinism_run2_http_200: HTTP 400
+[smoke] FAIL determinism_run2_validated: HTTP 400: {"error":{"message":"As of transformers v4.44, default chat template is no longer allowed, so you must provide a chat template if the tokenizer does not define one.","type":"BadRequestError","param":null,"code":400}}
+[smoke] FAIL temperature0_identical: a determinism run failed
+[smoke] FAIL long_generation_http_200: HTTP 400
+[smoke] FAIL long_generation_validated: HTTP 400: {"error":{"message":"As of transformers v4.44, default chat template is no longer allowed, so you must provide a chat template if the tokenizer does not define one.","type":"BadRequestError","param":null,"code":400}}
+
+==============================================================================
+SMOKE RESULT: FAIL
+==============================================================================

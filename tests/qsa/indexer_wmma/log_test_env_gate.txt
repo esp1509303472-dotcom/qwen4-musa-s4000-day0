@@ -1,0 +1,10 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+env gate off install=False forward_untouched: True
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+env gate on install=True: True
+Priority not set for op rms_norm, using native implementation.
+unsupported page512 eligible=None exact_original_fallback: True
+/usr/local/lib/python3.10/dist-packages/torch_musa/musa_graph/graphs.py:93: UserWarning: The MUSA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /data/gh/git/torch_musa/torch_musa/csrc/aten/musa/MUSAGraph.cpp:160.)
+  super().capture_end()
+unwarmed capture rejected: True | qwen4 qsa fast indexer workspace was not warmed before graph capture device=musa:0 M=24 columns=17408
+ENV_GATE_OK: True

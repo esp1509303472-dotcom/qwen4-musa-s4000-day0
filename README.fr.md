@@ -88,7 +88,7 @@ python3 scripts/convert_w4a16.py
 MODEL_PATH=/path/to/Qwen4-35B-A3B-W4A16 bash scripts/launch.sh
 ```
 
-> Pour une exploitation prolongée en charge mixte (`32K TTFT` suivi de `64` requêtes concurrentes), privilégiez `GPU_MEM_UTIL=0.86`. Documentation détaillée : [`docs/hardware_findings.md`](docs/hardware_findings.md), [`docs/negative_results.md`](docs/negative_results.md), [`docs/day0_playbook.md`](docs/day0_playbook.md).
+> Pour une exploitation prolongée en charge mixte (`32K TTFT` suivi de `64` requêtes concurrentes), privilégiez `GPU_MEM_UTIL=0.86`. Documentation complète : [`docs/subsystems/`](docs/subsystems/README.md), [`tests/`](tests/README.md), [`research/`](research/README.md), [`benchmarks/logs/INDEX.md`](benchmarks/logs/INDEX.md), et bibliothèques précompilées `mp_22` dans [Release `v0.1.0-day0`](https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/releases/tag/v0.1.0-day0).
 
 ---
 

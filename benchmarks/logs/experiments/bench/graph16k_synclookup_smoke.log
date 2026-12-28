@@ -1,0 +1,16 @@
+[smoke] PASS models_http_200: HTTP 200, 1 models
+[smoke] PASS models_contains_target: target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']
+[smoke] PASS determinism_run1_http_200: HTTP 200
+[smoke] PASS determinism_run1_validated: ok
+[smoke] determinism_run1: chars=296, completion_tokens=128, finish_reason=length, preview='{"answer": "4"} {"answer": "4"} {"answer": "4"} {"answer": "4"} {"answer": "4"} {"answer": "4"} {"answer": "4"} {"answer'
+[smoke] PASS determinism_run2_http_200: HTTP 200
+[smoke] PASS determinism_run2_validated: ok
+[smoke] determinism_run2: chars=238, completion_tokens=128, finish_reason=length, preview='心理咨询师证。  先说结论：在中国大陆，目前国家层面**没有**一个叫"心理咨询师证"的统一准入类证书。2017年人社部取消了心理咨询师国家职业资格考试（二三级），此后这个领域处于"没有统一国考"的状态。市面上你能看到的，大致分这么几类： '
+[smoke] FAIL temperature0_identical: run1='{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer": "4"}\n{"answer' run2='心理咨询师证。\n\n先说结论：在中国大陆，目前国家层面**没有**一个叫"心理咨询师证"的统一准入类证书。2017年人社部取消了心理咨询师国家职业资格考试（二三级），此后这个领域处于"没有统一国考"的状态。市面上你能看到的，大致分这么几类：\n\n**1. 中科院心理所"心理咨询师基础培训合格证书"**\n这是目前市面上认可度相对最高的一个。它不是执业资格，而是培训合格证明，证明你完成了规定学时的课程。中科院心理所本身学术背景强，课程大纲比较系统，所以很多用人单位和督导会看这个。'
+[smoke] PASS long_generation_http_200: HTTP 200
+[smoke] PASS long_generation_validated: ok
+[smoke] long_generation: chars=6365, completion_tokens=1167, finish_reason=stop, preview=' An instruction fetch, decode, execute, memory access, and write-back cycle is the fundamental rhythm of a modern proces'
+
+==============================================================================
+SMOKE RESULT: FAIL
+==============================================================================

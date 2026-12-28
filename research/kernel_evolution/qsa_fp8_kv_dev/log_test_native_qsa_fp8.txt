@@ -1,0 +1,115 @@
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:147
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:156
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:156
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:156
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: relocation R_MTGPU_REL32_DWORD cannot be used against symbol '__mt_tt_f32_to_e4m3'; recompile with -fPIC
+>>> defined in /tmp/mt_triton_kernel-c099a7.o
+>>> referenced by qsa.py:156
+>>>               /tmp/mt_triton_kernel-c099a7.o:(_qsa_sparse_paged_gqa_splitk_kernel)
+
+ld.lld: error: too many errors emitted, stopping now (use -error-limit=0 to see all errors)
+lld execute fail: 
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/track_k_8bit_kv/test_native_qsa_fp8.py", line 16, in <module>
+    qsa_sparse_paged_attention(q,kf,vf,li,bt,t2r,False,out,k_scale=1.0,v_scale=1.0,output_gate=gate)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/ops/qsa.py", line 705, in qsa_sparse_paged_attention
+    _qsa_sparse_paged_gqa_splitk_kernel[partial_grid](
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 347, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/jit.py", line 640, in run
+    kernel = self.compile(
+  File "/usr/local/lib/python3.10/dist-packages/triton/compiler/compiler.py", line 323, in compile
+    with open(mubin_path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-c099a7.lld.o.mubin'
+NATIVE QSA FP8 COMPILE/RUN: FAIL FileNotFoundError [Errno 2] No such file or directory: '/tmp/mt_triton_kernel-c099a7.lld.o.mubin'

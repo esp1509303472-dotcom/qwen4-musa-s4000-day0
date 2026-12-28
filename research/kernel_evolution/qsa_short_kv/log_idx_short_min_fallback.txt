@@ -1,0 +1,12 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+long(~2048) cache exactness:
+  raw_cache: max_abs=0.0000e+00 n_diff=0
+  comp_cache: max_abs=0.0000e+00 n_diff=0
+  topk_out: max_abs=0.0000e+00 n_diff=0
+long>2048 eligible: False
+fallback selection from minimal-built vs orig-built caches:
+  topk_out_selection: max_abs=0.0000e+00 n_diff=0
+  raw_after_fallback: max_abs=0.0000e+00 n_diff=0
+  comp_after_fallback: max_abs=0.0000e+00 n_diff=0
+prefill eligible: False
+rope-cache layer eligible: False

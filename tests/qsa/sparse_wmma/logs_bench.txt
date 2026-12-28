@@ -1,0 +1,15 @@
+=== BF16 graph-replay timings (40 iters) ===
+q3 M192 p544 L1500 dense: 0.4032 ms/layer x10=4.032
+q3 M192 p544 L32768 corr0.95: 0.6354 ms/layer x10=6.354
+q3 M192 p544 L32768 corr0.8: 0.8075 ms/layer x10=8.075
+q3 M192 p288 L32768 corr0.95: 0.6352 ms/layer x10=6.352
+q3 M192 p576 L66560 corr0.95: 0.6486 ms/layer x10=6.486
+q1 M64 p544 L1500 dense: 0.3962 ms/layer x10=3.962
+q1 M64 p544 L32768 corr0.95: 0.5530 ms/layer x10=5.530
+q1 M64 p544 L66560 corr0.95: 0.5545 ms/layer x10=5.545
+q4 M256 p544 L1500 dense: 0.4056 ms/layer x10=4.056
+q4 M256 p544 L32768 corr0.95: 0.6485 ms/layer x10=6.485
+=== FP8 graph-replay timings (random finite e4m3 cache) ===
+q3 M192 p544 L1500 fp8: 0.4812 ms/layer x10=4.812
+q3 M192 p544 L32768 fp8: 0.7428 ms/layer x10=7.428
+q3 M192 p576 L66560 fp8: 0.7554 ms/layer x10=7.554

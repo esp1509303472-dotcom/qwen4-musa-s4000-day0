@@ -1,0 +1,59 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+(APIServer pid=34888) INFO 12-27 23:35:09 [api_utils.py:347] 
+(APIServer pid=34888) INFO 12-27 23:35:09 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=34888) INFO 12-27 23:35:09 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.32.1.dev77+g56e3396cea
+(APIServer pid=34888) INFO 12-27 23:35:09 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /workspace/models/Qwen4-35B-A3B
+(APIServer pid=34888) INFO 12-27 23:35:09 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=34888) INFO 12-27 23:35:09 [api_utils.py:347] 
+(APIServer pid=34888) INFO 12-27 23:35:09 [api_utils.py:286] non-default args: {'model_tag': '/workspace/models/Qwen4-35B-A3B', 'chat_template': '/workspace/models/Qwen4-35B-A3B/tokenizer-compat/chat_template.jinja', 'default_chat_template_kwargs': {'reasoning_effort': 'off'}, 'host': '0.0.0.0', 'model': '/workspace/models/Qwen4-35B-A3B', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 40960, 'served_model_name': ['Qwen4-35B-A3B'], 'generation_config': 'vllm', 'override_generation_config': {'temperature': 0}, 'tensor_parallel_size': 4, 'enable_hc_sp': True, 'disable_custom_all_reduce': True, 'block_size': 32, 'gpu_memory_utilization': 0.73, 'language_model_only': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 64, 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 2}, 'compilation_config': {'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [3, 64, 192], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': 192, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'attention_config': AttentionConfig(backend=<AttentionBackendEnum.FLASH_ATTN: 'vllm.v1.attention.backends.flash_attn.FlashAttentionBackend'>, minimax_m3_msa_decode_backend='triton', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, indexer_kv_dtype='auto', indexer_sparse_logits=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None)}
+(APIServer pid=34888) INFO 12-27 23:35:09 [model.py:733] Resolved architecture: Qwen4MoeForConditionalGeneration
+(APIServer pid=34888) INFO 12-27 23:35:09 [model.py:2152] Using max model len 40960
+(APIServer pid=34888) WARNING 12-27 23:35:10 [registry.py:274] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+(APIServer pid=34888) INFO 12-27 23:35:10 [model.py:951] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=34888) INFO 12-27 23:35:10 [model.py:1008] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=34888) INFO 12-27 23:35:11 [model.py:733] Resolved architecture: Qwen4ExpMTP
+(APIServer pid=34888) INFO 12-27 23:35:11 [model.py:2152] Using max model len 1048576
+(APIServer pid=34888) WARNING 12-27 23:35:11 [speculative.py:1382] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(APIServer pid=34888) INFO 12-27 23:35:11 [speculative.py:1670] Overriding draft model max model len from 1048576 to 40960
+(APIServer pid=34888) INFO 12-27 23:35:11 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=34888) INFO 12-27 23:35:11 [config.py:688] Mamba cache mode is set to 'align' for Qwen4MoeForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=34888) INFO 12-27 23:35:11 [vllm.py:1412] Resolved Engram configuration: EngramConfig(cpu_offload=True, embedding_across_dp=False, dp_shared_memory=False, use_thp=False)
+Traceback (most recent call last):
+  File "/usr/local/bin/vllm", line 6, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/cli/main.py", line 120, in main
+    args.dispatch_function(args)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/cli/serve.py", line 156, in cmd
+    uvloop.run(run_server(args))
+  File "/usr/local/lib/python3.10/dist-packages/uvloop/__init__.py", line 69, in run
+    return loop.run_until_complete(wrapper())
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/lib/python3.10/dist-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 177, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 195, in run_server_worker
+    async with build_async_engine_client(
+  File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 61, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 83, in build_async_engine_client_from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context=usage_context)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/engine/arg_utils.py", line 2838, in create_engine_config
+    config = VllmConfig(
+  File "/usr/local/lib/python3.10/dist-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for VllmConfig
+  Value error, --enable-hc-sp currently requires CUDA [type=value_error, input_value=ArgsKwargs((), {'model_co... 'shutdown_timeout': 0}), input_type=ArgsKwargs]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error

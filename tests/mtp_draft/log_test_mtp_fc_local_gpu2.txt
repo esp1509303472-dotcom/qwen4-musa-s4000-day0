@@ -1,0 +1,12 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4_moe_plugin: installed MTP draft fc_embedding/fc_hidden local-linear patch
+qwen4_moe_plugin: MTP draft fc_embedding gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+qwen4_moe_plugin: MTP draft fc_hidden gathered full weight (2048, 2048) and replaced TP all_gather forward with local F.linear
+qwen4_moe_plugin: MTP draft fc_embedding has bias; fc-local skipped
+PASS gathered full weights installed for fc_embedding/fc_hidden
+PASS fc_embedding: bit-identical local linear for 2D/3D shapes (max_diff=0)
+PASS fc_hidden: bit-identical local linear for 2D/3D shapes (max_diff=0)
+PASS unsupported module (bias) skipped safely
+PASS optimize_draft_model idempotent
+GPU memory allocated: 29.4 MB
+ALL TRACK_D2 MTP FC-LOCAL GPU2 TESTS PASSED

@@ -1,0 +1,16 @@
+layout: KVCacheLayout.BLNHC
+num_groups: 6
+group_block_sizes: (544, 544, 544, 544, 8, 544)
+group_layer_counts: (10, 10, 10, 22, 11, 1)
+num_blocks_at_10GiB: 1649
+tensor[0]: layers=10 layer_stride=557056 block_stride=6510592 offset=0
+tensor[1]: layers=10 layer_stride=557056 block_stride=6510592 offset=0
+tensor[2]: layers=10 layer_stride=557056 block_stride=6510592 offset=0
+tensor[3]: layers=11 layer_stride=557056 block_stride=6510592 offset=0
+tensor[4]: layers=11 layer_stride=34816 block_stride=6510592 offset=6127616
+tensor[5]: layers=11 layer_stride=2048 block_stride=6510592 offset=0
+tensor[6]: layers=1 layer_stride=557056 block_stride=6510592 offset=0
+main QSA per-layer kv_cache: shape (1649, 1, 544, 512) stride (3255296, 512, 512, 1) dtype torch.bfloat16
+k_cache: shape (1649, 544, 1, 256) stride (3255296, 512, 512, 1) offset 0
+v_cache: shape (1649, 544, 1, 256) stride (3255296, 512, 512, 1) offset 256
+=> PAGE_SIZE=544, BLOCK stride elems= 3255296 TOKEN stride= 512 K/V interleaved (V offset=256 elems)

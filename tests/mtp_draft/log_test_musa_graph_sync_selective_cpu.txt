@@ -1,0 +1,8 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+qwen4_moe_plugin: enabled selective MUSA graph sync mode (target_only: skip SpeculatorCudaGraphManager replay sync, keep target sync)
+PASS target_only (legacy_marker=False): spec skips sync, target keeps sync
+PASS mode='all' leaves base run_fullgraph untouched
+PASS mode=None leaves base run_fullgraph untouched
+PASS target_only (legacy_marker=True): spec skips sync, target keeps sync
+ALL SELECTIVE MUSA GRAPH SYNC TESTS PASSED

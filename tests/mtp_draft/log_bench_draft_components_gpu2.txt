@@ -1,0 +1,16 @@
+device=musa:0 initial allocated=0.0 MB
+=== FastMoE fast_moe W4A16 E=256 topk=8 H=2048 I=128 ===
+  M= 64: 0.643 ms
+  M=192: 0.880 ms
+  M=256: 1.021 ms
+after moe allocated=18.0 MB
+=== draft fc_embedding/fc_hidden full local linear (TP4 weights gathered) ===
+  fc_embedding shape=(64, 2048): 0.058 ms (0.07 GFLOP @ 1151 GF/s)
+  fc_embedding shape=(192, 2048): 0.064 ms (0.20 GFLOP @ 3132 GF/s)
+  fc_hidden shape=(64, 4, 2048): 0.068 ms (0.27 GFLOP @ 3960 GF/s)
+  fc_hidden shape=(192, 4, 2048): 0.106 ms (0.81 GFLOP @ 7580 GF/s)
+after fc allocated=18.0 MB
+=== draft lm_head local GEMM estimate (scaled row count) ===
+  rows=8192 M=64: 0.086 ms -> linear-scaled 62080 rows ~0.65 ms
+  rows=8192 M=192: 0.159 ms -> linear-scaled 62080 rows ~1.20 ms
+end allocated=18.0 MB

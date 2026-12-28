@@ -1,0 +1,6 @@
+lm_head weight rows=32768 bytes=134.2MB
+  M=64: rows=32768 0.276 ms -> scaled 62080 rows ~0.52 ms
+  M=64: linear+max 0.300 ms
+  M=192: rows=32768 0.410 ms -> scaled 62080 rows ~0.78 ms
+  M=192: linear+max 0.463 ms
+greedy verification small ops (R=64, k=2): 1.189 ms

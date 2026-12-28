@@ -147,6 +147,18 @@ python3 eval/eval_qwen4.py --base-url http://127.0.0.1:8000/v1 \
 
 ---
 
+## 完整实验档案与预编译 `mp_22` 动态库
+
+为了兼顾仓库专业度与可复现含金量，项目额外完整收录了全部可审计的一手工程资料（均已脱敏并剔除无意义的编译垃圾与上游模型权重）：
+
+- **312 份实测与消融日志（`18.3 MB`）**：[`benchmarks/logs/INDEX.md`](benchmarks/logs/INDEX.md)（涵盖基线、MTP/图捕获、量化对比、DP/EP/TP 拓扑扫描、算子演进与 `mthreads-gmi` 监控）
+- **22 份子系统深度报告 + 98 KB 摩尔线程部署调研**：[`docs/subsystems/README.md`](docs/subsystems/README.md)、[`docs/research/musa_deployment_survey.md`](docs/research/musa_deployment_survey.md)
+- **203 份单元测试 / 图回放校验 / 微基准脚本**：[`tests/README.md`](tests/README.md)
+- **905 份算子演进与负向实验源码归档**：[`research/README.md`](research/README.md)
+- **19 个预编译 `mp_22` `.so` 动态库（Release 附件，不污染 git 历史）**：[Releases · `v0.1.0-day0`](https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/releases/tag/v0.1.0-day0)（含 `SHA256SUMS.txt`）
+
+---
+
 ## 已经踩过并证伪的坑（帮你省下几十小时卡时）
 
 完整数据与公式分析见 [`docs/negative_results.md`](docs/negative_results.md)：

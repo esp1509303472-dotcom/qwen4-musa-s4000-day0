@@ -1,0 +1,6 @@
+current nan match 256 finite maxdiff 0.0
+int nan match 256 finite maxdiff 0.0
+bit_bf16_current: 0.0440 ms  (2.1M decodes -> 47.7 G/s)
+bit_bf16_int: 0.0441 ms  (2.1M decodes -> 47.5 G/s)
+lut: 0.0459 ms  (2.1M decodes -> 45.7 G/s)
+ratios int/current 1.0030307363124826 lut/current 1.043418002884411

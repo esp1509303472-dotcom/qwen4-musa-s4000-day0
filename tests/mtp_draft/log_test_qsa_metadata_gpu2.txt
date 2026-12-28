@@ -1,0 +1,12 @@
+qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+PASS circular: capture clean, warnings=0
+PASS circular: graph replay matches fresh build for active=8 (padded=False)
+PASS circular: graph replay matches fresh build for active=4 (padded=True)
+PASS circular: graph replay matches fresh build for active=1 (padded=True)
+PASS circular: second capture + sync clean
+PASS compressed: capture clean, warnings=0
+PASS compressed: graph replay matches fresh build for active=8 (padded=False)
+PASS compressed: graph replay matches fresh build for active=4 (padded=True)
+PASS compressed: graph replay matches fresh build for active=1 (padded=True)
+PASS compressed: second capture + sync clean
+ALL TRACK_D2 QSA METADATA GPU2 CAPTURE TESTS PASSED

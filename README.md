@@ -163,10 +163,14 @@ python3 eval/eval_qwen4.py --base-url http://127.0.0.1:8000/v1 \
 │   ├── negative_results.md   # Why EP4, DP2×TP2, DP4×TP1, W8A8, PLE_PINNED failed
 │   ├── day0_playbook.md      # Reusable checklist for porting new models to MUSA
 │   ├── architecture.md       # Deep technical architecture write-up (中文)
-│   └── evaluation_report.md  # Full benchmark & GPU telemetry report (中文)
+│   ├── evaluation_report.md  # Full benchmark & GPU telemetry report (中文)
+│   ├── subsystems/           # 22 deep-dive kernel, memory, MCCL & audit reports
+│   └── research/             # Moore Threads deployment ecosystem survey (98 KB)
+├── tests/                    # 200+ subsystem correctness tests, graph-replay & microbenches
+├── research/                 # 900+ iterative kernel evolution & negative-result sources
 ├── eval/eval_qwen4.py        # Smoke / exact-aligned TTFT / 64-conc throughput suite
 ├── probes/                   # Standalone mp_22 barrier, WMMA map & MCCL microbenchmarks
-├── scripts/                  # musa_env, serve_env, launch, NUMA pinner, W4A16/W8A8 converters
+├── scripts/                  # musa_env, serve_env, launch, NUMA pinner, converters & tools/
 ├── src/qwen4_musa/
 │   ├── __init__.py           # vllm.general_plugins entry point & runtime aliases
 │   ├── paths.py              # Relative path resolver for compiled .so libraries
@@ -175,6 +179,14 @@ python3 eval/eval_qwen4.py --base-url http://127.0.0.1:8000/v1 \
 ├── build.sh                  # Compiles all standard + barrier-aligned .so libraries
 └── pyproject.toml            # Editable Python packaging
 ```
+
+## Full Archive & Prebuilt `mp_22` Binaries
+
+- **312 sanitized experiment logs (`18.3 MB`)**: [`benchmarks/logs/INDEX.md`](benchmarks/logs/INDEX.md) — baseline, MTP/graph, W4A16/W8A8, DP/EP/TP sweeps, kernel progression, and final `mthreads-gmi` telemetry.
+- **22 subsystem reports + 98 KB ecosystem survey**: [`docs/subsystems/README.md`](docs/subsystems/README.md) and [`docs/research/musa_deployment_survey.md`](docs/research/musa_deployment_survey.md).
+- **200+ test/validator scripts**: [`tests/README.md`](tests/README.md).
+- **900+ kernel evolution & dead-end sources**: [`research/README.md`](research/README.md).
+- **Prebuilt `mp_22` `.so` libraries (GitHub Release)**: [Releases · `v0.1.0-day0`](https://github.com/esp1509303472-dotcom/qwen4-musa-s4000-day0/releases/tag/v0.1.0-day0) (`qwen4-musa-mp22-prebuilt-v0.1.0.tar.gz`, all 19 verified shared libraries + `SHA256SUMS.txt`).
 
 ---
 

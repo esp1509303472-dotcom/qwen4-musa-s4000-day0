@@ -1,0 +1,334 @@
+[
+  {
+    "label": "baseline_graphreg",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "MCCL_GRAPH_REGISTER": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 31.422559986822307,
+      "256x256": 30.34645487787202
+    }
+  },
+  {
+    "label": "ch1",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "MCCL_GRAPH_REGISTER": "1",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_MIN_NCHANNELS": "1",
+      "MCCL_MAX_NCHANNELS": "1",
+      "MCCL_MIN_P2P_NCHANNELS": "1",
+      "MCCL_MAX_P2P_NCHANNELS": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 38.47971995128319,
+      "256x256": 37.449215014930815
+    }
+  },
+  {
+    "label": "ch1_serial",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "MCCL_GRAPH_REGISTER": "1",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_MIN_NCHANNELS": "1",
+      "MCCL_MAX_NCHANNELS": "1",
+      "MCCL_MIN_P2P_NCHANNELS": "1",
+      "MCCL_MAX_P2P_NCHANNELS": "1",
+      "MCCL_LAUNCH_MODE": "Serial"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 37.153559969738126,
+      "256x256": 38.746340142097324
+    }
+  },
+  {
+    "label": "ch1_sock1",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "MCCL_GRAPH_REGISTER": "1",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_MIN_NCHANNELS": "1",
+      "MCCL_MAX_NCHANNELS": "1",
+      "MCCL_MIN_P2P_NCHANNELS": "1",
+      "MCCL_MAX_P2P_NCHANNELS": "1",
+      "MCCL_SOCKET_NTHREADS": "1",
+      "MCCL_NSOCKS_PERTHREAD": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 34.21373519813642,
+      "256x256": 31.690050091128796
+    }
+  },
+  {
+    "label": "ch1_sock1_ll",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "MCCL_GRAPH_REGISTER": "1",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_MIN_NCHANNELS": "1",
+      "MCCL_MAX_NCHANNELS": "1",
+      "MCCL_MIN_P2P_NCHANNELS": "1",
+      "MCCL_MAX_P2P_NCHANNELS": "1",
+      "MCCL_SOCKET_NTHREADS": "1",
+      "MCCL_NSOCKS_PERTHREAD": "1",
+      "MCCL_LL128_NTHREADS": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 42.05455014016479,
+      "256x256": 35.20856495015323
+    }
+  },
+  {
+    "label": "dbg",
+    "env": {
+      "MCCL_MAX_NCHANNELS": "2",
+      "MCCL_DEBUG": "INFO",
+      "MCCL_MIN_P2P_NCHANNELS": "1",
+      "MCCL_MIN_NCHANNELS": "1",
+      "MCCL_MAX_P2P_NCHANNELS": "1",
+      "MCCL_GRAPH_REGISTER": "1",
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 45.00464507145807,
+      "256x256": 43.99420489789918
+    }
+  },
+  {
+    "label": "dmabuf0",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_DMABUF_ENABLE": "0"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 32.32762508559972,
+      "256x256": 30.320429941639304
+    }
+  },
+  {
+    "label": "graph0",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_GRAPH_REGISTER": "0"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 31.535630114376545,
+      "256x256": 30.13528505107388
+    }
+  },
+  {
+    "label": "graph_helper_dis",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_GRAPH_HELPER_DISABLE": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 38.406350067816675,
+      "256x256": 37.19830507179722
+    }
+  },
+  {
+    "label": "group_stream",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_GROUP_MUSA_STREAM": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 31.237970106303692,
+      "256x256": 30.34831490367651
+    }
+  },
+  {
+    "label": "maxch1",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_MAX_NCHANNELS": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 39.05526013113558,
+      "256x256": 37.566000246442854
+    }
+  },
+  {
+    "label": "maxch2",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_MAX_NCHANNELS": "2"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 32.13063522707671,
+      "256x256": 30.322714883368462
+    }
+  },
+  {
+    "label": "mtb_dis",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_MTB_DISABLE": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 32.99451491329819,
+      "256x256": 31.20500477962196
+    }
+  },
+  {
+    "label": "nthreads1",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_NTHREADS": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 39.891805208753794,
+      "256x256": 37.362329894676805
+    }
+  },
+  {
+    "label": "p2p_dis",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_P2P_DISABLE": "1"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 33.97605993086472,
+      "256x256": 29.877464985474944
+    }
+  },
+  {
+    "label": "simple_ring",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_ALGO": "Ring",
+      "MCCL_PROTO": "Simple"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 33.34939479827881,
+      "256x256": 31.077305029612035
+    }
+  },
+  {
+    "label": "taskset0",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_GRAPH_REGISTER": "1"
+    },
+    "t_after_init": 7,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 163.49055018508807,
+      "256x256": 120.01994007732719
+    }
+  },
+  {
+    "label": "thresholds_0",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_THREAD_THRESHOLDS": "0"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 31.498540192842484,
+      "256x256": 30.141884926706553
+    }
+  },
+  {
+    "label": "thresholds_big",
+    "env": {
+      "MUSA_VISIBLE_DEVICES": "0",
+      "OMP_NUM_THREADS": "1",
+      "MCCL_THREAD_THRESHOLDS": "1000000000"
+    },
+    "t_after_init": 8,
+    "t_after_first_allreduce": 202,
+    "t_end": 202,
+    "allreduce_ok": true,
+    "allreduce_us": {
+      "64x64": 35.826785024255514,
+      "256x256": 31.519834883511066
+    }
+  }
+]

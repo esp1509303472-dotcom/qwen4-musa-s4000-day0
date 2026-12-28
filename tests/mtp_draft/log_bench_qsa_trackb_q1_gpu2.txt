@@ -1,0 +1,6 @@
+q1 correctness M=32 seq=128: max_abs=0.00003 rel_l2=0.00254
+TrackB q_len=1 M=3 seq=1024: 0.142 ms
+TrackB q_len=1 M=64 seq=1024: 0.342 ms
+TrackB q_len=1 M=64 seq=512: 0.210 ms
+TrackB q_len=3 M=192 seq=1024: 0.372 ms
+Q1 TRACKB BENCH PASSED

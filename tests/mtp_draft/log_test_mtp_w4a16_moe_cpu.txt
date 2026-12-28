@@ -1,0 +1,6 @@
+PASS target checkpoint exact match: gate_up (1, 1024, 1024)
+PASS target checkpoint exact match: down (1, 2048, 256)
+PASS quantized mtp_gate_up shape=(1, 1024, 2048)->(1, 1024, 1024) max_abs=0.04565 rel_l2=0.11543
+PASS quantized mtp_down shape=(1, 2048, 512)->(1, 2048, 256) max_abs=0.02930 rel_l2=0.10518
+PASS random roundtrip shapes/zp/zeros
+ALL MTP DRAFT W4A16 CPU TESTS PASSED

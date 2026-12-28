@@ -1,0 +1,24 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+[short64_q1] M=64 reqs=64 q_len=1 seqs=[128, 165, 202, 239]... tokens=34184 topk=2048
+  8bit vs bf16: rel_l2=3.790542e-02 cos=0.99928236 max_abs=1.6479e-02 nan=False
+   row  0 vs fp32: 8bit rel_l2=4.103339e-02 cos=0.99920702 | bf16 rel_l2=1.984553e-03
+   row 32 vs fp32: 8bit rel_l2=3.928540e-02 cos=0.99923354 | bf16 rel_l2=2.269994e-03
+   row 63 vs fp32: 8bit rel_l2=3.806286e-02 cos=0.99927634 | bf16 rel_l2=2.298890e-03
+  speed: bf16=1.2011 ms/layer  8bit=3.3589 ms/layer  ratio=2.797
+  mem peak=120.0MB base=0.0MB alloc_now=117.9MB
+[short64_q3] M=192 reqs=64 q_len=3 seqs=[128, 165, 202, 239]... tokens=34184 topk=2048
+  8bit vs bf16: rel_l2=3.809124e-02 cos=0.99927551 max_abs=2.3438e-02 nan=False
+   row  0 vs fp32: 8bit rel_l2=3.973453e-02 cos=0.99921161 | bf16 rel_l2=2.202105e-03
+   row 96 vs fp32: 8bit rel_l2=3.741434e-02 cos=0.99930036 | bf16 rel_l2=2.567613e-03
+   row191 vs fp32: 8bit rel_l2=3.954738e-02 cos=0.99921918 | bf16 rel_l2=2.481688e-03
+  speed: bf16=2.5502 ms/layer  8bit=7.2340 ms/layer  ratio=2.837
+  mem peak=126.3MB base=0.0MB alloc_now=120.0MB
+[short4_realstride] M=4 reqs=4 q_len=1 seqs=[700, 1024, 300, 544] tokens=2568 topk=2048
+  8bit vs bf16: rel_l2=3.698673e-02 cos=0.99931657 max_abs=1.2695e-02 nan=False
+   row  0 vs fp32: 8bit rel_l2=3.562690e-02 cos=0.99936646 | bf16 rel_l2=2.493881e-03
+   row  2 vs fp32: 8bit rel_l2=3.725865e-02 cos=0.99930584 | bf16 rel_l2=2.163012e-03
+   row  3 vs fp32: 8bit rel_l2=3.738173e-02 cos=0.99930829 | bf16 rel_l2=2.034300e-03
+  speed: bf16=0.3184 ms/layer  8bit=0.3202 ms/layer  ratio=1.006
+  mem peak=55.5MB base=0.0MB alloc_now=53.7MB
+PEAK_OVERALL=55.5MB
+SUMMARY [(0.03790542483329773, 0.9992823600769043), (0.03809123858809471, 0.9992755055427551), (0.03698673099279404, 0.9993165731430054)]

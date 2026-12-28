@@ -1,0 +1,7 @@
+config q=3 reqs=64 M=192 layout=realstride blocks=48 stride=3255296 mem_alloc=309.1MB res=310.4MB
+[baseline] per-layer 3.9950 ms  x10 39.9501 ms
+[fast] max_abs=4.882812e-04 mean_abs=1.603441e-07 rel_l2=1.846901e-04
+[fast s8 bn32 w2 st2] per-layer 0.4542 ms x10 4.5420 ms
+[graph] 50 replays ok max_diff_vs_eager=0.000000e+00
+[graph] replay avg 0.4798 ms per-layer x10 4.7976 ms
+mem_alloc_end=318.2MB res=337.6MB

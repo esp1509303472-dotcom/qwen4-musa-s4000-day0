@@ -1,0 +1,5 @@
+guard q=3 page=544: fast=True max_abs=9.7656e-04
+guard q=3 page=288: fast=True max_abs=9.7656e-04
+guard q=1 page=64: fast=True max_abs=9.7656e-04
+guard q=64 page=288: fast=False
+guard guard_get=2049 fast: False

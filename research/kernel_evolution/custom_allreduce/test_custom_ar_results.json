@@ -1,0 +1,298 @@
+{
+  "ranks": [
+    {
+      "rank": 0,
+      "shm_bytes": 25300992,
+      "max_elems": 393216,
+      "blocks": 32,
+      "slots": 8,
+      "single_exact": true,
+      "single_max_abs_diff": 0.0,
+      "interleaved_calls": 500,
+      "interleaved_mismatches": 0,
+      "interleaved_s": 1.0628,
+      "graph": {
+        "M192": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "M64": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "interleaved": {
+          "iterations": 20,
+          "mismatches": 0
+        }
+      },
+      "all_ranks_bit_exact": true,
+      "latency": {
+        "custom_burst_80_ms": [
+          21.051642019301653,
+          20.88898397050798,
+          20.90784697793424,
+          20.96029801759869,
+          21.02168701821938
+        ],
+        "custom_burst_80_median_ms": 20.96029801759869,
+        "custom_burst_per_op_median_ms": 0.2620037252199836,
+        "custom_alloc_burst_80_ms": [
+          21.06988098239526,
+          20.926265977323055,
+          20.982205984182656
+        ],
+        "custom_alloc_burst_80_median_ms": 20.982205984182656,
+        "custom_synced_per_op_median_ms": 0.35924059920944273,
+        "custom_synced_trials_ms": [
+          0.4056648525875062,
+          0.35924059920944273,
+          0.358016649261117
+        ],
+        "mccl_burst_80_ms": [
+          16.899441019631922,
+          16.74897799966857,
+          16.62506500724703,
+          16.566403035540134,
+          17.58929598145187
+        ],
+        "mccl_burst_80_median_ms": 16.74897799966857,
+        "mccl_burst_per_op_median_ms": 0.2093622249958571,
+        "mccl_synced_per_op_median_ms": 0.36535830004140735,
+        "mccl_synced_trials_ms": [
+          0.3698684013215825,
+          0.36439860123209655,
+          0.36535830004140735
+        ]
+      },
+      "max_memory_allocated_mb": 9.29736328125,
+      "max_memory_reserved_mb": 30.0,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "rank": 1,
+      "shm_bytes": 25300992,
+      "max_elems": 393216,
+      "blocks": 32,
+      "slots": 8,
+      "single_exact": true,
+      "single_max_abs_diff": 0.0,
+      "interleaved_calls": 500,
+      "interleaved_mismatches": 0,
+      "interleaved_s": 1.0628,
+      "graph": {
+        "M192": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "M64": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "interleaved": {
+          "iterations": 20,
+          "mismatches": 0
+        }
+      },
+      "all_ranks_bit_exact": true,
+      "latency": {
+        "custom_burst_80_ms": [
+          20.99782199366018,
+          20.884289988316596,
+          20.913638989441097,
+          20.954584004357457,
+          21.020880958531052
+        ],
+        "custom_burst_80_median_ms": 20.954584004357457,
+        "custom_burst_per_op_median_ms": 0.2619323000544682,
+        "custom_alloc_burst_80_ms": [
+          21.057706035207957,
+          20.915376022458076,
+          20.972197991795838
+        ],
+        "custom_alloc_burst_80_median_ms": 20.972197991795838,
+        "custom_synced_per_op_median_ms": 0.35772339906543493,
+        "custom_synced_trials_ms": [
+          0.40637780039105564,
+          0.3562375990441069,
+          0.35772339906543493
+        ],
+        "mccl_burst_80_ms": [
+          16.926741984207183,
+          16.793065005913377,
+          16.671026998665184,
+          16.592500964179635,
+          17.097398987971246
+        ],
+        "mccl_burst_80_median_ms": 16.793065005913377,
+        "mccl_burst_per_op_median_ms": 0.2099133125739172,
+        "mccl_synced_per_op_median_ms": 0.36589060036931187,
+        "mccl_synced_trials_ms": [
+          0.3696246014442295,
+          0.3634120512288064,
+          0.36589060036931187
+        ]
+      },
+      "max_memory_allocated_mb": 9.29736328125,
+      "max_memory_reserved_mb": 30.0,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "rank": 2,
+      "shm_bytes": 25300992,
+      "max_elems": 393216,
+      "blocks": 32,
+      "slots": 8,
+      "single_exact": true,
+      "single_max_abs_diff": 0.0,
+      "interleaved_calls": 500,
+      "interleaved_mismatches": 0,
+      "interleaved_s": 1.0629,
+      "graph": {
+        "M192": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "M64": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "interleaved": {
+          "iterations": 20,
+          "mismatches": 0
+        }
+      },
+      "all_ranks_bit_exact": true,
+      "latency": {
+        "custom_burst_80_ms": [
+          21.034851029980928,
+          20.87882801424712,
+          20.91062697581947,
+          20.956727967131883,
+          20.961610949598253
+        ],
+        "custom_burst_80_median_ms": 20.956727967131883,
+        "custom_burst_per_op_median_ms": 0.26195909958914854,
+        "custom_alloc_burst_80_ms": [
+          20.99800598807633,
+          20.85987397003919,
+          20.915998029522598
+        ],
+        "custom_alloc_burst_80_median_ms": 20.915998029522598,
+        "custom_synced_per_op_median_ms": 0.3585357015253976,
+        "custom_synced_trials_ms": [
+          0.4056489997310564,
+          0.3585357015253976,
+          0.35846605023834854
+        ],
+        "mccl_burst_80_ms": [
+          16.92699099658057,
+          16.775936994235963,
+          16.639954003039747,
+          16.57493703532964,
+          16.928658995311707
+        ],
+        "mccl_burst_80_median_ms": 16.775936994235963,
+        "mccl_burst_per_op_median_ms": 0.20969921242794953,
+        "mccl_synced_per_op_median_ms": 0.36589214869309217,
+        "mccl_synced_trials_ms": [
+          0.36922589933965355,
+          0.36359714868012816,
+          0.36589214869309217
+        ]
+      },
+      "max_memory_allocated_mb": 9.29736328125,
+      "max_memory_reserved_mb": 30.0,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "rank": 3,
+      "shm_bytes": 25300992,
+      "max_elems": 393216,
+      "blocks": 32,
+      "slots": 8,
+      "single_exact": true,
+      "single_max_abs_diff": 0.0,
+      "interleaved_calls": 500,
+      "interleaved_mismatches": 0,
+      "interleaved_s": 1.0631,
+      "graph": {
+        "M192": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "M64": {
+          "replays": 30,
+          "mismatches": 0
+        },
+        "interleaved": {
+          "iterations": 20,
+          "mismatches": 0
+        }
+      },
+      "all_ranks_bit_exact": true,
+      "latency": {
+        "custom_burst_80_ms": [
+          21.03840297786519,
+          20.847473992034793,
+          20.911936997435987,
+          20.939223002642393,
+          21.01787703577429
+        ],
+        "custom_burst_80_median_ms": 20.939223002642393,
+        "custom_burst_per_op_median_ms": 0.2617402875330299,
+        "custom_alloc_burst_80_ms": [
+          21.044564025942236,
+          20.908995997160673,
+          20.9732239600271
+        ],
+        "custom_alloc_burst_80_median_ms": 20.9732239600271,
+        "custom_synced_per_op_median_ms": 0.35878114867955446,
+        "custom_synced_trials_ms": [
+          0.4057357495184988,
+          0.35878114867955446,
+          0.3577130992198363
+        ],
+        "mccl_burst_80_ms": [
+          16.9029519893229,
+          16.76494796993211,
+          16.642967995721847,
+          16.572527994867414,
+          17.602387990336865
+        ],
+        "mccl_burst_80_median_ms": 16.76494796993211,
+        "mccl_burst_per_op_median_ms": 0.20956184962415136,
+        "mccl_synced_per_op_median_ms": 0.3638443478848785,
+        "mccl_synced_trials_ms": [
+          0.3698393498780206,
+          0.3626028512371704,
+          0.3638443478848785
+        ]
+      },
+      "max_memory_allocated_mb": 9.29736328125,
+      "max_memory_reserved_mb": 30.0,
+      "errors": [],
+      "ok": true
+    }
+  ],
+  "summary": {
+    "custom_burst_80_median_ms_max": 20.96029801759869,
+    "custom_burst_80_median_ms_mean": 20.952708247932605,
+    "custom_burst_per_op_median_ms_max": 0.2620037252199836,
+    "custom_burst_per_op_median_ms_mean": 0.26190885309915757,
+    "custom_synced_per_op_median_ms_max": 0.35924059920944273,
+    "custom_synced_per_op_median_ms_mean": 0.35857021211995743,
+    "custom_alloc_burst_80_median_ms_max": 20.982205984182656,
+    "custom_alloc_burst_80_median_ms_mean": 20.960906491382048,
+    "mccl_burst_80_median_ms_max": 16.793065005913377,
+    "mccl_burst_80_median_ms_mean": 16.770731992437504,
+    "mccl_burst_per_op_median_ms_max": 0.2099133125739172,
+    "mccl_burst_per_op_median_ms_mean": 0.2096341499054688,
+    "mccl_synced_per_op_median_ms_max": 0.36589214869309217,
+    "mccl_synced_per_op_median_ms_mean": 0.3652463492471725,
+    "max_memory_allocated_mb_max": 9.29736328125,
+    "all_ok": true
+  }
+}

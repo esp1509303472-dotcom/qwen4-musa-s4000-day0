@@ -1,0 +1,33 @@
+{
+  "shape": "192,2048",
+  "dtype": "bfloat16",
+  "iters": 80,
+  "warmup": 10,
+  "trials": 3,
+  "synced_iters": 20,
+  "devices": "0,1,2,3",
+  "results": [
+    {
+      "config": {
+        "devices": "0,1,2,3",
+        "proto": "LL",
+        "algo": "Tree",
+        "nthreads": 512,
+        "debug": false,
+        "extra_env": {
+          "MCCL_MIN_NCHANNELS": "2",
+          "MCCL_MAX_NCHANNELS": "4",
+          "MCCL_GRAPH_REGISTER": "1"
+        }
+      },
+      "returncode": 1,
+      "elapsed_s": 44.167,
+      "rank_results": [],
+      "warnings": [
+        "[rank0]:[W1228 11:04:22.572455493 ProcessGroupMCCL.cpp:1439] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())"
+      ],
+      "status": "failed",
+      "output_tail": "    raise SystemExit(main())\n  File \"/workspace/qwen4_moe_plugin/track_h_custom_ar/mccl_small_packet_microbench_h.py\", line 451, in main\n    return _single_config(args)\n  File \"/workspace/qwen4_moe_plugin/track_h_custom_ar/mccl_small_packet_microbench_h.py\", line 206, in _single_config\n    mp.spawn(\n  File \"/usr/local/lib/python3.10/dist-packages/torch/multiprocessing/spawn.py\", line 340, in spawn\n    return start_processes(fn, args, nprocs, join, daemon, start_method=\"spawn\")\n  File \"/usr/local/lib/python3.10/dist-packages/torch/multiprocessing/spawn.py\", line 296, in start_processes\n    while not context.join():\n  File \"/usr/local/lib/python3.10/dist-packages/torch/multiprocessing/spawn.py\", line 211, in join\n    raise ProcessRaisedException(msg, error_index, failed_process.pid)\ntorch.multiprocessing.spawn.ProcessRaisedException: \n\n-- Process 2 terminated with the following error:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.10/dist-packages/torch/multiprocessing/spawn.py\", line 87, in _wrap\n    fn(i, *args)\n  File \"/workspace/qwen4_moe_plugin/track_h_custom_ar/mccl_small_packet_microbench_h.py\", line 125, in _worker\n    dist.all_reduce(check)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py\", line 83, in wrapper\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/distributed/distributed_c10d.py\", line 3080, in all_reduce\n    work = group.allreduce([tensor], opts)\nRuntimeError: Resource temporarily unavailable\n"
+    }
+  ]
+}

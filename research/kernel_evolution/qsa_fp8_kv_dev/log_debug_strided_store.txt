@@ -1,0 +1,7 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+slot 0 blk 0 off 0 native==ref True triton==ref True n_head [192, 152, 171, 170] t_head [192, 152, 171, 170] ref [192, 152, 171, 170]
+slot 35 blk 1 off 3 native==ref True triton==ref True n_head [50, 54, 176, 165] t_head [50, 54, 176, 165] ref [50, 54, 176, 165]
+slot 71 blk 2 off 7 native==ref True triton==ref True n_head [50, 177, 41, 48] t_head [50, 177, 41, 48] ref [50, 177, 41, 48]
+slot 97 blk 3 off 1 native==ref True triton==ref True n_head [186, 23, 43, 50] t_head [186, 23, 43, 50] ref [186, 23, 43, 50]
+native mismatch total storage nonzero blocks [(0, 1023), (1, 1342), (2, 1024), (3, 512)]
+triton nonzero blocks [(0, 1023), (1, 1342), (2, 1024), (3, 512)]

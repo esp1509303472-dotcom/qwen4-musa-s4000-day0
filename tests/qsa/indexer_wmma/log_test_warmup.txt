@@ -1,0 +1,7 @@
+warmup common shapes ready keys:
+  ('musa:0', 64, 17408, 64, 1, False, 1)
+  ('musa:0', 128, 17408, 64, 2, False, 1)
+  ('musa:0', 192, 17408, 64, 3, False, 1)
+  ('musa:0', 256, 17408, 64, 4, False, 1)
+workspaces: [(('musa:0', 64, 17408), 5.18), (('musa:0', 128, 17408), 10.36), (('musa:0', 192, 17408), 15.53), (('musa:0', 256, 17408), 20.71)]
+WARMUP_OK True

@@ -1,0 +1,42 @@
+=== op=setitem_scalar ===
+[setitem_scalar] warmup...
+[setitem_scalar] capture begin
+/workspace/qwen4_moe_plugin/track_d2_mtp_debug/probe_capture_ops.py:16: UserWarning: Funtions c10_retrieve_device_side_assertion_info() is not implemented now! (Triggered internally at /data/gh/git/torch_musa/torch_musa/csrc/core/MUSADeviceAssertionHost.cpp:66.)
+  def f(): t[0] = 0
+/usr/local/lib/python3.10/dist-packages/torch_musa/musa_graph/graphs.py:93: UserWarning: Funtions c10_retrieve_device_side_assertion_info() is not implemented now! (Triggered internally at /data/gh/git/torch_musa/torch_musa/csrc/core/MUSADeviceAssertionHost.cpp:66.)
+  super().capture_end()
+[setitem_scalar] CAPTURE FAIL: RuntimeError: MUSA error: operation failed due to a previous error during capture
+MUSA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing MUSA_LAUNCH_BLOCKING=1.
+
+=== op=fill_scalar ===
+[fill_scalar] warmup...
+[fill_scalar] capture begin
+[fill_scalar] CAPTURE OK
+[fill_scalar] REPLAY OK
+=== op=copy_cpu_scalar ===
+[copy_cpu_scalar] warmup...
+[copy_cpu_scalar] capture begin
+/workspace/qwen4_moe_plugin/track_d2_mtp_debug/probe_capture_ops.py:20: UserWarning: Funtions c10_retrieve_device_side_assertion_info() is not implemented now! (Triggered internally at /data/gh/git/torch_musa/torch_musa/csrc/core/MUSADeviceAssertionHost.cpp:66.)
+  def f(): t.copy_(torch.tensor(0, dtype=torch.int32))
+/usr/local/lib/python3.10/dist-packages/torch_musa/musa_graph/graphs.py:93: UserWarning: Funtions c10_retrieve_device_side_assertion_info() is not implemented now! (Triggered internally at /data/gh/git/torch_musa/torch_musa/csrc/core/MUSADeviceAssertionHost.cpp:66.)
+  super().capture_end()
+[copy_cpu_scalar] CAPTURE FAIL: RuntimeError: MUSA error: operation failed due to a previous error during capture
+MUSA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing MUSA_LAUNCH_BLOCKING=1.
+
+=== op=searchsorted ===
+[searchsorted] warmup...
+[searchsorted] capture begin
+[searchsorted] CAPTURE OK
+[searchsorted] REPLAY OK
+=== op=where ===
+[where] warmup...
+[where] capture begin
+[where] CAPTURE OK
+[where] REPLAY OK
+=== op=index_select ===
+[index_select] warmup...
+[index_select] capture begin
+[index_select] CAPTURE OK
+[index_select] REPLAY OK

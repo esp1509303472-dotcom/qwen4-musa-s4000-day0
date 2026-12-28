@@ -1,0 +1,6 @@
+qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+PASS circular padded=False: 3 in-place steps match fresh build
+PASS circular padded=True: 3 in-place steps match fresh build
+PASS compressed padded=False: 3 in-place steps match fresh build
+PASS compressed padded=True: 3 in-place steps match fresh build
+ALL TRACK_D2 QSA METADATA CPU TESTS PASSED

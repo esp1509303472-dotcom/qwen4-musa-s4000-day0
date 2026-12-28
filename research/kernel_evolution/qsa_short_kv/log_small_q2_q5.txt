@@ -1,0 +1,20 @@
+=== q=3 reqs=1 seq=1024 ===
+config q=3 reqs=1 M=3 layout=compact blocks=48 stride=278528 mem_alloc=27.3MB res=29.4MB
+[baseline] per-layer 0.3084 ms  x10 3.0845 ms
+[fast] max_abs=4.882812e-04 mean_abs=2.276417e-05 rel_l2=2.129232e-03
+[fast s8 bn32 w2 st2] per-layer 0.1435 ms x10 1.4350 ms
+=== q=4 reqs=1 seq=1024 ===
+config q=4 reqs=1 M=4 layout=compact blocks=48 stride=278528 mem_alloc=27.3MB res=29.4MB
+[baseline] per-layer 0.3252 ms  x10 3.2525 ms
+[fast] max_abs=4.882812e-04 mean_abs=2.474154e-05 rel_l2=2.240254e-03
+[fast s8 bn32 w2 st2] per-layer 0.1667 ms x10 1.6671 ms
+=== q=2 reqs=64 seq=1024 ===
+config q=2 reqs=64 M=128 layout=compact blocks=48 stride=278528 mem_alloc=28.9MB res=50.3MB
+[baseline] per-layer 2.7742 ms  x10 27.7417 ms
+[fast] max_abs=9.765625e-04 mean_abs=2.409802e-05 rel_l2=2.291603e-03
+[fast s8 bn32 w2 st2] per-layer 0.4399 ms x10 4.3989 ms
+=== q=5 reqs=64 seq=1024 ===
+config q=5 reqs=64 M=320 layout=compact blocks=48 stride=278528 mem_alloc=31.2MB res=50.3MB
+[baseline] per-layer 6.8939 ms  x10 68.9388 ms
+[fast] max_abs=9.765625e-04 mean_abs=2.653716e-05 rel_l2=2.382499e-03
+[fast s8 bn32 w2 st2] per-layer 0.5343 ms x10 5.3426 ms

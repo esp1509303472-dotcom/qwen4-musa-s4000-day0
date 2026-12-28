@@ -1,0 +1,60 @@
+lane-packed HC — lane-packed HC down GEMM integration (isolated, GPU2 verified)
+=====================================================================
+Primary library: /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/libhc_wmma_lane.so
+Source:          /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_wmma_lane.mu
+Drop-in wrapper: /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/hc_fused.py
+Env-gated hook:  /workspace/qwen4_moe_plugin/track_y_hc_lanepacked/patch_hc_lane_dropin.py
+
+What changed
+------------
+Only the split-K down GEMM kernel + its epilogue in the M>8 HC/QSA path:
+  * 64x64x64 tile, 4 hardware warps (4x128 threads; low 32 lanes of each warp
+    issue WMMA), 2x2 warp assignment over 64x64; 2x2 accum/warp.
+  * Lane-packed 16x16 BF16 fragment SMEM layout (32 lanes x 16B contiguous)
+    and explicit single uint4 shared loads into fragment registers (replaces
+    load_matrix_sync's scalar shared loads).
+  * Hoisted per-thread chunk pointers/flags, vectorized global load (2x uint4),
+    fragment stride padding 132 uint32 (PAD4, cuts shared bank conflicts),
+    shared output tile + float4 coalesced partial stores.
+  * Vectorized 4-columns/thread epilogue; exact same fp32 reduction order
+    (s=0..splits-1) and SiLU/bf16 rounding semantics as HC/QSA.
+  * Splits unchanged: M<=64 ->16, M<=192 ->8, M<=256 ->16; partial buffer size
+    unchanged (splits*M*272 fp32); no extra global workspace or GPU memory.
+  * up GEMM remains vLLM/MUDNN; gate_mix/combine_norm unchanged.
+
+Enable (choose one)
+-------------------
+A) No edit to HC/QSA: export QWEN4_HC_LANE_PACKED=1, then at plugin startup:
+     import sys
+     sys.path.insert(0, "/workspace/qwen4_moe_plugin/track_y_hc_lanepacked")
+     import patch_hc_lane_dropin
+     patch_hc_lane_dropin.install()
+   (install() switches hc_fused._LIB_WMMA_PATH to track_y/libhc_wmma_lane.so;
+    no-op when env var unset.)
+B) Edit HC/QSA hc_fused.py line setting _LIB_WMMA_PATH to:
+     _LANE_PACKED = os.environ.get("QWEN4_HC_LANE_PACKED","").strip().lower() in ("1","true","yes","on")
+     _LIB_WMMA_PATH = (os.path.join(_HERE,"libhc_wmma_lane.so") if _LANE_PACKED
+                       else os.path.join(_HERE,"libhc_fused_wmma.so"))
+   and place libhc_wmma_lane.so next to hc_fused.py.
+
+ABI: libhc_wmma_lane.so exports hc_wmma_down_launch(A,B,partial,lora,inj,M,N,
+use_combine,splits,stream) with identical signature; also hc_lane_down_launch,
+hc_lane_gemm_only, hc_lane_epi_only, and hc_wmma_up_gate_launch stub (-83).
+Graph capture/replay: deterministic, no host sync/atomics/allocations.
+
+Verified results (GPU2, MUSA_VISIBLE_DEVICES=2)
+-----------------------------------------------
+Correctness: test_lane_site.log -> LANE_SITE_ALL_BITWISE_OK.
+Bitwise-equal outputs vs current HC/QSA (hc_fused_site / cached, M=3/8/64/192/
+256, mode_combine/use_combine, strided injection, N=272/256), graph capture+50
+replays with mutated inputs exact=0.0 diff. Arbitrary M=9/17/65/130/191/1024
+partial+outputs bitwise equal.
+
+Performance, 100 iters/site (bench_lane_site.log, final_verify.log):
+  down (gemm+epi) us/site   ref -> lane :  M64 82.4->73.7, M192 119.6->90.4, M256 164.5->121.5
+  down ms/80 sites          ref -> lane :  M64 6.59->5.90, M192 9.57->7.24, M256 13.16->9.72
+  down GEMM-only us/site    lane         :  M64 33.8, M192 55.0, M256 78.7 (ref 47.4/102/127.9)
+  full site eager100 us/site ref -> lane :  M64 128.7->122.4, M192 236.7->180.2, M256 276.1->236.4
+  full site ms/80 sites     ref -> lane :  M64 10.30->9.79, M192 18.94->14.41, M256 22.09->18.91
+  extra GPU memory: 0 (same workspace/internal buffers as HC/QSA)
+Logs: test_lane_site.log, bench_lane_site.log, final_verify.log.

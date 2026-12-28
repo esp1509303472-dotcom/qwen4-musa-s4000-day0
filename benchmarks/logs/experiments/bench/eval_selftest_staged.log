@@ -1,0 +1,359 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+==============================================================================
+Qwen4-35B-A3B long-context benchmark suite -- offline self-test
+==============================================================================
+[self-test] mock OpenAI SSE server started on 127.0.0.1:19997
+
+==============================================================================
+SELF-TEST STEP 1/6: smoke (unchanged legacy behavior)
+==============================================================================
+[smoke] PASS models_http_200: HTTP 200, 1 models
+[smoke] PASS models_contains_target: target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']
+[smoke] PASS determinism_run1_http_200: HTTP 200
+[smoke] PASS determinism_run1_validated: ok
+[smoke] determinism_run1: chars=15, completion_tokens=5, finish_reason=stop, preview='2 + 2 equals 4.'
+[smoke] PASS determinism_run2_http_200: HTTP 200
+[smoke] PASS determinism_run2_validated: ok
+[smoke] determinism_run2: chars=15, completion_tokens=5, finish_reason=stop, preview='2 + 2 equals 4.'
+[smoke] PASS temperature0_identical: run1='2 + 2 equals 4.' run2='2 + 2 equals 4.'
+[smoke] PASS long_generation_http_200: HTTP 200
+[smoke] PASS long_generation_validated: ok
+[smoke] long_generation: chars=3305, completion_tokens=455, finish_reason=stop, preview='Step 1: The fetch engine coordinates micro-operations to minimize wasted energy. Consider stage 2: The memory management'
+[self-test] PASS smoke_all_checks: [{'name': 'models_http_200', 'ok': True, 'detail': 'HTTP 200, 1 models'}, {'name': 'models_contains_target', 'ok': True, 'detail': "target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']"}, {'name': 'determinism_run1_http_200', 'ok': True, 'detail': 'HTTP 200'}, {'name': 'determinism_run1_validated', 'ok': True, 'detail': 'ok'}, {'name': 'determinism_run2_http_200', 'ok': True, 'detail': 'HTTP 200'}, {'name': 'determinism_run2_validated', 'ok': True, 'detail': 'ok'}, {'name': 'temperature0_identical', 'ok': True, 'detail': "run1='2 + 2 equals 4.' run2='2 + 2 equals 4.'"}, {'name': 'long_generation_http_200', 'ok': True, 'detail': 'HTTP 200'}, {'name': 'long_generation_validated', 'ok': True, 'detail': 'ok'}]
+[self-test] PASS smoke_determinism_identical: content='2 + 2 equals 4.'
+[self-test] PASS smoke_long_generation_present: chars=3305
+
+==============================================================================
+SELF-TEST STEP 2/6: TTFT (exact 1024 / 32768 / 65536 token prompts, c=1)
+==============================================================================
+[ttft] loading official tokenizer (read-only) ...
+[ttft] template empty length=23; reservoir=66577 tokens; sizes=[1024, 32768, 65536]; concurrency=1; alignment_tolerance=1; max_input_len=69632
+
+[ttft] target=1024 tokens: warmup=1, rounds=2, concurrency=1
+[ttft] size=1024 warmup 1/1: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=70.18
+[ttft] size=1024 round 1/2: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 37bc407439964770eae7a16f3d43cb18.', ttft_ms=71.08
+[ttft] size=1024 round 2/2: prompt_tokens=1024 (target 1024, diff +0), unique_prefix='Unique request ID: 4c2b2854c45aa119b9aaa7bb9dad658d.', ttft_ms=71.00
+[ttft] size=1024 alignment: observed_count=3 max_abs_diff=0 aligned_within_1=PASS unique_markers=3/3 failed_requests=0
+[ttft] size=1024 stats(ms): count=2 min=71.00 mean=71.04 p50=71.04 p95=71.07 max=71.08
+[ttft] size=1024 result: PASS
+
+[ttft] target=32768 tokens: warmup=1, rounds=1, concurrency=1
+[ttft] size=32768 warmup 1/1: prompt_tokens=32768 (target 32768, diff +0), ttft_ms=131.12
+[ttft] size=32768 round 1/1: prompt_tokens=32768 (target 32768, diff +0), unique_prefix='Unique request ID: 35105431136eeeb5a326e3fd4c104f54.', ttft_ms=123.11
+[ttft] size=32768 alignment: observed_count=2 max_abs_diff=0 aligned_within_1=PASS unique_markers=2/2 failed_requests=0
+[ttft] size=32768 stats(ms): count=1 min=123.11 mean=123.11 p50=123.11 p95=123.11 max=123.11
+[ttft] size=32768 result: PASS
+
+[ttft] target=65536 tokens: warmup=1, rounds=1, concurrency=1
+[ttft] size=65536 warmup 1/1: prompt_tokens=65536 (target 65536, diff +0), ttft_ms=127.10
+[ttft] size=65536 round 1/1: prompt_tokens=65536 (target 65536, diff +0), unique_prefix='Unique request ID: 8b8e1245aa6412626ac7127fe15173f5.', ttft_ms=132.10
+[ttft] size=65536 alignment: observed_count=2 max_abs_diff=0 aligned_within_1=PASS unique_markers=2/2 failed_requests=0
+[ttft] size=65536 stats(ms): count=1 min=132.10 mean=132.10 p50=132.10 p95=132.10 max=132.10
+[ttft] size=65536 result: PASS
+[self-test] PASS ttft_long_overall_passed: passed=True
+[self-test] PASS ttft_1024_token_alignment: observed=[1024, 1024, 1024] max_abs_diff=0 tolerance=1
+[self-test] PASS ttft_1024_measured: stats={'count': 2, 'min': 70.99966902751476, 'mean': 71.03765901410952, 'p50': 71.03765901410952, 'p95': 71.07185000204481, 'max': 71.07564900070429}
+[self-test] PASS ttft_1024_unique_random_prefixes: unique=3 total=3
+[self-test] PASS ttft_1024_result_passed: passed=True failed_requests=0
+[self-test] PASS ttft_32768_token_alignment: observed=[32768, 32768] max_abs_diff=0 tolerance=1
+[self-test] PASS ttft_32768_measured: stats={'count': 1, 'min': 123.10568400425836, 'mean': 123.10568400425836, 'p50': 123.10568400425836, 'p95': 123.10568400425836, 'max': 123.10568400425836}
+[self-test] PASS ttft_32768_unique_random_prefixes: unique=2 total=2
+[self-test] PASS ttft_32768_result_passed: passed=True failed_requests=0
+[self-test] PASS ttft_65536_token_alignment: observed=[65536, 65536] max_abs_diff=0 tolerance=1
+[self-test] PASS ttft_65536_measured: stats={'count': 1, 'min': 132.09901400841773, 'mean': 132.09901400841773, 'p50': 132.09901400841773, 'p95': 132.09901400841773, 'max': 132.09901400841773}
+[self-test] PASS ttft_65536_unique_random_prefixes: unique=2 total=2
+[self-test] PASS ttft_65536_result_passed: passed=True failed_requests=0
+
+==============================================================================
+SELF-TEST STEP 2b/6: TTFT concurrency=64 @ 1024 tokens (concurrent path)
+==============================================================================
+[ttft] loading official tokenizer (read-only) ...
+[ttft] template empty length=23; reservoir=2135 tokens; sizes=[1024]; concurrency=64; alignment_tolerance=1; max_input_len=69632
+
+[ttft] target=1024 tokens: warmup=0, rounds=1, concurrency=64
+[ttft] size=1024 concurrency=64 round 1/1 stream 0: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=339.78
+[ttft] size=1024 concurrency=64 round 1/1 stream 1: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=341.20
+[ttft] size=1024 concurrency=64 round 1/1 stream 2: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=340.83
+[ttft] size=1024 concurrency=64 round 1/1 stream 3: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=338.72
+[ttft] size=1024 concurrency=64 round 1/1 stream 4: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=340.59
+[ttft] size=1024 concurrency=64 round 1/1 stream 5: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=350.33
+[ttft] size=1024 concurrency=64 round 1/1 stream 6: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=342.68
+[ttft] size=1024 concurrency=64 round 1/1 stream 7: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=340.52
+[ttft] size=1024 concurrency=64 round 1/1 stream 8: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=344.96
+[ttft] size=1024 concurrency=64 round 1/1 stream 9: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=349.65
+[ttft] size=1024 concurrency=64 round 1/1 stream 10: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=339.62
+[ttft] size=1024 concurrency=64 round 1/1 stream 11: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=347.96
+[ttft] size=1024 concurrency=64 round 1/1 stream 12: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=342.22
+[ttft] size=1024 concurrency=64 round 1/1 stream 13: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=348.98
+[ttft] size=1024 concurrency=64 round 1/1 stream 14: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=343.17
+[ttft] size=1024 concurrency=64 round 1/1 stream 15: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=337.05
+[ttft] size=1024 concurrency=64 round 1/1 stream 16: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=342.71
+[ttft] size=1024 concurrency=64 round 1/1 stream 17: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=342.50
+[ttft] size=1024 concurrency=64 round 1/1 stream 18: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=339.19
+[ttft] size=1024 concurrency=64 round 1/1 stream 19: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=336.10
+[ttft] size=1024 concurrency=64 round 1/1 stream 20: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=338.25
+[ttft] size=1024 concurrency=64 round 1/1 stream 21: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=338.30
+[ttft] size=1024 concurrency=64 round 1/1 stream 22: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=348.71
+[ttft] size=1024 concurrency=64 round 1/1 stream 23: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=341.40
+[ttft] size=1024 concurrency=64 round 1/1 stream 24: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=343.78
+[ttft] size=1024 concurrency=64 round 1/1 stream 25: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=337.61
+[ttft] size=1024 concurrency=64 round 1/1 stream 26: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=339.00
+[ttft] size=1024 concurrency=64 round 1/1 stream 27: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=337.26
+[ttft] size=1024 concurrency=64 round 1/1 stream 28: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=346.07
+[ttft] size=1024 concurrency=64 round 1/1 stream 29: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=344.19
+[ttft] size=1024 concurrency=64 round 1/1 stream 30: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=340.09
+[ttft] size=1024 concurrency=64 round 1/1 stream 31: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=342.68
+[ttft] size=1024 concurrency=64 round 1/1 stream 32: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=343.40
+[ttft] size=1024 concurrency=64 round 1/1 stream 33: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=335.39
+[ttft] size=1024 concurrency=64 round 1/1 stream 34: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=344.99
+[ttft] size=1024 concurrency=64 round 1/1 stream 35: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=335.33
+[ttft] size=1024 concurrency=64 round 1/1 stream 36: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=339.09
+[ttft] size=1024 concurrency=64 round 1/1 stream 37: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=346.30
+[ttft] size=1024 concurrency=64 round 1/1 stream 38: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=341.37
+[ttft] size=1024 concurrency=64 round 1/1 stream 39: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=348.47
+[ttft] size=1024 concurrency=64 round 1/1 stream 40: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=348.37
+[ttft] size=1024 concurrency=64 round 1/1 stream 41: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=342.20
+[ttft] size=1024 concurrency=64 round 1/1 stream 42: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=339.14
+[ttft] size=1024 concurrency=64 round 1/1 stream 43: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=347.83
+[ttft] size=1024 concurrency=64 round 1/1 stream 44: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=336.92
+[ttft] size=1024 concurrency=64 round 1/1 stream 45: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=341.26
+[ttft] size=1024 concurrency=64 round 1/1 stream 46: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=337.36
+[ttft] size=1024 concurrency=64 round 1/1 stream 47: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=338.22
+[ttft] size=1024 concurrency=64 round 1/1 stream 48: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=336.12
+[ttft] size=1024 concurrency=64 round 1/1 stream 49: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=334.30
+[ttft] size=1024 concurrency=64 round 1/1 stream 50: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=194.13
+[ttft] size=1024 concurrency=64 round 1/1 stream 51: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=198.00
+[ttft] size=1024 concurrency=64 round 1/1 stream 52: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=197.85
+[ttft] size=1024 concurrency=64 round 1/1 stream 53: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=196.69
+[ttft] size=1024 concurrency=64 round 1/1 stream 54: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=190.25
+[ttft] size=1024 concurrency=64 round 1/1 stream 55: prompt_tokens=1023 (target 1024, diff -1), ttft_ms=192.96
+[ttft] size=1024 concurrency=64 round 1/1 stream 56: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=191.10
+[ttft] size=1024 concurrency=64 round 1/1 stream 57: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=192.62
+[ttft] size=1024 concurrency=64 round 1/1 stream 58: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=190.79
+[ttft] size=1024 concurrency=64 round 1/1 stream 59: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=192.16
+[ttft] size=1024 concurrency=64 round 1/1 stream 60: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=192.14
+[ttft] size=1024 concurrency=64 round 1/1 stream 61: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=191.87
+[ttft] size=1024 concurrency=64 round 1/1 stream 62: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=193.50
+[ttft] size=1024 concurrency=64 round 1/1 stream 63: prompt_tokens=1024 (target 1024, diff +0), ttft_ms=195.95
+[ttft] size=1024 alignment: observed_count=64 max_abs_diff=1 aligned_within_1=PASS unique_markers=64/64 failed_requests=0
+[ttft] size=1024 stats(ms): count=64 min=190.25 mean=309.25 p50=339.41 p95=348.68 max=350.33
+[ttft] size=1024 result: PASS
+[self-test] PASS ttft_concurrency_64_1k: passed=True measured=64 unique=64 stats={'count': 64, 'min': 190.24532701587304, 'mean': 309.25279520397453, 'p50': 339.40757051459514, 'p95': 348.67795034951996, 'max': 350.3337539732456}
+
+==============================================================================
+SELF-TEST STEP 3/6: legacy throughput (64 concurrent, 256-512 in, 512 out)
+==============================================================================
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+[throughput] prepared 64 prompts: input_tokens min=258 max=510 unique_prefixes=64/64 max_alignment_diff=0
+
+[throughput] completed: success=64/64, failures=0
+
+[throughput] === 64-concurrency decode throughput summary ===
+  concurrency                 : 64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 512 / True
+  token counting source       : {'usage': 64} (usage.completion_tokens preferred; tokenizer fallback only if missing)
+  total completion_tokens     : 32768
+  total SSE chunks            : 4288 (NOT used as token count)
+  wall_time                   : 0.3961 s
+  [1] end-to-end total output throughput : 82727.62 tok/s (sum(completion_tokens) / wall_time)  >= 1200: PASS
+  [2a] pure-decode aggregate throughput  : 112110.79 tok/s (sum per-stream (N_i-1)/(t_last_i-t_first_i), TTFT excluded)  >= 1200: PASS
+  [2b] steady-window aggregate decode    : 112110.79 tok/s (all 64 streams online, window=0.2436s, ~27306.1 tokens)  >= 1200: PASS
+  [3] per-stream TPOT (ms/tok)           : p50=0.582 p95=0.643 mean=0.574 min=0.499 max=0.648
+  per-stream TTFT (ms)                   : p50=54.32 p95=60.39 mean=54.50
+  acceptance gate (steady-window decode >= 1200 tok/s and zero failures): PASS
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=1
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |     34/49152MiB |       0.0% |       0.0% |      300.6W |      300.6W
+    1 |      0/49152MiB |       0.0% |       0.0% |      277.0W |      277.0W
+    2 |      0/49152MiB |       0.0% |       0.0% |      292.8W |      292.8W
+    3 |    598/49152MiB |       0.0% |       0.0% |      286.8W |      286.8W
+[self-test] PASS legacy_throughput_64_successes: successes=64 failures=0
+[self-test] PASS legacy_throughput_usage_based_total_tokens: total_completion_tokens=32768 expected=32768 sources={'usage': 64}
+[self-test] PASS legacy_throughput_multi_token_delta_not_chunk_counted: chunks=4288 tokens=32768
+[self-test] PASS legacy_throughput_steady_window_passed: steady_window_tps=112110.79135269168 threshold=1200.0
+
+==============================================================================
+SELF-TEST STEP 4/6: throughput-long (64 concurrent, 1K + 64K input, 1024 out)
+==============================================================================
+==============================================================================
+[throughput-long] Qwen4 long-context acceptance: 64-concurrency decode
+[throughput-long] PREPARE/PREFILL CAVEAT: 64x64K input = 4,194,304 input tokens in one batch; prefill time and KV-cache/activation memory are huge (max-model-len=69632).
+[throughput-long] plan: concurrency=64; scenarios=[('1k', 1024), ('64k', 65536)]; max_tokens=1024 (required >=1024, hard cap 2000); ignore_eos=True; temperature=0.0; max_input_len=69632; alignment_tolerance=+/-1; gate=steady-window >= 1200 tok/s; aggregate_input_tokens_per_run=4,259,840
+==============================================================================
+[throughput-long] loading official tokenizer (read-only) ...
+[throughput-long] template empty length=23; reservoir=66577 tokens; max_input_len=69632; seed='selftest-long-v1'
+
+[throughput-long][1k] scenario target=1024 input tokens; concurrency=64; max_tokens=1024; output bounds=[1024, 2000]
+[throughput-long][1k] prepared 64 prompts: input_tokens min=1023 max=1024 target=1024 max_abs_diff=1 tolerance=+/-1 unique_prefixes=64/64 max_input_len=69632 task_prompt_ok=True aggregate_input_tokens=65,531
+
+[throughput-long][1k] completed: success=64/64, failures=0
+
+[throughput-long][1k] === 64-concurrency long-context decode summary ===
+  concurrency                 : 64
+  input target / observed     : 1024 / [1023, 1024] tokens (diff<=+/-1: PASS)
+  unique random prefixes      : 64/64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 1024 / True (temperature=0.0, per-stream required >=1024 and <= 2000)
+  token counting source       : {'usage': 64} (usage.completion_tokens required: PASS)
+  per-stream completion_tokens: min=1024 max=1024 min_ok=True cap_ok=True
+  total completion_tokens     : 65536
+  total SSE chunks            : 8384 (NOT used as token count)
+  wall_time                   : 0.7700 s
+  [1] end-to-end total output throughput : 85115.79 tok/s >= 1200: PASS
+  [2a] pure-decode aggregate throughput  : 112263.75 tok/s >= 1200: PASS
+  [2b] steady-window aggregate decode    : 112263.75 tok/s (all 64 streams online, window=0.5059s, ~56790.5 tokens) >= 1200: PASS
+  [3] per-stream TPOT (ms/tok)           : p50=0.584 p95=0.646 mean=0.574 min=0.504 max=0.656
+  per-stream TTFT (ms)                   : p50=92.19 p95=96.13 mean=91.35
+  gate breakdown: no_failures=True steady_ok=True output_bounds_ok=True input_alignment_ok=True usage_source_ok=True prompt_task_ok=True
+  acceptance gate (steady-window decode >= 1200 tok/s, zero failures, per-stream output in [1024, 2000]): PASS
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=1
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |     34/49152MiB |       0.0% |       0.0% |      300.2W |      300.2W
+    1 |      0/49152MiB |       0.0% |       0.0% |      276.5W |      276.5W
+    2 |      0/49152MiB |       0.0% |       0.0% |      292.2W |      292.2W
+    3 |    598/49152MiB |       0.0% |       0.0% |      286.8W |      286.8W
+
+[throughput-long][64k] scenario target=65536 input tokens; concurrency=64; max_tokens=1024; output bounds=[1024, 2000]
+[throughput-long][64k] prepared 64 prompts: input_tokens min=65535 max=65536 target=65536 max_abs_diff=1 tolerance=+/-1 unique_prefixes=64/64 max_input_len=69632 task_prompt_ok=True aggregate_input_tokens=4,194,303
+
+[throughput-long][64k] completed: success=64/64, failures=0
+
+[throughput-long][64k] === 64-concurrency long-context decode summary ===
+  concurrency                 : 64
+  input target / observed     : 65536 / [65535, 65536] tokens (diff<=+/-1: PASS)
+  unique random prefixes      : 64/64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 1024 / True (temperature=0.0, per-stream required >=1024 and <= 2000)
+  token counting source       : {'usage': 64} (usage.completion_tokens required: PASS)
+  per-stream completion_tokens: min=1024 max=1024 min_ok=True cap_ok=True
+  total completion_tokens     : 65536
+  total SSE chunks            : 8384 (NOT used as token count)
+  wall_time                   : 1.0535 s
+  [1] end-to-end total output throughput : 62210.31 tok/s >= 1200: PASS
+  [2a] pure-decode aggregate throughput  : 113781.29 tok/s >= 1200: PASS
+  [2b] steady-window aggregate decode    : 113781.29 tok/s (all 64 streams online, window=0.4397s, ~50024.2 tokens) >= 1200: PASS
+  [3] per-stream TPOT (ms/tok)           : p50=0.574 p95=0.642 mean=0.566 min=0.489 max=0.650
+  per-stream TTFT (ms)                   : p50=271.00 p95=337.36 mean=279.62
+  gate breakdown: no_failures=True steady_ok=True output_bounds_ok=True input_alignment_ok=True usage_source_ok=True prompt_task_ok=True
+  acceptance gate (steady-window decode >= 1200 tok/s, zero failures, per-stream output in [1024, 2000]): PASS
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=2
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |     34/49152MiB |       0.0% |       0.0% |      300.8W |      300.9W
+    1 |      0/49152MiB |       0.0% |       0.0% |      276.8W |      277.0W
+    2 |      0/49152MiB |       0.0% |       0.0% |      292.5W |      292.7W
+    3 |      0/49152MiB |       0.0% |       0.0% |      287.4W |      287.4W
+
+==============================================================================
+THROUGHPUT-LONG RESULT: PASS (scenarios=['1k', '64k'])
+==============================================================================
+[self-test] PASS long_throughput_overall_passed: passed=True scenarios=['1k', '64k']
+[self-test] PASS long_1k_scenario_present_and_passed: present=True passed=True target=1024
+[self-test] PASS long_1k_successes_64_zero_failures: successes=64 failures=0
+[self-test] PASS long_1k_input_tokens_aligned: target=1024 observed_min=1023 observed_max=1024 max_abs_diff=1 tolerance=1 unique=64 task_ok=True
+[self-test] PASS long_1k_usage_completion_tokens: total=65536 expected=65536 sources={'usage': 64} chunks=8384
+[self-test] PASS long_1k_per_stream_output_bounds: bounds={'count': 64, 'min_completion_tokens': 1024, 'max_completion_tokens': 1024, 'min_output_tokens_required': 1024, 'max_output_tokens_cap': 2000, 'min_ok': True, 'cap_ok': True, 'below_min_indices': [], 'above_cap_indices': [], 'below_min_count': 0, 'above_cap_count': 0}
+[self-test] PASS long_1k_steady_window_gate: passed=True steady_window_tps=112263.75193812745 threshold=1200.0 window_s=0.5058664450189099
+[self-test] PASS long_1k_metrics_complete: tpot={'count': 64, 'min': 0.5037648739194897, 'mean': 0.5740585052689857, 'p50': 0.5839786026342331, 'p95': 0.646348357638631, 'max': 0.6559072766213597} ttft={'count': 64, 'min': 84.23059299821034, 'mean': 91.35150894144317, 'p50': 92.18852352933027, 'p95': 96.13371643063147, 'max': 97.13785297935829}
+[self-test] PASS long_64k_scenario_present_and_passed: present=True passed=True target=65536
+[self-test] PASS long_64k_successes_64_zero_failures: successes=64 failures=0
+[self-test] PASS long_64k_input_tokens_aligned: target=65536 observed_min=65535 observed_max=65536 max_abs_diff=1 tolerance=1 unique=64 task_ok=True
+[self-test] PASS long_64k_usage_completion_tokens: total=65536 expected=65536 sources={'usage': 64} chunks=8384
+[self-test] PASS long_64k_per_stream_output_bounds: bounds={'count': 64, 'min_completion_tokens': 1024, 'max_completion_tokens': 1024, 'min_output_tokens_required': 1024, 'max_output_tokens_cap': 2000, 'min_ok': True, 'cap_ok': True, 'below_min_indices': [], 'above_cap_indices': [], 'below_min_count': 0, 'above_cap_count': 0}
+[self-test] PASS long_64k_steady_window_gate: passed=True steady_window_tps=113781.28981807134 threshold=1200.0 window_s=0.43965264095459133
+[self-test] PASS long_64k_metrics_complete: tpot={'count': 64, 'min': 0.48876457375620846, 'mean': 0.5664720083684667, 'p50': 0.573879975087227, 'p95': 0.6419213711258382, 'max': 0.6499364144803331} ttft={'count': 64, 'min': 255.32673398265615, 'mean': 279.62073076741945, 'p50': 271.0037789947819, 'p95': 337.3630522604799, 'max': 339.8960760096088}
+
+[self-test] validating mock records for long-context 64x(1K/64K) ...
+[self-test] PASS mock_long_128_unique_streams: records=128 unique_heads=128
+[self-test] PASS mock_long_all_temp0_ignore_eos_usage_reasoning_off: count=128
+[self-test] PASS mock_long_usage_matches_request_and_multi_token_deltas: all_claimed=1024 chunks_min=128 chunks_max=128
+[self-test] PASS mock_long_prompt_sizes_match_1k_and_64k: 64k_records=64 min_chars=394302 1k_records=64 max_chars=5850
+
+==============================================================================
+SELF-TEST STEP 5/6: config bounds, <=2000 gate, steady formula, timeout
+==============================================================================
+[self-test] PASS long_config_accepts_1024_and_2000: 1024 and 2000 accepted
+[self-test] PASS long_config_rejects_max_tokens_gt_2000: raised TypeError/ValueError as expected: --max-tokens=2048 exceeds hard output cap 2000; single-request total output MUST be <=2000 tokens
+[self-test] PASS long_config_rejects_max_tokens_lt_1024: raised TypeError/ValueError as expected: --max-tokens=1023 is below required minimum output 1024; single-request output MUST be >=1024 tokens
+[self-test] PASS long_config_rejects_input_over_max_input_len: raised TypeError/ValueError as expected: target input tokens 69633 exceeds --max-input-len 69632
+[self-test] PASS long_config_rejects_concurrency_not_64: raised TypeError/ValueError as expected: throughput-long requires --concurrency 64 (got 63)
+[self-test] PASS long_config_rejects_ignore_eos_false: raised TypeError/ValueError as expected: throughput-long requires ignore_eos=True
+[self-test] PASS steady_window_formula_exact: computed={'start': 2.0, 'end': 4.0, 'duration_s': 2.0, 'tokens': 86.0, 'tps': 43.0} expected start=2 end=4 tokens=86 tps=43
+[self-test] PASS output_bounds_gate_accepts_1024_to_2000: bounds={'count': 64, 'min_completion_tokens': 1024, 'max_completion_tokens': 1024, 'min_output_tokens_required': 1024, 'max_output_tokens_cap': 2000, 'min_ok': True, 'cap_ok': True, 'below_min_indices': [], 'above_cap_indices': [], 'below_min_count': 0, 'above_cap_count': 0} gate={'no_failures': True, 'steady_window_ok': True, 'output_bounds_ok': True, 'input_alignment_ok': True, 'usage_source_ok': True, 'prompt_task_ok': True, 'passed': True}
+[self-test] PASS output_bounds_gate_rejects_2001: bounds={'count': 64, 'min_completion_tokens': 1024, 'max_completion_tokens': 2001, 'min_output_tokens_required': 1024, 'max_output_tokens_cap': 2000, 'min_ok': True, 'cap_ok': False, 'below_min_indices': [], 'above_cap_indices': [63], 'below_min_count': 0, 'above_cap_count': 1} gate={'no_failures': True, 'steady_window_ok': True, 'output_bounds_ok': False, 'input_alignment_ok': True, 'usage_source_ok': True, 'prompt_task_ok': True, 'passed': False}
+[self-test] PASS output_bounds_gate_rejects_below_1024: bounds={'count': 64, 'min_completion_tokens': 1023, 'max_completion_tokens': 1024, 'min_output_tokens_required': 1024, 'max_output_tokens_cap': 2000, 'min_ok': False, 'cap_ok': True, 'below_min_indices': [63], 'above_cap_indices': [], 'below_min_count': 1, 'above_cap_count': 0} gate={'no_failures': True, 'steady_window_ok': True, 'output_bounds_ok': False, 'input_alignment_ok': True, 'usage_source_ok': True, 'prompt_task_ok': True, 'passed': False}
+[self-test] PASS steady_window_threshold_not_weakened: gate={'no_failures': True, 'steady_window_ok': False, 'output_bounds_ok': True, 'input_alignment_ok': True, 'usage_source_ok': True, 'prompt_task_ok': True, 'passed': False}
+[self-test] PASS timeout_raises_within_bound: timed_out=True elapsed=0.121s err='TimeoutError: '
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+[throughput] prepared 2 prompts: input_tokens min=256 max=256 unique_prefixes=2/2 max_alignment_diff=0
+
+[throughput] completed: success=0/2, failures=2
+[throughput] FAIL stream=0: TimeoutError: 
+[throughput] FAIL stream=1: TimeoutError: 
+[self-test] PASS timeout_counted_as_failure_no_hang: passed=False successes=0 failures=2 error=no successful requests
+
+==============================================================================
+SELF-TEST STEP 6/6: <=2000 per-stream cap gate end-to-end (mock returns 2001)
+==============================================================================
+==============================================================================
+[throughput-long] Qwen4 long-context acceptance: 64-concurrency decode
+[throughput-long] PREPARE/PREFILL CAVEAT: 64x64K input = 4,194,304 input tokens in one batch; prefill time and KV-cache/activation memory are huge (max-model-len=69632).
+[throughput-long] plan: concurrency=64; scenarios=[('1k', 1024)]; max_tokens=1024 (required >=1024, hard cap 2000); ignore_eos=True; temperature=0.0; max_input_len=69632; alignment_tolerance=+/-1; gate=steady-window >= 1200 tok/s; aggregate_input_tokens_per_run=65,536
+==============================================================================
+[throughput-long] loading official tokenizer (read-only) ...
+[throughput-long] template empty length=23; reservoir=2135 tokens; max_input_len=69632; seed='selftest-cap-2001'
+
+[throughput-long][1k] scenario target=1024 input tokens; concurrency=64; max_tokens=1024; output bounds=[1024, 2000]
+[throughput-long][1k] prepared 64 prompts: input_tokens min=1023 max=1024 target=1024 max_abs_diff=1 tolerance=+/-1 unique_prefixes=64/64 max_input_len=69632 task_prompt_ok=True aggregate_input_tokens=65,534
+
+[throughput-long][1k] completed: success=64/64, failures=0
+
+[throughput-long][1k] === 64-concurrency long-context decode summary ===
+  concurrency                 : 64
+  input target / observed     : 1024 / [1023, 1024] tokens (diff<=+/-1: PASS)
+  unique random prefixes      : 64/64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 1024 / True (temperature=0.0, per-stream required >=1024 and <= 2000)
+  token counting source       : {'usage': 64} (usage.completion_tokens required: PASS)
+  per-stream completion_tokens: min=2001 max=2001 min_ok=True cap_ok=False
+  total completion_tokens     : 128064
+  total SSE chunks            : 16256 (NOT used as token count)
+  wall_time                   : 1.3968 s
+  [1] end-to-end total output throughput : 91685.97 tok/s >= 1200: PASS
+  [2a] pure-decode aggregate throughput  : 112794.49 tok/s >= 1200: PASS
+  [2b] steady-window aggregate decode    : 112794.49 tok/s (all 64 streams online, window=0.9816s, ~110722.7 tokens) >= 1200: PASS
+  [3] per-stream TPOT (ms/tok)           : p50=0.566 p95=0.646 mean=0.571 min=0.497 max=0.647
+  per-stream TTFT (ms)                   : p50=91.60 p95=96.28 mean=91.40
+  gate breakdown: no_failures=True steady_ok=True output_bounds_ok=False input_alignment_ok=True usage_source_ok=True prompt_task_ok=True
+  acceptance gate (steady-window decode >= 1200 tok/s, zero failures, per-stream output in [1024, 2000]): FAIL
+
+[GPU] mthreads-gmi sampling during throughput:
+  unavailable (disabled)
+
+==============================================================================
+THROUGHPUT-LONG RESULT: FAIL (scenarios=['1k'])
+==============================================================================
+[self-test] PASS long_output_cap_gate_rejects_server_2001: overall_passed=False scenario_passed=False bounds={'count': 64, 'min_completion_tokens': 2001, 'max_completion_tokens': 2001, 'min_output_tokens_required': 1024, 'max_output_tokens_cap': 2000, 'min_ok': True, 'cap_ok': False, 'below_min_indices': [], 'above_cap_indices': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 'below_min_count': 0, 'above_cap_count': 64} gate={'no_failures': True, 'steady_window_ok': True, 'output_bounds_ok': False, 'input_alignment_ok': True, 'usage_source_ok': True, 'prompt_task_ok': True, 'passed': False}
+
+[self-test] mock server stopped cleanly.
+[json] summary written to /workspace/bench/logs/self_test_summary.json
+
+==============================================================================
+SELF-TEST RESULT: PASS (smoke / TTFT 1K+32K+64K / legacy throughput / long-context 1K+64K throughput / <=2000 cap / timeout / steady-window)
+==============================================================================

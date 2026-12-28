@@ -1,0 +1,10 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+qsa_tpshard_hook installed (TP auto-config=1, shard=1, warmup=1)
+=== PAGE144 TW122 COLS17568 local shard phase + combined graph bench (64 reqs, 64K) ===
+J3 fast dynamic indexer ACTIVE: M=192 reqs=64 q_len=3 cols=17568
+[M=192 q3 localM=48 reqs=16 64K page144 tw122 cols17568] cache_full=0.0419 qprep_local=0.0305 score_local=0.3288 select_local=0.2132 expand_full=0.0462 d2d_copy_ref=0.0305 | local_sum=0.6607ms +gather~0.06=0.7207ms 10L=7.21ms | combined_local_graph_no_collective=0.6506ms 10L=6.51ms
+[M=256 q4 localM=64 reqs=16 64K page144 tw122 cols17568] cache_full=0.0404 qprep_local=0.0314 score_local=0.3232 select_local=0.2138 expand_full=0.0531 d2d_copy_ref=0.0302 | local_sum=0.6618ms +gather~0.06=0.7218ms 10L=7.22ms | combined_local_graph_no_collective=0.6524ms 10L=6.52ms
+=== summary ===
+M192_q3: local_sum=0.6607ms +gather~0.06=0.7207ms/layer 10L=7.21ms | combined_no_collective=0.6506ms 10L=6.51ms
+M256_q4: local_sum=0.6618ms +gather~0.06=0.7218ms/layer 10L=7.22ms | combined_no_collective=0.6524ms 10L=6.52ms

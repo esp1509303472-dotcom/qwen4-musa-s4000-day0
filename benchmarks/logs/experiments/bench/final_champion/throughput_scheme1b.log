@@ -1,0 +1,46 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4_moe_plugin: installed PLE int8 GPU-cache lookup
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: skipped profile_run dummy sampler (local-argmax path)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 MoE epilogue fusion
+WARNING:qwen4_moe_plugin.wave6.draft_fused_prenorm:qwen4_moe_plugin: installed Wave6 fused draft prenorm
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed Wave6 draft fused prenorm
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+[throughput] prepared 64 prompts: input_tokens min=999 max=1000 unique_prefixes=64/64 max_alignment_diff=1
+
+[throughput] completed: success=64/64, failures=0
+
+[throughput] === 64-concurrency decode throughput summary ===
+  concurrency                 : 64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 1000 / True
+  token counting source       : {'usage': 64} (usage.completion_tokens preferred; tokenizer fallback only if missing)
+  total completion_tokens     : 64000
+  total SSE chunks            : 7540 (NOT used as token count)
+  wall_time                   : 77.4409 s
+  [1] end-to-end total output throughput : 826.44 tok/s (sum(completion_tokens) / wall_time)  >= 1200: FAIL
+  [2a] pure-decode aggregate throughput  : 1067.38 tok/s (sum per-stream (N_i-1)/(t_last_i-t_first_i), TTFT excluded)  >= 1200: FAIL
+  [2b] steady-window aggregate decode    : 1067.38 tok/s (all 64 streams online, window=42.5321s, ~45397.8 tokens)  >= 1200: FAIL
+  [3] per-stream TPOT (ms/tok)           : p50=59.933 p95=70.745 mean=60.545 min=48.269 max=72.947
+  per-stream TTFT (ms)                   : p50=12843.95 p95=22504.46 mean=13195.67
+  acceptance gate (steady-window decode >= 1200 tok/s and zero failures): FAIL
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=78
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |  44345/49152MiB |      90.9% |      99.0% |      371.0W |      470.7W
+    1 |  44333/49152MiB |      91.0% |      99.0% |      367.4W |      461.9W
+    2 |  45891/49152MiB |      90.8% |      99.0% |      372.6W |      467.7W
+    3 |  45953/49152MiB |      90.9% |      99.0% |      367.4W |      458.7W
+
+==============================================================================
+THROUGHPUT RESULT: FAIL
+==============================================================================
+[json] summary written to /workspace/bench/final_champion/throughput_scheme1b.json

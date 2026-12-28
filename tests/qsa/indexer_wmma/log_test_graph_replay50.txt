@@ -1,0 +1,12 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+Priority not set for op rms_norm, using native implementation.
+[M192_q3_p544_mixed replay0] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=144 long_mismatch_rows=0 tie_swap_rows=5 short_rows=48 short_bad=0
+[M192_q3_p544_mixed] ref_ok=True 50x_replay_bad=0 out_diff=0.0 raw_diff=0.0 comp_diff=0.0 OK=True
+[M64_q1_p544_mixed replay0] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=48 long_mismatch_rows=0 tie_swap_rows=1 short_rows=16 short_bad=0
+[M64_q1_p544_mixed] ref_ok=True 50x_replay_bad=0 out_diff=0.0 raw_diff=0.0 comp_diff=0.0 OK=True
+[M256_q4_p544_mixed replay0] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=192 long_mismatch_rows=0 tie_swap_rows=5 short_rows=64 short_bad=0
+[M256_q4_p544_mixed] ref_ok=True 50x_replay_bad=0 out_diff=0.0 raw_diff=0.0 comp_diff=0.0 OK=True
+[M192_q3_p576_64k replay0] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=192 long_mismatch_rows=0 tie_swap_rows=6 short_rows=0 short_bad=0
+[M192_q3_p576_64k] ref_ok=True 50x_replay_bad=0 out_diff=0.0 raw_diff=0.0 comp_diff=0.0 OK=True
+GRAPH50 ALL OK: True

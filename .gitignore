@@ -26,6 +26,7 @@ __pycache__/
 *.pid
 *.log
 !benchmarks/logs/*.log
+!benchmarks/logs/**/*.log
 .cache/
 
 # Model checkpoints (never commit weights or upstream tokenizer blobs)

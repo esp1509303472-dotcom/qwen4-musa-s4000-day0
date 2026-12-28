@@ -1,0 +1,40 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4_moe_plugin: failed to install PLE host-table view refresh
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/__init__.py", line 105, in _patch_ple_host_uva_sync
+    from vllm.models.qwen4_exp.nvidia.model import Qwen4ExpForConditionalGeneration
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 21, in <module>
+    from vllm.model_executor.layers.mamba.gdn.qwen_gdn_linear_attn import (
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py", line 41, in <module>
+    from vllm.model_executor.layers.mamba.mamba_mixer2 import mamba_v2_sharded_weight_loader
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/mamba_mixer2.py", line 45, in <module>
+    from vllm.model_executor.layers.mamba.ops.ssd_combined import (
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/ops/ssd_combined.py", line 15, in <module>
+    from .ssd_bmm import _bmm_chunk_fwd
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/ops/ssd_bmm.py", line 16, in <module>
+    triton.Config(
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/autotuner.py", line 281, in __init__
+    device = torch_musa.current_device()
+  File "/usr/local/lib/python3.10/dist-packages/torch_musa/core/device.py", line 128, in current_device
+    _lazy_init()
+  File "/usr/local/lib/python3.10/dist-packages/torch_musa/core/_lazy_init.py", line 118, in _lazy_init
+    torch_musa._MUSAC._musa_init()
+RuntimeError: MUSA driver error: invalid device ordinal
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+[throughput] prepared 64 prompts: input_tokens min=258 max=510 unique_prefixes=64/64 max_alignment_diff=0
+
+[throughput] completed: success=0/64, failures=64
+[throughput] FAIL stream=0: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=1: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=2: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=3: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=4: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=5: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=6: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=7: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=8: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+[throughput] FAIL stream=9: RuntimeError: Server SSE error: {'message': 'EngineCore encountered an issue. See stack trace (above) for the root cause.', 'type': 'InternalServerError', 'param': None, 'code': 500}
+
+==============================================================================
+THROUGHPUT RESULT: FAIL
+==============================================================================

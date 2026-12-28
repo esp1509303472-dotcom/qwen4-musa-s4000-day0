@@ -1,0 +1,8 @@
+ws1 eager all_gather ok True
+ws1 graph capture all_gather ok
+replay 0 True
+replay 1 True
+replay 2 True
+replay 3 True
+replay 4 True
+ws1 graph replay ok True

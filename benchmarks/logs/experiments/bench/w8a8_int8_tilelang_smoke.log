@@ -1,0 +1,16 @@
+[smoke] PASS models_http_200: HTTP 200, 1 models
+[smoke] PASS models_contains_target: target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']
+[smoke] PASS determinism_run1_http_200: HTTP 200
+[smoke] PASS determinism_run1_validated: ok
+[smoke] determinism_run1: chars=1, completion_tokens=2, finish_reason=stop, preview='4'
+[smoke] PASS determinism_run2_http_200: HTTP 200
+[smoke] PASS determinism_run2_validated: ok
+[smoke] determinism_run2: chars=1, completion_tokens=2, finish_reason=stop, preview='4'
+[smoke] PASS temperature0_identical: run1='4' run2='4'
+[smoke] PASS long_generation_http_200: HTTP 200
+[smoke] PASS long_generation_validated: ok
+[smoke] long_generation: chars=8904, completion_tokens=1827, finish_reason=stop, preview='# How a Modern Processor Executes a Program  ## The Journey of a Single Instruction  When you launch a program, the oper'
+
+==============================================================================
+SMOKE RESULT: PASS
+==============================================================================

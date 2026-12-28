@@ -1,0 +1,54 @@
+[throughput] loading official tokenizer (read-only) for prompt sizing / fallback ...
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4_moe_plugin: failed to install PLE host-table view refresh
+Traceback (most recent call last):
+  File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/__init__.py", line 109, in _patch_ple_host_uva_sync
+    from vllm.models.qwen4_exp.nvidia.model import Qwen4ExpForConditionalGeneration
+  File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 21, in <module>
+    from vllm.model_executor.layers.mamba.gdn.qwen_gdn_linear_attn import (
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py", line 41, in <module>
+    from vllm.model_executor.layers.mamba.mamba_mixer2 import mamba_v2_sharded_weight_loader
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/mamba_mixer2.py", line 45, in <module>
+    from vllm.model_executor.layers.mamba.ops.ssd_combined import (
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/ops/ssd_combined.py", line 15, in <module>
+    from .ssd_bmm import _bmm_chunk_fwd
+  File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/mamba/ops/ssd_bmm.py", line 16, in <module>
+    triton.Config(
+  File "/usr/local/lib/python3.10/dist-packages/triton/runtime/autotuner.py", line 281, in __init__
+    device = torch_musa.current_device()
+  File "/usr/local/lib/python3.10/dist-packages/torch_musa/core/device.py", line 128, in current_device
+    _lazy_init()
+  File "/usr/local/lib/python3.10/dist-packages/torch_musa/core/_lazy_init.py", line 118, in _lazy_init
+    torch_musa._MUSAC._musa_init()
+RuntimeError: MUSA driver error: invalid device ordinal
+[throughput] prepared 64 prompts: input_tokens min=257 max=510 unique_prefixes=64/64 max_alignment_diff=0
+
+[throughput] completed: success=64/64, failures=0
+
+[throughput] === 64-concurrency decode throughput summary ===
+  concurrency                 : 64
+  successes / failures        : 64 / 0
+  max_tokens / ignore_eos     : 512 / True
+  token counting source       : {'usage': 64} (usage.completion_tokens preferred; tokenizer fallback only if missing)
+  total completion_tokens     : 32768
+  total SSE chunks            : 15777 (NOT used as token count)
+  wall_time                   : 81.1890 s
+  [1] end-to-end total output throughput : 403.60 tok/s (sum(completion_tokens) / wall_time)  >= 1200: FAIL
+  [2a] pure-decode aggregate throughput  : 540.30 tok/s (sum per-stream (N_i-1)/(t_last_i-t_first_i), TTFT excluded)  >= 1200: FAIL
+  [2b] steady-window aggregate decode    : 540.30 tok/s (all 64 streams online, window=43.7680s, ~23647.9 tokens)  >= 1200: FAIL
+  [3] per-stream TPOT (ms/tok)           : p50=121.791 p95=140.411 mean=119.899 min=94.694 max=147.619
+  per-stream TTFT (ms)                   : p50=15472.89 p95=25478.12 mean=15269.45
+  acceptance gate (steady-window decode >= 1200 tok/s and zero failures): FAIL
+
+[GPU] mthreads-gmi sampling during throughput:
+  samples=82
+  GPU |   peak_mem_used |  util_mean |  util_peak |  power_mean |  power_peak
+  --------------------------------------------------------------------------------
+    0 |  46730/49152MiB |      89.3% |     100.0% |      345.1W |      412.1W
+    1 |  46800/49152MiB |      90.6% |     100.0% |      327.9W |      428.6W
+    2 |  46673/49152MiB |      86.5% |     100.0% |      340.7W |      426.6W
+    3 |  46473/49152MiB |      87.0% |     100.0% |      330.5W |      424.6W
+
+==============================================================================
+THROUGHPUT RESULT: FAIL
+==============================================================================

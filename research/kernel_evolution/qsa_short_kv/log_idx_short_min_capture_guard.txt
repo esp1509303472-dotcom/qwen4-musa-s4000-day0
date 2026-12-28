@@ -1,0 +1,5 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+eager guard=None eligible: False
+captured with guard=None; replay...
+capture replay vs eager: out_diff 0.0 raw_diff 0.0 comp_diff 0.0
+50 replays ok

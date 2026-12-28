@@ -1,0 +1,110 @@
+{
+  "command": "ttft",
+  "timestamp": 1798446008.6070728,
+  "config": {
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "Qwen4-35B-A3B",
+    "model_dir": "/workspace/models/Qwen4-35B-A3B",
+    "timeout": 600.0,
+    "reasoning_effort": "off",
+    "sizes": [
+      1024,
+      32768
+    ],
+    "rounds_1k": 5,
+    "rounds_32k": 3,
+    "rounds_64k": 3,
+    "rounds_override": null,
+    "warmup": 1,
+    "max_tokens": 16,
+    "concurrency": 1,
+    "alignment_tolerance": 1,
+    "max_input_len": 69632,
+    "prompt_seed": "eval-qwen4-ttft"
+  },
+  "result": {
+    "1024": {
+      "target_tokens": 1024,
+      "concurrency": 1,
+      "rounds": 5,
+      "warmup": 1,
+      "observed_tokens": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "max_abs_diff": 0,
+      "alignment_tolerance": 1,
+      "aligned_within_tolerance": true,
+      "aligned_within_2": true,
+      "unique_markers": 6,
+      "request_count": 6,
+      "measured_count": 5,
+      "failed_requests": 0,
+      "errors": [],
+      "requests_ok": true,
+      "warmup_ttft_ms": [
+        543.232694035396
+      ],
+      "ttft_ms_samples": [
+        572.816091007553,
+        569.2685359972529,
+        534.0324199642055,
+        574.3087580194697,
+        574.0033490001224
+      ],
+      "stats": {
+        "count": 5,
+        "min": 534.0324199642055,
+        "mean": 564.8858307977207,
+        "p50": 572.816091007553,
+        "p95": 574.2476762156002,
+        "max": 574.3087580194697
+      },
+      "passed": true
+    },
+    "32768": {
+      "target_tokens": 32768,
+      "concurrency": 1,
+      "rounds": 3,
+      "warmup": 1,
+      "observed_tokens": [
+        32768,
+        32768,
+        32768,
+        32768
+      ],
+      "max_abs_diff": 0,
+      "alignment_tolerance": 1,
+      "aligned_within_tolerance": true,
+      "aligned_within_2": true,
+      "unique_markers": 4,
+      "request_count": 4,
+      "measured_count": 3,
+      "failed_requests": 0,
+      "errors": [],
+      "requests_ok": true,
+      "warmup_ttft_ms": [
+        19037.987913994584
+      ],
+      "ttft_ms_samples": [
+        18957.0942010032,
+        18939.34654199984,
+        18940.713796997443
+      ],
+      "stats": {
+        "count": 3,
+        "min": 18939.34654199984,
+        "mean": 18945.71818000016,
+        "p50": 18940.713796997443,
+        "p95": 18955.456160602625,
+        "max": 18957.0942010032
+      },
+      "passed": true
+    },
+    "passed": true
+  }
+}

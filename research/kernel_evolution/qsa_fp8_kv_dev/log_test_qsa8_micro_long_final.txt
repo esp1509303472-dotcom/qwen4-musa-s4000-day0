@@ -1,0 +1,15 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+[long68k_q1] M=1 reqs=1 q_len=1 seqs=[69632] tokens=69632 topk=2051
+  8bit vs bf16: rel_l2=3.645485e-02 cos=0.99933803 max_abs=2.9297e-03 nan=False
+   row  0 vs fp32: 8bit rel_l2=3.642734e-02 cos=0.99933904 | bf16 rel_l2=2.241676e-03
+  speed: bf16=0.2738 ms/layer  8bit=0.3462 ms/layer  ratio=1.264
+  mem peak=184.6MB base=0.0MB alloc_now=178.4MB
+[long68k_q3] M=3 reqs=1 q_len=3 seqs=[69632] tokens=69632 topk=2051
+  8bit vs bf16: rel_l2=3.825282e-02 cos=0.99927002 max_abs=3.4180e-03 nan=False
+   row  0 vs fp32: 8bit rel_l2=3.865503e-02 cos=0.99925268 | bf16 rel_l2=2.281175e-03
+   row  1 vs fp32: 8bit rel_l2=3.693319e-02 cos=0.99932134 | bf16 rel_l2=2.234593e-03
+   row  2 vs fp32: 8bit rel_l2=3.937101e-02 cos=0.99922812 | bf16 rel_l2=2.399667e-03
+  speed: bf16=0.4673 ms/layer  8bit=0.3648 ms/layer  ratio=0.781
+  mem peak=184.7MB base=0.0MB alloc_now=178.4MB
+PEAK_OVERALL=184.7MB
+SUMMARY [(0.03645485267043114, 0.9993380308151245), (0.0382528156042099, 0.9992700219154358)]

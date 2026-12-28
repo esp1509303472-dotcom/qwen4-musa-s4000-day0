@@ -1,0 +1,3 @@
+qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+circular: build gpu=1.039 ms wall=0.999 ms | update eager gpu=0.667 ms wall=0.660 ms | update graph replay=0.244 ms
+compressed: build gpu=1.403 ms wall=1.383 ms | update eager gpu=0.916 ms wall=0.897 ms | update graph replay=0.313 ms

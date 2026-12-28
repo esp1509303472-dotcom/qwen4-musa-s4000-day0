@@ -1,0 +1,30 @@
+qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+PASS circular R=3 active=1 base=535
+PASS compressed R=3 active=1 base=535
+PASS circular R=3 active=1 base=543
+PASS compressed R=3 active=1 base=543
+PASS circular R=3 active=1 base=544
+PASS compressed R=3 active=1 base=544
+PASS circular R=3 active=1 base=545
+PASS compressed R=3 active=1 base=545
+PASS circular R=3 active=1 base=823
+PASS compressed R=3 active=1 base=823
+PASS circular R=3 active=1 base=824
+PASS compressed R=3 active=1 base=824
+PASS circular R=3 active=1 base=1024
+PASS compressed R=3 active=1 base=1024
+PASS circular R=3 active=1 base=1088
+PASS compressed R=3 active=1 base=1088
+PASS circular R=3 active=1 base=1500
+PASS compressed R=3 active=1 base=1500
+PASS circular R=3 active=1 base=2048
+PASS compressed R=3 active=1 base=2048
+PASS circular R=3 active=3 base=824
+PASS compressed R=3 active=3 base=824
+PASS circular R=64 active=5 base=1500
+PASS compressed R=64 active=5 base=1500
+PASS circular R=64 active=64 base=824
+PASS compressed R=64 active=64 base=824
+PASS circular R=64 active=1 base=2048
+PASS compressed R=64 active=1 base=2048
+ALL FUSED QSA KERNEL FORMULA CPU TESTS PASSED

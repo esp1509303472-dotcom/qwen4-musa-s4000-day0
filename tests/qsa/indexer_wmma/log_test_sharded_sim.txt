@@ -1,0 +1,14 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+[M192_q3_p544_mixed] rank0 rows[0:48] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M192_q3_p544_mixed] rank1 rows[48:96] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M192_q3_p544_mixed] rank2 rows[96:144] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M192_q3_p544_mixed] rank3 rows[144:192] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M192_q3_p544_mixed] sharded graph capture+10 replays bad=0 OK=True
+[M256_q4_p544_64k] rank0 rows[0:64] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M256_q4_p544_64k] rank1 rows[64:128] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M256_q4_p544_64k] rank2 rows[128:192] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M256_q4_p544_64k] rank3 rows[192:256] out_same=True raw_same=True comp_same=True local_bi_same=True OK=True
+[M256_q4_p544_64k] sharded graph capture+10 replays bad=0 OK=True
+[nondivisible num_reqs=2 world=4] sharded_off_non_sharded_path OK=True
+SHARDED_SIM_ALL_OK: True

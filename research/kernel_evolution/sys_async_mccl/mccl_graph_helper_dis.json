@@ -1,0 +1,27 @@
+{
+  "label": "graph_helper_dis",
+  "env": {
+    "MUSA_VISIBLE_DEVICES": "0",
+    "OMP_NUM_THREADS": "1",
+    "MCCL_GRAPH_HELPER_DISABLE": "1"
+  },
+  "t_start": 1,
+  "t_after_torch": 2,
+  "t_after_set_device": 6,
+  "t_after_alloc": 6,
+  "pg_init_ok": true,
+  "t_after_init": 8,
+  "t_after_first_allreduce": 202,
+  "allreduce_ok": true,
+  "allreduce_us": {
+    "64x64": 38.406350067816675,
+    "256x256": 37.19830507179722
+  },
+  "t_end": 202,
+  "thread_names_sample": {
+    "python3": 200,
+    "pt_mccl_watchdg": 1,
+    "pt_mccl_heartbt": 1
+  },
+  "t_after_destroy": 199
+}

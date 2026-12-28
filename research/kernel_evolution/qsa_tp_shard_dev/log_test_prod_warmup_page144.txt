@@ -1,0 +1,13 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+qsa_tpshard_hook installed (TP auto-config=1, shard=1, warmup=1)
+qsa_tpshard_hook: warmup done page=144 table_width=122 cols=17568 world=4 sharded=10 non_sharded=10 skipped=2 errors=0
+warmup: {'device': 'musa:0', 'page_size': 144, 'table_width': 122, 'columns': 17568, 'world': 4, 'sharded': 10, 'non_sharded': 10, 'skipped': 2, 'errors': 0}
+sharded: [(64, 1, 64), (64, 2, 32), (64, 4, 16), (192, 1, 192), (192, 2, 96), (192, 3, 64), (192, 4, 48), (256, 1, 256), (256, 2, 128), (256, 4, 64)]
+shard workspace keys: [('musa:0', 64, 16, 17568), ('musa:0', 192, 48, 17568), ('musa:0', 256, 64, 17568)]
+READY sharded: 10 non-sharded: 10
+  ws M=64 local=16 cols=17568 bytes=1.44MB gather=131.1KB
+  ws M=192 local=48 cols=17568 bytes=4.31MB gather=393.2KB
+  ws M=256 local=64 cols=17568 bytes=5.74MB gather=524.3KB
+peak_alloc_MiB 64.8
+PROD_WARMUP_PAGE144_OK: True

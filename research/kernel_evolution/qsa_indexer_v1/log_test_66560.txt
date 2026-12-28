@@ -1,0 +1,6 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+Priority not set for op rms_norm, using native implementation.
+[seq=3072] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=192 long_mismatch_rows=0 tie_swap_rows=0 short_rows=0 short_bad=0
+[seq=32768] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=192 long_mismatch_rows=0 tie_swap_rows=7 short_rows=0 short_bad=0
+[seq=66560] raw_bit_exact=True (max=0.00e+00) comp_bit_exact=True (max=0.00e+00) long_rows=192 long_mismatch_rows=0 tie_swap_rows=4 short_rows=0 short_bad=0

@@ -1,0 +1,2 @@
+decode all256 nan_match 256 finite_maxdiff 0.0
+encode random+edges mismatches 0 / 4106

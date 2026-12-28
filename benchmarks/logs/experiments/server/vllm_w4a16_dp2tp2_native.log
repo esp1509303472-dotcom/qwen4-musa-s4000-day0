@@ -1,0 +1,888 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled MUSA per-replay stream synchronize (QWEN4_MUSA_GRAPH_SYNC=0)
+(APIServer pid=58104) INFO 12-28 05:00:49 [api_utils.py:347] 
+(APIServer pid=58104) INFO 12-28 05:00:49 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=58104) INFO 12-28 05:00:49 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.32.1.dev77+g56e3396cea
+(APIServer pid=58104) INFO 12-28 05:00:49 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /workspace/models/Qwen4-35B-A3B-W4A16
+(APIServer pid=58104) INFO 12-28 05:00:49 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=58104) INFO 12-28 05:00:49 [api_utils.py:347] 
+(APIServer pid=58104) INFO 12-28 05:00:49 [api_utils.py:286] non-default args: {'model_tag': '/workspace/models/Qwen4-35B-A3B-W4A16', 'chat_template': '/workspace/models/Qwen4-35B-A3B/tokenizer-compat/chat_template.jinja', 'default_chat_template_kwargs': {'reasoning_effort': 'off'}, 'host': '0.0.0.0', 'model': '/workspace/models/Qwen4-35B-A3B-W4A16', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 40960, 'served_model_name': ['Qwen4-35B-A3B'], 'generation_config': 'vllm', 'override_generation_config': {'temperature': 0}, 'tensor_parallel_size': 2, 'data_parallel_size': 2, 'data_parallel_size_local': 2, 'disable_custom_all_reduce': True, 'block_size': 32, 'gpu_memory_utilization': 0.8, 'language_model_only': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 2}, 'compilation_config': {'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [3, 32, 96], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': 96, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'attention_config': AttentionConfig(backend=<AttentionBackendEnum.FLASH_ATTN: 'vllm.v1.attention.backends.flash_attn.FlashAttentionBackend'>, minimax_m3_msa_decode_backend='triton', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, indexer_kv_dtype='auto', indexer_sparse_logits=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None)}
+(APIServer pid=58104) INFO 12-28 05:00:49 [model.py:733] Resolved architecture: Qwen4MoeForConditionalGeneration
+(APIServer pid=58104) INFO 12-28 05:00:49 [model.py:2152] Using max model len 40960
+(APIServer pid=58104) WARNING 12-28 05:00:51 [registry.py:274] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+(APIServer pid=58104) INFO 12-28 05:00:51 [model.py:951] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=58104) INFO 12-28 05:00:51 [model.py:1008] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=58104) INFO 12-28 05:00:51 [model.py:733] Resolved architecture: Qwen4ExpMTP
+(APIServer pid=58104) INFO 12-28 05:00:51 [model.py:2152] Using max model len 1048576
+(APIServer pid=58104) WARNING 12-28 05:00:51 [speculative.py:1382] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(APIServer pid=58104) INFO 12-28 05:00:51 [speculative.py:1670] Overriding draft model max model len from 1048576 to 40960
+(APIServer pid=58104) INFO 12-28 05:00:51 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=58104) INFO 12-28 05:00:51 [config.py:688] Mamba cache mode is set to 'align' for Qwen4MoeForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=58104) INFO 12-28 05:00:51 [vllm.py:1412] Resolved Engram configuration: EngramConfig(cpu_offload=True, embedding_across_dp=False, dp_shared_memory=True, use_thp=False)
+(APIServer pid=58104) INFO 12-28 05:00:51 [vllm.py:1651] Disabling NCCL for DP synchronization when using async scheduling.
+(APIServer pid=58104) INFO 12-28 05:00:51 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=58104) WARNING 12-28 05:00:51 [vllm.py:2276] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=58104) INFO 12-28 05:00:51 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=58104) INFO 12-28 05:01:00 [utils.py:1245] Started DP Coordinator process (PID: 58154)
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(EngineCore_DP1 pid=58191) INFO 12-28 05:01:15 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(EngineCore_DP0 pid=58181) INFO 12-28 05:01:15 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(EngineCore_DP1 pid=58191) INFO 12-28 05:01:15 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(EngineCore_DP1 pid=58191) INFO 12-28 05:01:15 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+(EngineCore_DP0 pid=58181) INFO 12-28 05:01:15 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(EngineCore_DP0 pid=58181) INFO 12-28 05:01:15 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled MUSA per-replay stream synchronize (QWEN4_MUSA_GRAPH_SYNC=0)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled MUSA per-replay stream synchronize (QWEN4_MUSA_GRAPH_SYNC=0)
+(EngineCore_DP1 pid=58191) INFO 12-28 05:01:17 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=<container-ip> (local), world_size=2, local_world_size=2
+(EngineCore_DP0 pid=58181) INFO 12-28 05:01:17 [core.py:133] Initializing a V1 LLM engine (v0.32.1.dev77+g56e3396cea) with config: model='/workspace/models/Qwen4-35B-A3B-W4A16', speculative_config=SpeculativeConfig(method='mtp', model='/workspace/models/Qwen4-35B-A3B-W4A16', num_spec_tokens=2), tokenizer='/workspace/models/Qwen4-35B-A3B-W4A16', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=40960, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=2, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=musa, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen4-35B-A3B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [3, 32, 96], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 96, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore_DP0 pid=58181) INFO 12-28 05:01:17 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=<container-ip> (local), world_size=2, local_world_size=2
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(VllmWorker-0 pid=58256) INFO 12-28 05:01:28 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-0 pid=58260) INFO 12-28 05:01:28 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-0 pid=58256) INFO 12-28 05:01:28 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-0 pid=58256) INFO 12-28 05:01:28 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+(VllmWorker-0 pid=58260) INFO 12-28 05:01:28 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-0 pid=58260) INFO 12-28 05:01:28 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled MUSA per-replay stream synchronize (QWEN4_MUSA_GRAPH_SYNC=0)
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled MUSA per-replay stream synchronize (QWEN4_MUSA_GRAPH_SYNC=0)
+(Worker pid=58260) INFO 12-28 05:01:30 [parallel_state.py:1906] world_size=4 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:34583 backend=mccl
+(Worker pid=58256) INFO 12-28 05:01:30 [parallel_state.py:1906] world_size=4 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:34583 backend=mccl
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(VllmWorker-1 pid=58271) INFO 12-28 05:01:33 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-1 pid=58272) INFO 12-28 05:01:33 [patch.py:277] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+(VllmWorker-1 pid=58271) INFO 12-28 05:01:33 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-1 pid=58271) INFO 12-28 05:01:33 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+(VllmWorker-1 pid=58272) INFO 12-28 05:01:33 [patch.py:575] inductor factorable-divisibility patch: skipped (upstream already proves it).
+(VllmWorker-1 pid=58272) INFO 12-28 05:01:33 [patch.py:708] [cumem-cuda] CuMemAllocator free path patched: swept and asleep blocks are released safely.
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 32 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:root:QY1/QY2 has 128 threads per warp, one should limit number of warps not exceed 8, so decrease self.num_warps: 16 to 8
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: using synchronous PLE lookup on MUSA
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled MUSA per-replay stream synchronize (QWEN4_MUSA_GRAPH_SYNC=0)
+WARNING:qwen4_moe_plugin.lmhead_greedy:qwen4_moe_plugin: enabled greedy local-argmax target/MTP fast path (QWEN4_LOCAL_ARGMAX=1)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: installed S4000 W4A16 MoE bridge for TritonWNA16Experts (env QWEN4_S4000_W4A16=1, group in (64, 128), tiles=32x32x64)
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: disabled MUSA per-replay stream synchronize (QWEN4_MUSA_GRAPH_SYNC=0)
+(Worker pid=58271) INFO 12-28 05:01:35 [parallel_state.py:1906] world_size=4 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:34583 backend=mccl
+(Worker pid=58272) INFO 12-28 05:01:35 [parallel_state.py:1906] world_size=4 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:34583 backend=mccl
+(Worker pid=58271) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58272) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58271) INFO 12-28 05:01:35 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=58272) INFO 12-28 05:01:35 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=58256) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58256) INFO 12-28 05:01:35 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=58260) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58260) INFO 12-28 05:01:35 [flashinfer_all_reduce.py:403] FlashInfer All Reduce is disabled because flashinfer is not available
+(Worker pid=58260) INFO 12-28 05:01:35 [cuda_communicator.py:412] Using [] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=58271) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58272) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58256) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58260) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58260) INFO 12-28 05:01:35 [cuda_communicator.py:412] Using [] all-reduce backends (in dispatch order) for group 'dp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=58272) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58271) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58260) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58256) INFO 12-28 05:01:35 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/musa/lib/libmccl.so
+(Worker pid=58260) INFO 12-28 05:01:35 [cuda_communicator.py:412] Using [] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=58260) INFO 12-28 05:01:35 [cuda_communicator.py:339] Using AgRsAll2AllManager all2all manager.
+(Worker pid=58260) INFO 12-28 05:01:35 [parallel_state.py:2350] rank 0 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=58260) INFO 12-28 05:01:35 [gpu_worker.py:519] Using V2 Model Runner
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:38 [model_runner.py:392] Loading model from scratch...
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:38 [qwen_gdn_linear_attn.py:228] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:38 [qwen_gdn_linear_attn.py:614] Falling back to the Triton GDN spec decode path: torch.ops._C.fused_gdn_decode_post_conv_mtp is not built
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:38 [qwen_gdn_linear_attn.py:628] GDN spec decode kernel: triton
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:38 [compressed_tensors_moe.py:139] Using CompressedTensorsWNA16MoEMethod
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:38 [int_wna16.py:356] Using 'TRITON' WNA16 MoE backend.
+(Worker_DP0_TP0 pid=58260) WARNING 12-28 05:01:38 [ngram_embedding.py:469] Allocating Engram/PLE host tables without pin_memory on MUSA to avoid illegal memory access during load.
+(Worker_DP0_TP1 pid=58272) INFO 12-28 05:01:49 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:49 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_DP1_TP0 pid=58256) INFO 12-28 05:01:49 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_DP1_TP1 pid=58271) INFO 12-28 05:01:49 [ngram_embedding.py:245] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_method=Qwen4ExpPLEUnquantizedEmbeddingMethod, weight_dtype=torch.bfloat16, weight_device=cpu, pinned=False
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:49 [flash_attn.py:1121] Using FlashAttention version 3
+(Worker_DP0_TP1 pid=58272) WARNING 12-28 05:01:50 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_DP0_TP0 pid=58260) WARNING 12-28 05:01:50 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:50 [base_loader.py:82] Initializing model took 11.478314 seconds
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:50 [weight_utils.py:1108] Filesystem type for checkpoints: EXT4. Checkpoint size: 61.78 GiB. Available RAM: 231.16 GiB.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:01:50 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/33 [00:00<?, ?it/s]
+(Worker_DP1_TP0 pid=58256) WARNING 12-28 05:01:50 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_DP1_TP1 pid=58271) WARNING 12-28 05:01:50 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+
+Loading safetensors checkpoint shards:   3% Completed | 1/33 [00:02<01:10,  2.19s/it]
+
+Loading safetensors checkpoint shards:   6% Completed | 2/33 [00:04<01:08,  2.20s/it]
+
+Loading safetensors checkpoint shards:   9% Completed | 3/33 [00:06<01:06,  2.22s/it]
+
+Loading safetensors checkpoint shards:  12% Completed | 4/33 [00:08<01:04,  2.23s/it]
+
+Loading safetensors checkpoint shards:  15% Completed | 5/33 [00:11<01:02,  2.24s/it]
+
+Loading safetensors checkpoint shards:  18% Completed | 6/33 [00:11<00:47,  1.75s/it]
+
+Loading safetensors checkpoint shards:  33% Completed | 11/33 [00:12<00:11,  1.90it/s]
+
+Loading safetensors checkpoint shards:  39% Completed | 13/33 [00:12<00:09,  2.16it/s]
+
+Loading safetensors checkpoint shards:  45% Completed | 15/33 [00:13<00:07,  2.45it/s]
+
+Loading safetensors checkpoint shards:  48% Completed | 16/33 [00:13<00:06,  2.54it/s]
+
+Loading safetensors checkpoint shards:  52% Completed | 17/33 [00:13<00:06,  2.65it/s]
+
+Loading safetensors checkpoint shards:  55% Completed | 18/33 [00:14<00:05,  2.80it/s]
+
+Loading safetensors checkpoint shards:  58% Completed | 19/33 [00:14<00:04,  2.90it/s]
+
+Loading safetensors checkpoint shards:  61% Completed | 20/33 [00:14<00:04,  2.97it/s]
+
+Loading safetensors checkpoint shards:  64% Completed | 21/33 [00:14<00:03,  3.23it/s]
+
+Loading safetensors checkpoint shards:  67% Completed | 22/33 [00:15<00:03,  3.33it/s]
+
+Loading safetensors checkpoint shards:  70% Completed | 23/33 [00:15<00:02,  3.46it/s]
+
+Loading safetensors checkpoint shards:  73% Completed | 24/33 [00:15<00:02,  3.51it/s]
+
+Loading safetensors checkpoint shards:  76% Completed | 25/33 [00:16<00:02,  3.60it/s]
+
+Loading safetensors checkpoint shards:  79% Completed | 26/33 [00:16<00:01,  3.70it/s]
+
+Loading safetensors checkpoint shards:  82% Completed | 27/33 [00:16<00:01,  3.52it/s]
+
+Loading safetensors checkpoint shards:  85% Completed | 28/33 [00:16<00:01,  3.68it/s]
+
+Loading safetensors checkpoint shards:  88% Completed | 29/33 [00:17<00:01,  3.57it/s]
+
+Loading safetensors checkpoint shards:  91% Completed | 30/33 [00:17<00:00,  3.70it/s]
+
+Loading safetensors checkpoint shards:  94% Completed | 31/33 [00:17<00:00,  3.13it/s]
+
+Loading safetensors checkpoint shards:  97% Completed | 32/33 [00:19<00:00,  1.28it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:21<00:00,  1.05it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:21<00:00,  1.57it/s]
+
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:13 [default_loader.py:501] Loading weights took 23.39 seconds
+(Worker_DP1_TP0 pid=58256) INFO 12-28 05:02:13 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_DP1_TP0 pid=58256) WARNING 12-28 05:02:13 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:13 [all2all_utils.py:211] Detected DP deployment with no --enable-expert-parallel. Falling back to AllGather+ReduceScatter dispatch/combine.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:13 [int_wna16.py:471] Using MoEPrepareAndFinalizeNaiveDPEPModular
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:13 [int_wna16.py:472] Using TritonWNA16Experts
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+(Worker_DP1_TP1 pid=58271) INFO 12-28 05:02:13 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+(Worker_DP1_TP1 pid=58271) WARNING 12-28 05:02:13 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+WARNING:qwen4_moe_plugin:qwen4_moe_plugin: S4000 W4A16 upcast routed-expert scales to fp32
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:14 [vllm.py:1412] Resolved Engram configuration: EngramConfig(cpu_offload=True, embedding_across_dp=False, dp_shared_memory=True, use_thp=False)
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:14 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_DP0_TP0 pid=58260) WARNING 12-28 05:02:14 [vllm.py:2276] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:14 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:14 [unquantized.py:359] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON'].
+(Worker_DP0_TP1 pid=58272) INFO 12-28 05:02:14 [kernel.py:476] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_DP0_TP0 pid=58260) WARNING 12-28 05:02:14 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:14 [base_loader.py:82] Initializing model took 0.074947 seconds
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:14 [weight_utils.py:1108] Filesystem type for checkpoints: EXT4. Checkpoint size: 61.78 GiB. Available RAM: 154.15 GiB.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/33 [00:00<?, ?it/s]
+(Worker_DP0_TP1 pid=58272) WARNING 12-28 05:02:14 [vllm.py:3461] `torch.compile` is turned on, but the model /workspace/models/Qwen4-35B-A3B-W4A16 does not support it. Please open an issue on GitHub if you want it to be supported.
+
+Loading safetensors checkpoint shards:  94% Completed | 31/33 [00:01<00:00, 18.96it/s]
+(Worker_DP1_TP0 pid=58256) INFO 12-28 05:02:16 [model_runner.py:424] Model loading took 8.37 GiB memory and 38.112977 seconds
+(Worker_DP1_TP0 pid=58256) INFO 12-28 05:02:16 [interface.py:1101] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+(Worker_DP1_TP0 pid=58256) INFO 12-28 05:02:16 [interface.py:1125] Padding mamba page size by 2.26% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_DP1_TP1 pid=58271) INFO 12-28 05:02:16 [model_runner.py:424] Model loading took 8.37 GiB memory and 38.459220 seconds
+(Worker_DP1_TP1 pid=58271) INFO 12-28 05:02:16 [interface.py:1101] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+(Worker_DP1_TP1 pid=58271) INFO 12-28 05:02:16 [interface.py:1125] Padding mamba page size by 2.26% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore_DP1 pid=58191) INFO 12-28 05:02:16 [utils.py:347] Using BLNHC KV cache layout.
+
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:02<00:00, 10.28it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 33/33 [00:02<00:00, 11.80it/s]
+
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:17 [default_loader.py:501] Loading weights took 2.80 seconds
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:17 [unquantized.py:523] Using MoEPrepareAndFinalizeNaiveDPEPModular
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:17 [unquantized.py:524] Using TritonExperts MoE backend
+(Worker_DP0_TP1 pid=58272) INFO 12-28 05:02:18 [model_runner.py:424] Model loading took 8.37 GiB memory and 40.261721 seconds
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:18 [model_runner.py:424] Model loading took 8.37 GiB memory and 40.292634 seconds
+(Worker_DP0_TP1 pid=58272) INFO 12-28 05:02:18 [interface.py:1101] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+(Worker_DP0_TP1 pid=58272) INFO 12-28 05:02:18 [interface.py:1125] Padding mamba page size by 2.26% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:18 [interface.py:1101] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+(Worker_DP0_TP0 pid=58260) INFO 12-28 05:02:18 [interface.py:1125] Padding mamba page size by 2.26% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore_DP0 pid=58181) INFO 12-28 05:02:18 [utils.py:347] Using BLNHC KV cache layout.
+(EngineCore_DP1 pid=58191) INFO 12-28 05:03:17 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(EngineCore_DP0 pid=58181) INFO 12-28 05:03:19 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(EngineCore_DP1 pid=58191) INFO 12-28 05:04:17 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(EngineCore_DP0 pid=58181) INFO 12-28 05:04:19 [shm_broadcast.py:871] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] WorkerProc hit an exception.
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] Traceback (most recent call last):
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1055, in _execute_worker_rpc
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     output = func(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu_worker.py", line 695, in determine_available_memory
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 1003, in profile_run
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states, sample_hidden_states = self._dummy_run(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/eplb_utils.py", line 52, in wrapper
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     result = fn(self, *args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 899, in _dummy_run
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     self.execute_model(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/patch_qsa_fast.py", line 673, in execute_model
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return original_execute(self, *args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2044, in execute_model
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     model_output = self.model(**model_inputs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 1125, in forward
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states = self.language_model.model(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 584, in forward
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states, block_output, injection = layer(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 365, in forward
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     mlp_out = self.mlp(block_input)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/models/qwen3_next.py", line 265, in forward
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     final_hidden_states = self.experts(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 737, in forward
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     result = self._forward_entry(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/_ops.py", line 1269, in __call__
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._op(*args, **kwargs)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 165, in _moe_forward_shared
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     layer._forward_impl(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 924, in _forward_impl
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     shared_output, hidden_states = self._apply_quant_method(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 636, in _apply_quant_method
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     fused_out = self.routed_experts.forward_modular(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/routed_experts.py", line 1374, in forward_modular
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.quant_method.apply(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16.py", line 547, in apply
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.moe_kernel.apply(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1760, in apply
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.impl.apply(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1492, in apply
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     a1q, a1q_scale, expert_tokens_meta, topk_ids, topk_weights = self._prepare(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1200, in _prepare
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     ) = self.prepare_finalize.prepare(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/prepare_finalize/naive_dp_ep.py", line 181, in prepare
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     res = get_ep_group().dispatch(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/parallel_state.py", line 1442, in dispatch
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.device_communicator.dispatch(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py", line 1123, in dispatch
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.all2all_manager.dispatch(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/all2all.py", line 148, in dispatch
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     gathered_tensors = dist_group.all_gatherv(
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/parallel_state.py", line 781, in all_gatherv
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.device_communicator.all_gatherv(input_, dim, sizes)
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py", line 996, in all_gatherv
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     assert pynccl_comm is not None and not pynccl_comm.disabled
+(Worker_DP1_TP0 pid=58256) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] AssertionError
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510] EngineCore failed to start.
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510] Traceback (most recent call last):
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1476, in run_engine_core
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 2184, in __init__
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     super().__init__(
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1194, in __init__
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     super().__init__(
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 157, in __init__
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 315, in _initialize_kv_caches
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/abstract.py", line 163, in determine_available_memory
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 455, in collective_rpc
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     return future if non_block else future.result()
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 99, in result
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     return super().result()
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     return self.__get_result()
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     raise self._exception
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 103, in _wait_for_response
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     response = self.aggregate(self.get_response())
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 444, in get_response
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510]     raise RuntimeError(
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:26 [core.py:1510] RuntimeError: Worker failed with error '', please check the stack trace above for the root cause
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] WorkerProc hit an exception.
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] Traceback (most recent call last):
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1055, in _execute_worker_rpc
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     output = func(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu_worker.py", line 695, in determine_available_memory
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 1003, in profile_run
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states, sample_hidden_states = self._dummy_run(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/eplb_utils.py", line 52, in wrapper
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     result = fn(self, *args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 899, in _dummy_run
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     self.execute_model(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/patch_qsa_fast.py", line 673, in execute_model
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return original_execute(self, *args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2044, in execute_model
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     model_output = self.model(**model_inputs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 1125, in forward
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states = self.language_model.model(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 584, in forward
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states, block_output, injection = layer(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 365, in forward
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     mlp_out = self.mlp(block_input)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/models/qwen3_next.py", line 265, in forward
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     final_hidden_states = self.experts(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 737, in forward
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     result = self._forward_entry(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/_ops.py", line 1269, in __call__
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._op(*args, **kwargs)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 165, in _moe_forward_shared
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     layer._forward_impl(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 924, in _forward_impl
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     shared_output, hidden_states = self._apply_quant_method(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 636, in _apply_quant_method
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     fused_out = self.routed_experts.forward_modular(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/routed_experts.py", line 1374, in forward_modular
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.quant_method.apply(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16.py", line 547, in apply
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.moe_kernel.apply(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1760, in apply
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.impl.apply(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1492, in apply
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     a1q, a1q_scale, expert_tokens_meta, topk_ids, topk_weights = self._prepare(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1200, in _prepare
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     ) = self.prepare_finalize.prepare(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/prepare_finalize/naive_dp_ep.py", line 181, in prepare
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     res = get_ep_group().dispatch(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/parallel_state.py", line 1442, in dispatch
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.device_communicator.dispatch(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py", line 1123, in dispatch
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.all2all_manager.dispatch(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/all2all.py", line 148, in dispatch
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     gathered_tensors = dist_group.all_gatherv(
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/parallel_state.py", line 781, in all_gatherv
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.device_communicator.all_gatherv(input_, dim, sizes)
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py", line 996, in all_gatherv
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     assert pynccl_comm is not None and not pynccl_comm.disabled
+(Worker_DP0_TP1 pid=58272) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] AssertionError
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] WorkerProc hit an exception.
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] Traceback (most recent call last):
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1055, in _execute_worker_rpc
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     output = func(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu_worker.py", line 695, in determine_available_memory
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 1003, in profile_run
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states, sample_hidden_states = self._dummy_run(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/eplb_utils.py", line 52, in wrapper
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     result = fn(self, *args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 899, in _dummy_run
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     self.execute_model(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/workspace/qwen4_moe_plugin/qwen4_moe_plugin_impl/patch_qsa_fast.py", line 673, in execute_model
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return original_execute(self, *args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return func(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2044, in execute_model
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     model_output = self.model(**model_inputs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 1125, in forward
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states = self.language_model.model(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 584, in forward
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     hidden_states, block_output, injection = layer(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/models/qwen4_exp/nvidia/model.py", line 365, in forward
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     mlp_out = self.mlp(block_input)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/models/qwen3_next.py", line 265, in forward
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     final_hidden_states = self.experts(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._call_impl(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return forward_call(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 737, in forward
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     result = self._forward_entry(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/torch/_ops.py", line 1269, in __call__
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self._op(*args, **kwargs)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 165, in _moe_forward_shared
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     layer._forward_impl(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 924, in _forward_impl
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     shared_output, hidden_states = self._apply_quant_method(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 636, in _apply_quant_method
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     fused_out = self.routed_experts.forward_modular(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/routed_experts.py", line 1374, in forward_modular
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.quant_method.apply(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16.py", line 547, in apply
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.moe_kernel.apply(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1760, in apply
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.impl.apply(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1492, in apply
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     a1q, a1q_scale, expert_tokens_meta, topk_ids, topk_weights = self._prepare(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1200, in _prepare
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     ) = self.prepare_finalize.prepare(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/model_executor/layers/fused_moe/prepare_finalize/naive_dp_ep.py", line 181, in prepare
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     res = get_ep_group().dispatch(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/parallel_state.py", line 1442, in dispatch
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.device_communicator.dispatch(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py", line 1123, in dispatch
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.all2all_manager.dispatch(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/all2all.py", line 148, in dispatch
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     gathered_tensors = dist_group.all_gatherv(
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/parallel_state.py", line 781, in all_gatherv
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     return self.device_communicator.all_gatherv(input_, dim, sizes)
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]   File "/usr/local/lib/python3.10/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py", line 996, in all_gatherv
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063]     assert pynccl_comm is not None and not pynccl_comm.disabled
+(Worker_DP0_TP0 pid=58260) ERROR 12-28 05:04:26 [multiproc_executor.py:1063] AssertionError
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510] EngineCore failed to start.
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510] Traceback (most recent call last):
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1476, in run_engine_core
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 2184, in __init__
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     super().__init__(
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1194, in __init__
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     super().__init__(
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 157, in __init__
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 315, in _initialize_kv_caches
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/abstract.py", line 163, in determine_available_memory
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 455, in collective_rpc
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     return future if non_block else future.result()
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 99, in result
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     return super().result()
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     return self.__get_result()
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     raise self._exception
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 103, in _wait_for_response
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     response = self.aggregate(self.get_response())
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]   File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 444, in get_response
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510]     raise RuntimeError(
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:26 [core.py:1510] RuntimeError: Worker failed with error '', please check the stack trace above for the root cause
+(EngineCore_DP1 pid=58191) ERROR 12-28 05:04:32 [multiproc_executor.py:315] Worker proc VllmWorker-0 died unexpectedly (exit code: None), shutting down executor.
+(EngineCore_DP1 pid=58191) INFO 12-28 05:04:32 [multiproc_executor.py:479] [shutdown] Executor: waiting for worker exit count=2
+Process EngineCore_DP1:
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1514, in run_engine_core
+    raise e
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1476, in run_engine_core
+    engine_core = DPEngineCoreProc(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 2184, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1194, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 157, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 315, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/abstract.py", line 163, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 455, in collective_rpc
+    return future if non_block else future.result()
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 99, in result
+    return super().result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 103, in _wait_for_response
+    response = self.aggregate(self.get_response())
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 444, in get_response
+    raise RuntimeError(
+RuntimeError: Worker failed with error '', please check the stack trace above for the root cause
+(EngineCore_DP0 pid=58181) ERROR 12-28 05:04:32 [multiproc_executor.py:315] Worker proc VllmWorker-0 died unexpectedly (exit code: None), shutting down executor.
+(EngineCore_DP0 pid=58181) INFO 12-28 05:04:32 [multiproc_executor.py:479] [shutdown] Executor: waiting for worker exit count=2
+Process EngineCore_DP0:
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1514, in run_engine_core
+    raise e
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1476, in run_engine_core
+    engine_core = DPEngineCoreProc(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 2184, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 1194, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 157, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core.py", line 315, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/abstract.py", line 163, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 455, in collective_rpc
+    return future if non_block else future.result()
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 99, in result
+    return super().result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 103, in _wait_for_response
+    response = self.aggregate(self.get_response())
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/executor/multiproc_executor.py", line 444, in get_response
+    raise RuntimeError(
+RuntimeError: Worker failed with error '', please check the stack trace above for the root cause
+(APIServer pid=58104) INFO 12-28 05:04:34 [utils.py:628] [shutdown] Process manager: send sigterm to process VLLM_DP_Coordinator
+Traceback (most recent call last):
+  File "/usr/local/bin/vllm", line 6, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/cli/main.py", line 120, in main
+    args.dispatch_function(args)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/cli/serve.py", line 156, in cmd
+    uvloop.run(run_server(args))
+  File "/usr/local/lib/python3.10/dist-packages/uvloop/__init__.py", line 69, in run
+    return loop.run_until_complete(wrapper())
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/lib/python3.10/dist-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 177, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 195, in run_server_worker
+    async with build_async_engine_client(
+  File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 61, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 95, in build_async_engine_client_from_engine_args
+    async_llm = AsyncLLM.from_vllm_config(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/async_llm.py", line 255, in from_vllm_config
+    return cls(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/async_llm.py", line 184, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core_client.py", line 163, in make_async_mp_client
+    return DPLBAsyncMPClient(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core_client.py", line 1625, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core_client.py", line 1435, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core_client.py", line 1120, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core_client.py", line 682, in __init__
+    with launch_core_engines(
+  File "/usr/lib/python3.10/contextlib.py", line 142, in __exit__
+    next(self.gen)
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/utils.py", line 1351, in launch_core_engines
+    wait_for_engine_startup(
+  File "/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/utils.py", line 1431, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+/usr/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 4 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,9 @@
+=== bf16->f32/bf16/f16
+OK bf16->f32/bf16/f16
+=== u8->f32
+OK u8->f32
+=== i8->f32
+OK i8->f32
+=== f32->bf16 store
+OK f32->bf16 store
+f1 diff bf16 0.0

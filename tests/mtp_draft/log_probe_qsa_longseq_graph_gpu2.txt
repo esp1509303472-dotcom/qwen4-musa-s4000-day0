@@ -1,0 +1,16 @@
+qwen4_moe_plugin: enabled in-place QSA draft decode metadata update (supports_draft_decode_metadata_update=True)
+PASS circular R=3 active=1 base=780 steps=20 graph longseq
+PASS circular R=3 active=1 base=1024 steps=20 graph longseq
+PASS circular R=3 active=3 base=800 steps=20 graph longseq
+PASS circular R=64 active=64 base=512 steps=20 graph longseq
+PASS circular R=64 active=64 base=824 steps=20 graph longseq
+PASS circular R=64 active=5 base=1500 steps=20 graph longseq
+PASS circular R=64 active=1 base=2048 steps=20 graph longseq
+PASS compressed R=3 active=1 base=780 steps=20 graph longseq
+PASS compressed R=3 active=1 base=1024 steps=20 graph longseq
+PASS compressed R=3 active=3 base=800 steps=20 graph longseq
+PASS compressed R=64 active=64 base=512 steps=20 graph longseq
+PASS compressed R=64 active=64 base=824 steps=20 graph longseq
+PASS compressed R=64 active=5 base=1500 steps=20 graph longseq
+PASS compressed R=64 active=1 base=2048 steps=20 graph longseq
+ALL OK

@@ -1,0 +1,25 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+qsa_tpshard_hook installed (TP auto-config=1, shard=1, warmup=1)
+
+=== M192_q3_PAGE144_mixed: PAGE=144 TW=122 COLS=17568 q=3 M=192 reqs=64 ===
+J3 fast dynamic indexer ACTIVE: M=192 reqs=64 q_len=3 cols=17568
+  baseline non-sharded cols=17568 mem=852.6MiB
+  rank0 rows[0:48] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  rank1 rows[48:96] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  rank2 rows[96:144] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  rank3 rows[144:192] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  static gather_buf ptr stable across 4 ranks OK
+  sharded graph capture+10 replays: replay0_ref_exact=True bad=0 OK=True
+  M192_q3_PAGE144_mixed ok=True peak_alloc=994.9MiB
+
+=== M256_q4_PAGE144_64k: PAGE=144 TW=122 COLS=17568 q=4 M=256 reqs=64 ===
+  baseline non-sharded cols=17568 mem=878.8MiB
+  rank0 rows[0:64] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  rank1 rows[64:128] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  rank2 rows[128:192] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  rank3 rows[192:256] out_exact=True raw_exact=True comp_exact=True local_bi_exact=True OK=True
+  static gather_buf ptr stable across 4 ranks OK
+  sharded graph capture+10 replays: replay0_ref_exact=True bad=0 OK=True
+  M256_q4_PAGE144_64k ok=True peak_alloc=1022.5MiB
+PAGE144_TPSHARD_ALL_OK: True

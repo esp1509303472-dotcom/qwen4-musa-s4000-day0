@@ -1,0 +1,29 @@
+== calibrated constants ==
+total_gpu_bytes=51,432,370,176 (47.9001 GiB)
+baseline: BF16 util0.78 L=40960 -> blk=288 B/block=3,446,784 num_blocks=6428 tokens=1,645,568
+non_kv_min=17,961,321,185 B (16.7278 GiB)
+PLE device snapshot TP4=10,240,229,376 B (9.5370 GiB/card)
+GDN BF16 state=282,624 B  PLE BF16 state=180,224 B
+raw ring page=2,240 B/layer; QSA_LAYERS=11, GDN_GROUPS=3
+
+== validation against step14 log ==
+baseline_bf16_u078_noPin_L40960            blk=288 B/block=3,446,784 bpr=160(143+12+4+1) avail=20.63GiB blocks= 6428 conc=40.17x tokens=1,645,568
+
+== requirements: 64*(65536+1536)=4,292,608, 64*69632=4,456,448 ==
+bf16_u078_noPin_L40960 (baseline)          blk=288 B/block=3,446,784 bpr=160(143+12+4+1) avail=20.63GiB blocks= 6428 conc=40.17x tokens=1,645,568
+fp8main_sidebf16_u090_noPin_L69632         blk=576 B/block=3,649,536 bpr=138(121+12+4+1) avail=26.38GiB blocks= 7762 conc=56.25x tokens=3,916,547
+fp8main_sidebf16_u090_PLEPIN_L69632        blk=576 B/block=3,649,536 bpr=138(121+12+4+1) avail=35.92GiB blocks=10567 conc=76.57x tokens=5,331,893
+fp8main_sidebf16_u092_noPin_L69632         blk=576 B/block=3,649,536 bpr=138(121+12+4+1) avail=27.34GiB blocks= 8043 conc=58.28x tokens=4,058,334
+fp8main_sidebf16_u092_PLEPIN_L69632        blk=576 B/block=3,649,536 bpr=138(121+12+4+1) avail=36.88GiB blocks=10849 conc=78.62x tokens=5,474,185
+fp8main_sidefp8_u090_noPin_L69632          blk=576 B/block=3,446,784 bpr=138(121+12+4+1) avail=26.38GiB blocks= 8218 conc=59.55x tokens=4,146,636
+fp8main_sidefp8_u090_PLEPIN_L69632         blk=576 B/block=3,446,784 bpr=138(121+12+4+1) avail=35.92GiB blocks=11189 conc=81.08x tokens=5,645,742
+bf16main_sidebf16_u090_PLEPIN_L69632       blk=288 B/block=3,446,784 bpr=259(242+12+4+1) avail=35.92GiB blocks=11189 conc=43.20x tokens=3,008,156
+fp8_u090_noPin_L65536                      blk=576 B/block=3,649,536 bpr=131(114+12+4+1) avail=26.38GiB blocks= 7762 conc=59.25x tokens=3,883,133
+fp8_u090_PLEPIN_L67072                     blk=576 B/block=3,649,536 bpr=134(117+12+4+1) avail=35.92GiB blocks=10567 conc=78.86x tokens=5,289,177
+
+== conclusions ==
+fp8 main + side BF16, util0.90, no PLE_PINNED: conc=56.25x, tokens=3,916,547 -> SHORT of 64x by 539,901 tokens (needs 64x69632=4,456,448; 64x67072=4,292,608)
+fp8 main + side BF16, util0.90, PLE_PINNED=1: conc=76.57x, tokens=5,331,893 -> MEETS 64x69632 (4,456,448) and 64x67072 (4,292,608)
+util0.92 alone (no pin): conc=58.28x tokens=4,058,334 -> still short
+side-cache fp8 alone (no pin): conc=59.55x tokens=4,146,636 -> still short; also MUSA indexer fp8 Triton path fails compile (needs J1 bitwise decode)
+block_size fp8=576 (BF16=288); page=294,912 same as BF16; comp_page=36,864; bytes/block=3,649,536

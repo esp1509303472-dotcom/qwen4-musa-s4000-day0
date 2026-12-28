@@ -1,0 +1,16 @@
+[smoke] PASS models_http_200: HTTP 200, 1 models
+[smoke] PASS models_contains_target: target='Qwen4-35B-A3B' present=True; models=['Qwen4-35B-A3B']
+[smoke] PASS determinism_run1_http_200: HTTP 200
+[smoke] PASS determinism_run1_validated: ok
+[smoke] determinism_run1: chars=128, completion_tokens=128, finish_reason=length, preview=':55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555'
+[smoke] PASS determinism_run2_http_200: HTTP 200
+[smoke] PASS determinism_run2_validated: ok
+[smoke] determinism_run2: chars=344, completion_tokens=128, finish_reason=length, preview=' The result of the computation is: **10**  ---  ### Step-by-step:  We are given the expression:  $$ \\text{H} + \\text{E} '
+[smoke] FAIL temperature0_identical: run1=':5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555' run2='\nThe result of the computation is: **10**\n\n---\n\n### Step-by-step:\n\nWe are given the expression:\n\n$$\n\\text{H} + \\text{E} + \\text{N} + \\text{R} + \\text{Y}\n$$\n\nEach letter is assigned a value based on the following pattern:\n\n- **H = 8**\n- **E = 2**\n- **N = 14**\n- **R = 18**\n- **Y = 20**\n\nThese values are derived from the positions of the letters'
+[smoke] PASS long_generation_http_200: HTTP 200
+[smoke] PASS long_generation_validated: ok
+[smoke] long_generation: chars=9456, completion_tokens=2048, finish_reason=length, preview='VLM: Let me think about what the user is asking for. They want a detailed explanation of how a modern CPU executes a pro'
+
+==============================================================================
+SMOKE RESULT: FAIL
+==============================================================================

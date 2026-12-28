@@ -1,0 +1,5 @@
+integration guard fast path max_abs 0.0009765625
+fallback ok: fp8
+fallback ok: prefill
+fallback ok: long
+fallback ok: q1

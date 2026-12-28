@@ -1,0 +1,6 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+install wrapper fast path returned out shape (192, 2052) main_out None
+install vs original indexer: raw_diff 0.0 comp_diff 0.0 dense_out_vs_fastfill_diff 0.0
+installed wrapper graph 50 replays out_diff 0.0
+unwarmed-capture eligible: False
+env-off fallback vs original: raw_diff 0.0 comp_diff 0.0

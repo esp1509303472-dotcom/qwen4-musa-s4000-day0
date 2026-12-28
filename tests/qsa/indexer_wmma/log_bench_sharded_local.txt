@@ -1,0 +1,10 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+=== Single-rank shard local phase bench (fake TP4 split, 64 reqs) ===
+[M=64 q1 localM=16 reqs=16 64K page544] cache_full=0.0450 qprep_local=0.0301 score_local=0.3522 select_local=0.2126 expand_full=0.0330 d2d_copy_ref=0.0305 | local_sum=0.6729 ms (+gather~0.06)=0.7329 ms 10L=7.33 ms
+[M=192 q3 localM=48 reqs=16 64K page544] cache_full=0.0424 qprep_local=0.0306 score_local=0.3778 select_local=0.2147 expand_full=0.0467 d2d_copy_ref=0.0306 | local_sum=0.7122 ms (+gather~0.06)=0.7722 ms 10L=7.72 ms
+[M=256 q4 localM=64 reqs=16 64K page544] cache_full=0.0410 qprep_local=0.0307 score_local=0.3668 select_local=0.2147 expand_full=0.0531 d2d_copy_ref=0.0302 | local_sum=0.7062 ms (+gather~0.06)=0.7662 ms 10L=7.66 ms
+=== summary ===
+M64_q1: local_sum=0.6729ms +gather~0.06ms = 0.7329ms/layer -> 10L 7.33ms
+M192_q3: local_sum=0.7122ms +gather~0.06ms = 0.7722ms/layer -> 10L 7.72ms
+M256_q4: local_sum=0.7062ms +gather~0.06ms = 0.7662ms/layer -> 10L 7.66ms

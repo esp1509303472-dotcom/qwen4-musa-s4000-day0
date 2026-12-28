@@ -1,0 +1,24 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+qwen4 qsa dynamic indexer installed (short_seq=2048, MUSA GPU-dynamic short/long captured graph path)
+[M192_q3_short1500] M=192 q_len=3 reqs=64 seq0=1500 page=544 per_layer=0.1039 ms  10L_captured=0.835 ms ws=15.5MB
+[M192_q3_short1500 components ms/layer] cache=0.0411 qprep=0.0299 score=0.0317 select=0.0333 expand=0.0381 sum=0.1741
+[M192_q3_32k] M=192 q_len=3 reqs=64 seq0=32768 page=544 per_layer=1.2353 ms  10L_captured=12.200 ms ws=15.5MB
+[M192_q3_32k components ms/layer] cache=0.0419 qprep=0.0315 score=0.9091 select=0.2390 expand=0.0468 sum=1.2683
+[M192_q3_64k] M=192 q_len=3 reqs=64 seq0=66560 page=544 per_layer=1.2953 ms  10L_captured=12.814 ms ws=15.5MB
+[M192_q3_64k components ms/layer] cache=0.0420 qprep=0.0315 score=0.9188 select=0.2866 expand=0.0471 sum=1.3261
+[M64_q1_short1500] M=64 q_len=1 reqs=64 seq0=1500 page=544 per_layer=0.0957 ms  10L_captured=0.745 ms ws=15.5MB
+[M64_q1_short1500 components ms/layer] cache=0.0444 qprep=0.0301 score=0.0310 select=0.0326 expand=0.0307 sum=0.1688
+[M64_q1_32k] M=64 q_len=1 reqs=64 seq0=32768 page=544 per_layer=1.1141 ms  10L_captured=10.917 ms ws=15.5MB
+[M64_q1_32k components ms/layer] cache=0.0446 qprep=0.0317 score=0.8286 select=0.1899 expand=0.0334 sum=1.1283
+[M64_q1_64k] M=64 q_len=1 reqs=64 seq0=66560 page=544 per_layer=1.1455 ms  10L_captured=11.235 ms ws=15.5MB
+[M64_q1_64k components ms/layer] cache=0.0449 qprep=0.0310 score=0.8329 select=0.2146 expand=0.0335 sum=1.1569
+[M256_q4_short1500] M=256 q_len=4 reqs=64 seq0=1500 page=544 per_layer=0.1093 ms  10L_captured=0.884 ms ws=20.7MB
+[M256_q4_short1500 components ms/layer] cache=0.0404 qprep=0.0301 score=0.0317 select=0.0339 expand=0.0428 sum=0.1789
+[M256_q4_32k] M=256 q_len=4 reqs=64 seq0=32768 page=544 per_layer=1.2697 ms  10L_captured=12.491 ms ws=20.7MB
+[M256_q4_32k components ms/layer] cache=0.0406 qprep=0.0313 score=0.8687 select=0.3002 expand=0.0536 sum=1.2944
+[M256_q4_64k] M=256 q_len=4 reqs=64 seq0=66560 page=544 per_layer=1.3386 ms  10L_captured=13.159 ms ws=20.7MB
+[M256_q4_64k components ms/layer] cache=0.0406 qprep=0.0314 score=0.8898 select=0.3599 expand=0.0535 sum=1.3752
+[M192_q3_64k_p576] M=192 q_len=3 reqs=64 seq0=66560 page=576 per_layer=1.3553 ms  10L_captured=13.254 ms ws=20.7MB
+[M192_q3_64k_p576 components ms/layer] cache=0.0417 qprep=0.0316 score=0.9496 select=0.2939 expand=0.0470 sum=1.3637
+[M192_q3_64k_p288] M=192 q_len=3 reqs=64 seq0=66560 page=288 per_layer=1.3809 ms  10L_captured=13.587 ms ws=20.7MB
+[M192_q3_64k_p288 components ms/layer] cache=0.0418 qprep=0.0314 score=0.9846 select=0.2960 expand=0.0468 sum=1.4006
